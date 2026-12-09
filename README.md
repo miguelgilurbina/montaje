@@ -1,4 +1,9 @@
-# montaje
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="marca/montaje.svg">
+    <img src="marca/montaje-tinta.svg" alt="montaje" width="440">
+  </picture>
+</h1>
 
 Un harness para editar video **con** un agente de IA (Claude Code), no a pesar
 de él. La edición vive en un archivo de texto, `timeline.json`, que la persona
@@ -215,6 +220,10 @@ están en el repo.
   por biblioteca. `estilos/`: el catálogo de estilos.
 - `py/pruebas/`: pruebas del motor: `python -m pytest py/pruebas -q` (las que
   necesitan medios se saltan si no están).
+- `marca/` y **`MARCA.md`**: la marca de montaje en contornos (la genera
+  `python montaje.py identidad`) y las reglas de su identidad: la sala, la franja y
+  los siete mundos de aparatos. `fuentes/`: las tipografías libres que usan el
+  panel y los letreros, cada una con su licencia.
 
 ## Licencias
 

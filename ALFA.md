@@ -50,7 +50,15 @@ Cada punto lo decide o lo hace Miguel; lo marcado ✓ ya está en el repo.
 - [ ] **Revisión de privacidad antes de subir** (el repo es público): que no entren los timelines del 22, `AGENTS.md`,
       nada del proyecto 23, ni direcciones de páginas privadas. Un `git grep` de nombres y rutas personales sobre lo
       que se va a subir, como antes de cada push.
-- [ ] **El teaser** (`direccion/TEASER.md`): elegir concepto y material, y hacerlo con montaje mismo.
+- [ ] **La identidad visual** (`MARCA.md`): la marca, la sala y los siete mundos, aplicados a todo el panel. Miguel,
+      el 2026-11-24: «hacer un overhaul visual a todo montaje, y luego vamos con el teaser para lanzarlo». Primer
+      paso en la rama `identidad-visual`.
+- [ ] **El teaser** (`direccion/TEASER.md`): elegir concepto y material, y hacerlo con montaje mismo. El material
+      sale del archivo de Midjourney de Miguel; el cartón final, con la marca nueva.
+- [ ] **El manual de usuario**: instalar, el primer video con `demo`, el panel, la consola, la galería y el
+      veredicto, la mesa analógica; en español, con una página corta en inglés.
+- [ ] **El README renovado**: la marca arriba, el loop del teaser, qué es en dos líneas, cómo probarlo sin material
+      propio y el enlace al manual de usuario.
 - [ ] **Las notas de la versión** (abajo, en borrador) y la etiqueta `v0.1.0-alfa`.
 - [ ] **Una prueba en otra máquina**, desde cero: clonar, instalar, `demo`, panel, consola, render. Si se puede, en
       macOS o Linux.
