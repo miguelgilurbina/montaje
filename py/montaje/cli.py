@@ -595,6 +595,11 @@ def main() -> None:
     s.add_argument("--segundos", type=float, default=8.0, help="cuánto dura cada clip")
     s.add_argument("--alto", type=int, default=720, help="alto de los clips (16:9)")
 
+    sub.add_parser("identidad", help="dibuja la marca de montaje en contornos → marca/*.svg, app/icon.svg y components/marca-trazos.ts",
+                   description="dibuja la marca de montaje (MONTAJE en Big Shoulders 900, cortado y empalmado, con la franja dentro "
+                               "del corte) en contornos: marca/*.svg, el ícono del panel y los trazos del panel (ver py/montaje/identidad.py; "
+                               "el logo de Curiana dentro de los videos es otra cosa: py/montaje/marca.py)")
+
     s = sub.add_parser("probar", help="el probador: cada estilo hace su muestra en el mismo banco (mismos clips, misma canción) → medios/estilos/probador/",
                        description="el probador: cada estilo hace su muestra en el mismo banco (mismos clips, misma canción), deja cuadros de "
                                    "referencia y mide lo que tarda → medios/estilos/probador/ (ver py/montaje/probador.py)")
@@ -624,6 +629,12 @@ def main() -> None:
         from . import demo
 
         demo.cmd(a)
+        return
+    if a.comando == "identidad":
+        from . import identidad
+
+        for ruta in identidad.escribir():
+            print(ruta.relative_to(identidad.RAIZ).as_posix())
         return
     if a.comando == "probar":
         from . import probador

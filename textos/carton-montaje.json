@@ -1,0 +1,41 @@
+{
+ "nombre": "El cartón de montaje",
+ "familia": "titulos",
+ "frase": "La voz de la marca de montaje: Big Shoulders negra en mayúsculas, blanca sobre la sala, con su dato abajo en mono. Grita poco y corto.",
+ "para": [
+  "cerrar",
+  "presentar la marca",
+  "abrir"
+ ],
+ "fuente": "Big Shoulders",
+ "peso": 900,
+ "tamano": 0.2,
+ "mayusculas": true,
+ "espaciado": 0.01,
+ "interlineado": 0.92,
+ "color": "#ececec",
+ "lugar": "centro",
+ "ancho": 0.8,
+ "secundario": {
+  "fuente": "Martian Mono",
+  "tamano": 0.026,
+  "espaciado": 0.06,
+  "color": "#8a8a8a"
+ },
+ "entrada": {
+  "tipo": "subir",
+  "dura": 0.4
+ },
+ "salida": {
+  "tipo": "fundido",
+  "dura": 0.4
+ },
+ "ejemplo": {
+  "texto": "Montaje",
+  "secundario": "alfa 0.1 · código abierto"
+ },
+ "fondo": "oscuro",
+ "origen": "Manual de montaje, dirección E: «la marca grita poco y corto»",
+ "estado": "propuesta",
+ "miguel": []
+}

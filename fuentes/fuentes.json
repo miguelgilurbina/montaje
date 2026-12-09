@@ -28,6 +28,12 @@
                         {"archivo": "lora/Lora-Italic.ttf", "peso": [400, 700], "cursiva": true}]},
   "Atkinson Hyperlegible Next": {"voz": "hecha para leerse fácil (Braille Institute): subtítulos y créditos", "licencia": "OFL",
                                  "archivos": [{"archivo": "atkinson-hyperlegible-next/AtkinsonHyperlegibleNext.ttf", "peso": [200, 800], "cursiva": false},
-                                              {"archivo": "atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-Italic.ttf", "peso": [200, 800], "cursiva": true}]}
+                                              {"archivo": "atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-Italic.ttf", "peso": [200, 800], "cursiva": true}]},
+  "Big Shoulders": {"voz": "condensada y alta, de chicago industrial: la letra de la marca de montaje (bajada el 2026-11-24 con el ok de Miguel)", "licencia": "OFL",
+                    "archivos": [{"archivo": "big-shoulders/BigShoulders.ttf", "peso": [100, 900], "cursiva": false}]},
+  "Instrument Sans": {"voz": "de palo seco, clara y un poco apretable (eje de ancho): el texto de la interfaz de montaje", "licencia": "OFL",
+                      "archivos": [{"archivo": "instrument-sans/InstrumentSans.ttf", "peso": [400, 700], "cursiva": false}]},
+  "Martian Mono": {"voz": "monoespaciada de instrumento, con eje de ancho: los datos de montaje (valores, tiempos, serigrafía)", "licencia": "OFL",
+                   "archivos": [{"archivo": "martian-mono/MartianMono.ttf", "peso": [100, 800], "cursiva": false}]}
  }
 }
