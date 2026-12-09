@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import Marca from '@/components/Marca';
+import {rotuloEstado} from '@/lib/estados';
+import {colorDe, mundoDe, NOMBRE_MUNDO} from '@/lib/mundos';
 import Muestras from '@/components/Muestras';
 import Veredicto from '@/components/Veredicto';
 import {cuantasComparaciones, ESTADOS, FAMILIAS, leerEstilos, type Estilo} from '@/lib/estilos';
@@ -43,14 +46,31 @@ function EnElProbador({e}: {e: Estilo}) {
   );
 }
 
+/** Los aparatos de la mesa que usa un estilo (su cadena y lo que va debajo de un gesto), sin repetir. */
+function aparatosDe(tecnica: Record<string, unknown>): string[] {
+  const pasos = [tecnica.sobre, tecnica.cadena].flatMap((x) => (Array.isArray(x) ? x : []));
+  const nombres = pasos.map((p) => (p && typeof p === 'object' ? (p as {aparato?: unknown}).aparato : null));
+  return [...new Set(nombres.filter((n): n is string => typeof n === 'string'))];
+}
+
 function Tarjeta({e}: {e: Estilo}) {
   return (
     <article className={`estilo estado-${e.estado.replace(' ', '-')}`} id={e.id}>
       <Muestras probador={e.probador?.url ?? null} video={e.video?.url ?? null} sin="sin muestra · se corta del próximo render que lo use, o con el probador" />
       <div className="cuerpo">
+        {aparatosDe(e.tecnica).length > 0 && (
+          <div className="aparatos" aria-label="aparatos de la mesa">
+            {aparatosDe(e.tecnica).map((x) => (
+              <span key={x} style={{'--mundo': colorDe(x)} as React.CSSProperties} title={NOMBRE_MUNDO[mundoDe(x)]}>
+                <i aria-hidden="true" />
+                {x}
+              </span>
+            ))}
+          </div>
+        )}
         <header>
           <h2>{e.nombre}</h2>
-          <span className="sello">{e.estado}</span>
+          <span className="sello">{rotuloEstado(e.estado)}</span>
         </header>
         <p>{e.frase}</p>
         <p className="dato">
@@ -144,7 +164,7 @@ export default async function Estilos({searchParams}: {searchParams: Promise<Fil
   return (
     <div className="galeria">
       <nav className="migas">
-        <Link href="/">montaje</Link> / estilos
+        <Link href="/" className="migas-marca" aria-label="montaje: volver al inicio"><Marca alto={14} /></Link> / estilos
       </nav>
       <h1>Estilos</h1>
       <p className="dato">

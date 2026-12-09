@@ -2,6 +2,7 @@
 
 import {useRouter} from 'next/navigation';
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {rotuloEstado} from '@/lib/estados';
 
 export type Lado = {id: string; nombre: string; estado: string; frase: string; url: string; costo: number | null};
 
@@ -78,7 +79,7 @@ export default function Comparador({a, b, siguiente}: {a: Lado; b: Lado; siguien
         <video ref={ref} src={`${l.url}#t=0.5`} loop playsInline preload="auto" muted={suena !== k} onTimeUpdate={k === 'a' ? seguir : undefined} />
       </div>
       <figcaption>
-        <strong>{l.nombre}</strong> <span className="dato">{l.estado}{l.costo ? ` · dibujo ×${l.costo.toLocaleString('es')}` : ''}</span>
+        <strong>{l.nombre}</strong> <span className="dato">{rotuloEstado(l.estado)}{l.costo ? ` · dibujo ×${l.costo.toLocaleString('es')}` : ''}</span>
         <p>{l.frase}</p>
       </figcaption>
       <button type="button" className="elegir" onClick={() => void elegir(l.id)} disabled={ocupado}>

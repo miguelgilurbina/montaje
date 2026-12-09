@@ -4,9 +4,9 @@ import {useRouter} from 'next/navigation';
 import {useState} from 'react';
 
 const BOTONES = [
-  {estado: 'aprobado', texto: 'sí'},
-  {estado: 'a medias', texto: 'a medias'},
-  {estado: 'rechazado', texto: 'no'},
+  {estado: 'aprobado', texto: '● sí'},
+  {estado: 'a medias', texto: '◐ a medias'},
+  {estado: 'rechazado', texto: '○ no'},
 ] as const;
 
 /**

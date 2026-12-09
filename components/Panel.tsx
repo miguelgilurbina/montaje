@@ -8,6 +8,7 @@ import type {Biblioteca, Musica, Proyecto, Resumen} from '@/lib/proyectos';
 import type {TipoMomento} from '@/lib/vocabulario';
 import type {Timeline} from '@/src/tipos';
 import Ficha from './Ficha';
+import Marca from './Marca';
 import Formulario from './Formulario';
 import Reproductor from './Reproductor';
 import Tira, {type MomentoCfg, type SalvaCfg, type Seleccion} from './Tira';
@@ -241,8 +242,8 @@ export default function Panel({proyectos, inicial, version = null}: {proyectos: 
   return (
     <div className="panel">
       <aside className="lateral">
-        <Link href="/" className="marca">
-          montaje
+        <Link href="/" className="marca" aria-label="montaje: volver al inicio">
+          <Marca alto={26} />
         </Link>
         <nav>
           <Link href="/estilos">estilos →</Link>

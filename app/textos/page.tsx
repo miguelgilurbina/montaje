@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Marca from '@/components/Marca';
 import Letreros from '@/components/Letreros';
 import {ESTADOS} from '@/lib/estilos';
 import {FAMILIAS_TEXTO, leerTextos, type FamiliaTexto} from '@/lib/textos';
@@ -33,7 +34,7 @@ export default async function Textos({searchParams}: {searchParams: Promise<Filt
   return (
     <div className="galeria">
       <nav className="migas">
-        <Link href="/">montaje</Link> / textos
+        <Link href="/" className="migas-marca" aria-label="montaje: volver al inicio"><Marca alto={14} /></Link> / textos
       </nav>
       <h1>Textos</h1>
       <p className="dato">

@@ -6,6 +6,7 @@ import Veredicto from '@/components/Veredicto';
 import type {Letrero} from '@/lib/textos';
 import {FONDOS_MUESTRA, MuestraTexto, type FondoMuestra} from '@/src/Letrero';
 import {FAMILIAS} from '@/src/fuentes';
+import {rotuloEstado} from '@/lib/estados';
 
 const FPS = 30;
 
@@ -50,7 +51,7 @@ function Tarjeta({l, texto, secundario, fondo, quietas}: {l: Letrero; texto: str
       <div className="cuerpo">
         <header>
           <h2>{l.nombre}</h2>
-          <span className="sello">{l.estado}</span>
+          <span className="sello">{rotuloEstado(l.estado)}</span>
         </header>
         <p>{l.frase}</p>
         <p className="dato">

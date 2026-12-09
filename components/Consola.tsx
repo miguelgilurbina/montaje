@@ -3,6 +3,8 @@
 // la tarjeta de video, lo que se graba al girar con el video corriendo, el MIDI y el render del motor.
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Dial from '@/components/Dial';
+import Marca from '@/components/Marca';
+import {colorDe} from '@/lib/mundos';
 import {Consola as Motor, EN_VIVO, claveLut, type Perillas, type Valor} from '@/lib/consola-gl';
 import {aPistas, fusionar, tipoDe, valorEn, normal, desdeNormal, type PerillaInfo, type Punto, type Tipo} from '@/lib/consola-auto';
 
@@ -626,8 +628,8 @@ export default function Consola() {
   return (
     <div className="tablero">
       <header className="tablero-cabeza">
-        <a href="/" className="dato">
-          ← panel
+        <a href="/" aria-label="volver al panel" title="volver al panel">
+          <Marca alto={20} />
         </a>
         <h1>consola</h1>
         <select
@@ -681,7 +683,7 @@ export default function Consola() {
           <canvas ref={lienzo} />
           {!s.fuente ? <p className="tablero-sin-fuente dato">Elige una fuente arriba.</p> : null}
           {antes ? <span className="tablero-antes">tal cual</span> : null}
-          {boceto === 'grabando' ? <span className="tablero-rec">● boceto</span> : null}
+          {boceto === 'grabando' ? <span className="tablero-rec">grabando boceto</span> : null}
         </div>
         <video
           ref={video}
@@ -880,7 +882,7 @@ export default function Consola() {
           const perillas = efectivasAhora[i]?.perillas ?? m.perillas;
           const fijas = Object.entries(info?.perillas ?? {}).filter(([, p]) => tipoDe(p).clase === 'fija');
           return (
-            <article key={m.id} className={`tablero-modulo${m.activo ? '' : ' apagado'}`}>
+            <article key={m.id} className={`tablero-modulo${m.activo ? '' : ' apagado'}`} style={{'--mundo': colorDe(m.aparato)} as React.CSSProperties}>
               <header>
                 <button type="button" className={`tablero-led${m.activo ? ' encendido' : ''}`} onClick={() => encender(m.id)} title={m.activo ? 'apagar (pasa sin tocar)' : 'encender'} aria-label={`encender ${m.aparato}`} />
                 <b>{m.aparato}</b>

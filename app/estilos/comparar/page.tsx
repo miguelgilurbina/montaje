@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Marca from '@/components/Marca';
 import Comparador, {type Lado} from '@/components/Comparador';
 import {cuantasComparaciones, FAMILIAS, leerEstilos, type Estilo, type Familia} from '@/lib/estilos';
 
@@ -37,7 +38,7 @@ export default async function Comparar({searchParams}: {searchParams: Promise<Pe
   return (
     <div className="galeria">
       <nav className="migas">
-        <Link href="/">montaje</Link> / <Link href="/estilos">estilos</Link> / elegir entre dos
+        <Link href="/" className="migas-marca" aria-label="montaje: volver al inicio"><Marca alto={14} /></Link> / <Link href="/estilos">estilos</Link> / elegir entre dos
       </nav>
       <h1>Elegir entre dos</h1>
       <p className="dato">
