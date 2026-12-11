@@ -1,17 +1,61 @@
-/* La noche de Curiana Radio, en versión mesa de trabajo. */
-:root {
-  --fondo: #0f1621;
-  --hondo: #07090d;
-  --panel: #131c28;
-  --hueso: #eee6d4;
-  --hueso-2: #c6cfd9;
-  --filete: #3a4b61;
-  --filete-fuerte: #5a6d85;
-  --acento: #e6b43c;
-  --dato: #7e93aa;
-  --rojo: #b64924;
-  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+/* La sala del Manual de montaje: gris neutro (no tiñe la imagen que se juzga), cortes rectos, la franja sólo en
+   la marca y un color por mundo de aparatos. Los valores salen de tokens.json del manual; si cambian allá, aquí. */
+@font-face {
+  font-family: 'Big Shoulders';
+  src: url('/fuentes/big-shoulders/BigShoulders.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
 }
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fuentes/instrument-sans/InstrumentSans.ttf') format('truetype');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('/fuentes/martian-mono/MartianMono.ttf') format('truetype');
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --sala-hondo: #0a0a0a;
+  --sala: #101010;
+  --sala-panel: #171717;
+  --sala-alto: #202020;
+  --filete: #2a2a2a;
+  --filete-fuerte: #707070;
+  --texto: #ececec;
+  --texto-2: #b4b4b4;
+  --dato: #8a8a8a;
+  --sobre-texto: #101010;
+  --foco: #ececec;
+  --al-aire: #ec3a2e;
+  --franja-gris: #b4b4b4;
+  --franja-amarillo: #b4b410;
+  --franja-cian: #10b4b4;
+  --franja-verde: #10b410;
+  --franja-magenta: #b410b4;
+  --franja-rojo: #b41010;
+  --franja-azul: #1010b4;
+  --mundo-senal: #b4b4b4;
+  --mundo-pelicula: #b4b410;
+  --mundo-camara: #10b4b4;
+  --mundo-consola: #10b410;
+  --mundo-luz: #b410b4;
+  --mundo-papel: #e0453a;
+  --mundo-aire: #5b6cff;
+  --font-marca: 'Big Shoulders', 'Arial Narrow', sans-serif;
+  --font-texto: 'Instrument Sans', system-ui, sans-serif;
+  --font-dato: 'Martian Mono', ui-monospace, Consolas, monospace;
+}
+
 
 * {
   box-sizing: border-box;
@@ -21,9 +65,9 @@ html,
 body {
   margin: 0;
   height: 100%;
-  background: var(--fondo);
-  color: var(--hueso);
-  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--sala);
+  color: var(--texto);
+  font: 14px/1.45 var(--font-texto);
 }
 
 a {
@@ -32,9 +76,16 @@ a {
 }
 
 .dato {
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-size: 12px;
   color: var(--dato);
+}
+
+/* Un párrafo de ayuda se lee: va en la letra del texto. El mono queda para lo que se mide. */
+p.dato {
+  font-family: var(--font-texto);
+  font-size: 12.5px;
+  line-height: 18px;
 }
 
 /* ── El panel ── */
@@ -66,7 +117,7 @@ a {
   .lateral nav a {
     padding: 4px 8px;
     border-left: 0;
-    border-radius: 3px;
+    border-radius: 2px;
   }
   .derecha {
     border-left: 0;
@@ -75,7 +126,7 @@ a {
 }
 
 .lateral {
-  background: var(--hondo);
+  background: var(--sala-hondo);
   border-right: 1px solid var(--filete);
   padding: 16px 0;
   overflow: auto;
@@ -83,30 +134,27 @@ a {
 
 .lateral .marca {
   display: block;
-  padding: 0 16px 12px;
-  color: var(--acento);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0 16px 14px;
+  color: var(--texto);
 }
 
 .lateral nav a {
   display: block;
   padding: 6px 16px;
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-size: 12.5px;
-  color: var(--hueso-2);
+  color: var(--texto-2);
   border-left: 2px solid transparent;
 }
 
 .lateral nav a:hover {
-  color: var(--hueso);
+  color: var(--texto);
 }
 
 .lateral nav a.activo {
-  color: var(--hueso);
-  border-left-color: var(--acento);
-  background: var(--panel);
+  color: var(--texto);
+  border-left-color: var(--texto);
+  background: var(--sala-panel);
 }
 
 .centro {
@@ -117,10 +165,15 @@ a {
   gap: 10px;
 }
 
+/* El título de la pieza, con la voz de la marca (MARCA.md, «La letra»). */
 .centro header h1 {
-  margin: 0 0 2px;
-  font-size: 18px;
-  font-weight: 600;
+  margin: 0 0 4px;
+  font-family: var(--font-marca);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .tira {
@@ -153,12 +206,12 @@ a {
   max-height: 260px;
   overflow: auto;
   padding: 10px 12px;
-  background: var(--hondo);
+  background: var(--sala-hondo);
   border: 1px solid var(--filete);
   border-radius: 4px;
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-size: 12px;
-  color: var(--hueso-2);
+  color: var(--texto-2);
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -170,7 +223,7 @@ a {
 }
 
 .derecha {
-  background: var(--hondo);
+  background: var(--sala-hondo);
   border-left: 1px solid var(--filete);
   padding: 16px;
   overflow: auto;
@@ -193,11 +246,11 @@ a {
   min-height: 360px;
   resize: vertical;
   padding: 10px;
-  background: var(--panel);
-  color: var(--hueso);
+  background: var(--sala-panel);
+  color: var(--texto);
   border: 1px solid var(--filete);
   border-radius: 4px;
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-size: 12px;
   line-height: 1.4;
   tab-size: 2;
@@ -205,12 +258,12 @@ a {
 
 .derecha textarea:focus {
   outline: none;
-  border-color: var(--filete-fuerte);
+  border-color: var(--texto);
 }
 
 .error {
-  color: #e2a158;
-  font-family: var(--mono);
+  color: var(--texto);
+  font-family: var(--font-dato);
   font-size: 12px;
 }
 
@@ -222,53 +275,65 @@ a {
 
 button {
   padding: 7px 12px;
-  background: var(--panel);
-  color: var(--hueso);
+  background: var(--sala-panel);
+  color: var(--texto);
   border: 1px solid var(--filete-fuerte);
-  border-radius: 4px;
+  border-radius: 0;
   font: inherit;
   font-size: 13px;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  border-color: var(--acento);
+  border-color: var(--texto);
 }
 
 button.fuerte {
-  background: var(--acento);
-  color: var(--fondo);
-  border-color: var(--acento);
+  background: var(--texto);
+  color: var(--sobre-texto);
+  border-color: var(--texto);
   font-weight: 600;
 }
 
 button:disabled {
-  opacity: 0.45;
+  border-style: dashed;
+  color: var(--dato);
   cursor: default;
+}
+
+button.fuerte:disabled {
+  background: none;
+  border-color: var(--filete-fuerte);
+}
+
+/* El foco de teclado: un anillo de 2 px en `foco`, separado 2 px del control. */
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
 }
 
 .fila {
   display: flex;
   gap: 14px;
   align-items: center;
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-size: 12px;
-  color: var(--hueso-2);
+  color: var(--texto-2);
 }
 
 .fila input {
   width: 64px;
   margin: 0 4px;
   padding: 4px 6px;
-  background: var(--panel);
-  color: var(--hueso);
+  background: var(--sala-panel);
+  color: var(--texto);
   border: 1px solid var(--filete);
-  border-radius: 3px;
+  border-radius: 2px;
   font: inherit;
 }
 
 .ocupado {
-  color: var(--acento);
+  color: var(--texto);
 }
 
 /* ── La portada: lista de experimentos ── */
@@ -279,30 +344,70 @@ button:disabled {
   padding: 48px 24px;
 }
 
+.portada-marca {
+  margin: 8px 0 28px;
+  color: var(--texto);
+}
+
+.migas .migas-marca {
+  display: inline-block;
+  vertical-align: -2px;
+  color: var(--texto);
+}
+
+.tablero-cabeza > a {
+  color: var(--texto);
+}
+
+/* El h1 de la portada es la marca misma; los grupos se rotulan con la serigrafía del manual. */
 .portada h1 {
-  color: var(--acento);
+  margin: 0;
+}
+
+.portada-version {
+  margin: -18px 0 28px;
+  font-family: var(--font-dato);
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 16px;
+  color: var(--dato);
+}
+
+.portada section + section {
+  margin-top: 36px;
+}
+
+.portada h2 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--filete);
+  font-family: var(--font-dato);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-2);
 }
 
 .portada a.tarjeta {
   display: block;
   padding: 12px 14px;
   margin: 8px 0;
-  background: var(--panel);
+  background: var(--sala-panel);
   border: 1px solid var(--filete);
   border-radius: 4px;
 }
 
 .portada a.tarjeta:hover {
-  border-color: var(--acento);
+  border-color: var(--texto);
 }
 
 .portada a.tarjeta b {
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-weight: 500;
-  color: var(--hueso-2);
+  color: var(--texto-2);
   margin-right: 10px;
 }
 
@@ -317,7 +422,7 @@ button:disabled {
 }
 
 .tira rect.celda:hover {
-  fill: rgba(230, 180, 60, 0.12);
+  fill: rgba(236, 236, 236, 0.08);
 }
 
 .tira rect.celda.llena {
@@ -338,9 +443,9 @@ button:disabled {
   z-index: 5;
   width: 190px;
   padding: 6px;
-  background: var(--panel);
+  background: var(--sala-panel);
   border: 1px solid var(--filete-fuerte);
-  border-radius: 6px;
+  border-radius: 4px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
@@ -361,14 +466,19 @@ button:disabled {
 }
 
 .menu-momentos button:hover {
-  background: var(--hondo);
+  background: var(--sala-hondo);
 }
 
+/* El tipo de momento se escribe (su letra), no se pinta: los colores son de los mundos de aparatos. */
 .punto {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--filete-fuerte);
+  font-family: var(--font-dato);
+  font-size: 10px;
+  color: var(--texto);
   flex: none;
 }
 
@@ -376,9 +486,8 @@ button:disabled {
 
 .ficha {
   padding: 10px 12px;
-  background: var(--hondo);
-  border: 1px solid var(--filete);
-  border-left: 3px solid var(--acento);
+  background: var(--sala-hondo);
+  border: 1px solid var(--filete-fuerte);
   border-radius: 4px;
 }
 
@@ -407,11 +516,11 @@ button:disabled {
   flex-direction: column;
   gap: 4px;
   font-size: 12.5px;
-  color: var(--hueso-2);
+  color: var(--texto-2);
 }
 
 .campo > span:first-child {
-  color: var(--hueso);
+  color: var(--texto);
 }
 
 .campo.casilla {
@@ -422,11 +531,11 @@ button:disabled {
 
 .campo input[type='range'] {
   width: 100%;
-  accent-color: var(--acento);
+  accent-color: var(--texto);
 }
 
 .campo b {
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-weight: 500;
   color: var(--dato);
 }
@@ -436,10 +545,10 @@ button:disabled {
 .perilla input[type='number'],
 .perilla select {
   padding: 4px 6px;
-  background: var(--panel);
-  color: var(--hueso);
+  background: var(--sala-panel);
+  color: var(--texto);
   border: 1px solid var(--filete);
-  border-radius: 3px;
+  border-radius: 2px;
   font: inherit;
   font-size: 12.5px;
 }
@@ -447,7 +556,7 @@ button:disabled {
 .campo input[type='number'],
 .perilla input[type='number'] {
   width: 84px;
-  font-family: var(--mono);
+  font-family: var(--font-dato);
 }
 
 .opciones {
@@ -463,19 +572,19 @@ button:disabled {
 }
 
 .opciones button.activo {
-  background: var(--acento);
-  color: var(--fondo);
-  border-color: var(--acento);
+  background: var(--texto);
+  color: var(--sobre-texto);
+  border-color: var(--texto);
   font-weight: 600;
 }
 
 .opciones.esquinas button {
-  font-family: var(--mono);
+  font-family: var(--font-dato);
 }
 
 .mini {
   width: 96px;
-  border-radius: 3px;
+  border-radius: 2px;
   border: 1px solid var(--filete);
 }
 
@@ -493,7 +602,7 @@ button:disabled {
 }
 
 .quitar:hover {
-  color: var(--hueso);
+  color: var(--texto);
 }
 
 .partes {
@@ -520,7 +629,7 @@ button:disabled {
 .seccion {
   border: 1px solid var(--filete);
   border-radius: 4px;
-  background: var(--panel);
+  background: var(--sala-panel);
 }
 
 .seccion > summary {
@@ -558,9 +667,9 @@ button:disabled {
 }
 
 .perilla.cambiada {
-  border-left-color: var(--acento);
-  background: var(--hondo);
-  border-radius: 0 4px 4px 0;
+  border-left-color: var(--texto);
+  background: var(--sala-hondo);
+  border-radius: 0;
 }
 
 .perilla-nombre {
@@ -579,7 +688,7 @@ button:disabled {
 
 .perilla .control input[type='range'] {
   flex: 1;
-  accent-color: var(--acento);
+  accent-color: var(--texto);
 }
 
 .seccion textarea {
@@ -587,11 +696,11 @@ button:disabled {
   min-height: 320px;
   resize: vertical;
   padding: 10px;
-  background: var(--hondo);
-  color: var(--hueso);
+  background: var(--sala-hondo);
+  color: var(--texto);
   border: 1px solid var(--filete);
   border-radius: 4px;
-  font-family: var(--mono);
+  font-family: var(--font-dato);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -600,13 +709,13 @@ button:disabled {
   margin-left: 8px;
   padding: 1px 7px;
   border: 1px solid var(--filete-fuerte);
-  border-radius: 10px;
-  color: var(--hueso-2);
+  border-radius: 2px;
+  color: var(--texto-2);
 }
 
 .chip.ocupado {
-  border-color: var(--acento);
-  color: var(--acento);
+  border-color: var(--texto);
+  color: var(--texto);
 }
 
 .derecha .casilla {
@@ -614,10 +723,902 @@ button:disabled {
   align-items: center;
   gap: 6px;
   font-size: 12.5px;
-  color: var(--hueso-2);
+  color: var(--texto-2);
 }
 
 .chip.error {
-  border-color: var(--rojo);
-  color: #e2a158;
+  border-color: var(--al-aire);
+  color: var(--texto);
+}
+
+/* ── La galería de estilos ── */
+
+.galeria {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.galeria .migas {
+  font-family: var(--font-dato);
+  font-size: 12px;
+  color: var(--dato);
+}
+
+.galeria .migas a:hover {
+  color: var(--texto);
+}
+
+.galeria h1 {
+  font-family: var(--font-marca);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--texto);
+  margin: 12px 0 8px;
+}
+
+.galeria > p.dato {
+  max-width: 72ch;
+  margin: 0 0 18px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.filtros > .dato {
+  width: 64px;
+}
+
+.filtros a {
+  padding: 3px 9px;
+  border: 1px solid var(--filete);
+  border-radius: 2px;
+  font-size: 12.5px;
+  color: var(--texto-2);
+}
+
+.filtros a:hover {
+  border-color: var(--filete-fuerte);
+  color: var(--texto);
+}
+
+.filtros a.activo {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+.estilos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.estilo {
+  display: flex;
+  flex-direction: column;
+  background: var(--sala-panel);
+  border: 1px solid var(--filete);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* La caja de la muestra tiene alto fijo: el video se ajusta adentro, sin
+   empujar la tarjeta con su tamaño propio (540 o 720 px). */
+.estilo .muestra {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 260px;
+  overflow: hidden;
+  background: var(--sala-hondo);
+  border-bottom: 1px solid var(--filete);
+}
+
+.estilo .muestra video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.estilo .muestra p {
+  padding: 0 24px;
+  text-align: center;
+}
+
+.estilo .cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  flex: 1;
+}
+
+.estilo .cuerpo p {
+  margin: 0;
+}
+
+/* El sello de los aparatos: la barra del mundo y el nombre serigrafiado (Manual de montaje). */
+.estilo .aparatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-family: var(--font-dato);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.estilo .aparatos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.estilo .aparatos i {
+  display: block;
+  width: 14px;
+  height: 4px;
+  background: var(--mundo);
+}
+
+.estilo header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.estilo h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.estilo .sello {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--filete-fuerte);
+  border-radius: 2px;
+  font-family: var(--font-dato);
+  font-size: 11px;
+  color: var(--texto-2);
+}
+
+.estado-aprobado .sello {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--sobre-texto);
+}
+
+.estado-rechazado .sello {
+  border-style: dashed;
+}
+
+.estado-rechazado .muestra video {
+  opacity: 0.85;
+}
+
+.estilo ul.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.estilo ul.chips li {
+  padding: 1px 8px;
+  background: var(--sala);
+  border: 1px solid var(--filete);
+  border-radius: 2px;
+  font-size: 12px;
+  color: var(--texto-2);
+}
+
+.estilo .miguel blockquote {
+  margin: 0 0 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--filete-fuerte);
+  color: var(--texto);
+  font-style: italic;
+}
+
+.estado-rechazado .miguel blockquote {
+  border-left-style: dashed;
+}
+
+.estilo ul.evitar {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--texto-2);
+  font-size: 13px;
+}
+
+/* Lo que hay que evitar se dice con palabras: el rojo es sólo de lo que se graba. */
+.estilo ul.evitar li::marker {
+  content: 'no ';
+  font-family: var(--font-dato);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.estilo footer {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--filete);
+  overflow-wrap: anywhere;
+}
+
+.estilo footer a {
+  color: var(--texto-2);
+  text-decoration: underline;
+  text-decoration-color: var(--filete-fuerte);
+}
+
+.estilo .tecnica {
+  color: var(--texto-2);
+}
+
+/* Las versiones de un proyecto, arriba del reproductor. */
+.versiones { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin-top: 8px; }
+.versiones a { padding: 2px 8px; border: 1px solid var(--filete-fuerte); border-radius: 2px; font-size: 12px; text-decoration: none; color: inherit; }
+.versiones a.activo { background: var(--texto); border-color: var(--texto); color: var(--sobre-texto); }
+
+/* El veredicto en la tarjeta de un estilo: unas palabras y tres botones. */
+.veredicto { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.veredicto input {
+  width: 100%; padding: 5px 8px; background: var(--sala); border: 1px solid var(--filete); border-radius: 2px;
+  color: var(--texto); font: inherit; font-size: 13px;
+}
+.veredicto input:focus { outline: none; border-color: var(--texto); }
+.veredicto .botones { display: flex; flex-wrap: wrap; gap: 6px; }
+.veredicto button {
+  padding: 3px 12px; background: transparent; border: 1px solid var(--filete-fuerte); border-radius: 2px;
+  color: var(--texto-2); font: inherit; font-size: 12px; cursor: pointer;
+}
+.veredicto button:hover:not(:disabled) { color: var(--texto); border-color: var(--texto-2); }
+.veredicto button:disabled { border-style: dashed; color: var(--dato); cursor: default; }
+.veredicto button.v-aprobado.activo { background: var(--texto); border-color: var(--texto); color: var(--sobre-texto); }
+.veredicto button.v-a-medias.activo { background: var(--texto); border-color: var(--texto); color: var(--sobre-texto); }
+.veredicto button.v-rechazado.activo { background: var(--texto); border-color: var(--texto); color: var(--sobre-texto); }
+.veredicto button.v-deshacer { margin-left: auto; border-style: dashed; }
+
+/* La muestra, en el probador o en su video: dos pestañas arriba a la izquierda. */
+.estilo .muestra .pestanas { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; z-index: 1; }
+.estilo .muestra .pestanas button {
+  padding: 2px 9px; background: rgba(10, 10, 10, 0.78); border: 1px solid var(--filete); border-radius: 2px;
+  color: var(--texto-2); font: inherit; font-size: 11.5px; cursor: pointer;
+}
+.estilo .muestra .pestanas button.activo { border-color: var(--texto); color: var(--texto); }
+.estilo p.probador a { color: var(--texto-2); text-decoration: underline; text-decoration-color: var(--filete-fuerte); }
+.estilo p.probador.error, .dato.error { color: var(--texto); }
+.galeria p.entrada-comparar { margin: 0 0 14px; }
+.galeria p.entrada-comparar a { color: var(--texto); }
+
+/* Elegir entre dos: las muestras lado a lado (una sobre otra en pantallas angostas). */
+.comparador { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.comparador .lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.comparador .lado {
+  margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  background: var(--sala-panel); border: 1px solid var(--filete); border-radius: 4px; padding: 10px;
+}
+.comparador .pantalla { position: relative; aspect-ratio: 3 / 2; max-width: 100%; background: var(--sala-hondo); }
+.comparador .pantalla video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.comparador figcaption p { margin: 4px 0 0; color: var(--texto-2); font-size: 13px; }
+.comparador button {
+  padding: 5px 14px; background: transparent; border: 1px solid var(--filete-fuerte); border-radius: 2px;
+  color: var(--texto-2); font: inherit; font-size: 13px; cursor: pointer;
+}
+.comparador button:hover:not(:disabled) { color: var(--texto); border-color: var(--texto-2); }
+.comparador button:disabled { opacity: 0.5; cursor: default; }
+.comparador button.elegir { border-color: var(--texto); color: var(--texto); align-self: stretch; }
+.comparador .mando { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.comparador .mando button.otro { margin-left: auto; border-style: dashed; }
+
+
+/* -- La galeria de textos (/textos): los letreros en vivo -- */
+
+.probar-texto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.probar-texto input {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--sala-hondo);
+  border: 1px solid var(--filete);
+  border-radius: 4px;
+  color: var(--texto);
+  font: inherit;
+}
+
+.probar-texto input:focus {
+  outline: none;
+  border-color: var(--texto);
+}
+
+.probar-texto .filtros {
+  flex-basis: 100%;
+}
+
+.filtros button {
+  padding: 3px 9px;
+  background: none;
+  border: 1px solid var(--filete);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.filtros button:hover {
+  border-color: var(--filete-fuerte);
+  color: var(--texto);
+}
+
+.filtros button.activo {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+h2.familia-texto {
+  margin: 30px 0 0;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.letrero .muestra {
+  display: block;
+  height: auto;
+}
+
+/* ── La consola de diales (direccion/CONSOLA.md) ── */
+
+.tablero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 520px);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+}
+
+@media (max-width: 1100px) {
+  .tablero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    height: auto;
+  }
+}
+
+.tablero-vacio {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.tablero-cabeza {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--filete);
+}
+
+.tablero-cabeza h1 {
+  margin: 0 8px 0 0;
+  font-family: var(--font-marca);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.tablero select,
+.tablero input:not([type]),
+.tablero input[type="text"] {
+  padding: 6px 8px;
+  background: var(--sala-hondo);
+  color: var(--texto);
+  border: 1px solid var(--filete-fuerte);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 13px;
+  max-width: 100%;
+}
+
+.tablero-sesion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.tablero-vista {
+  overflow: auto;
+  padding: 14px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tablero-pantalla {
+  position: relative;
+  flex-shrink: 0;
+  background: #000;
+  border: 1px solid var(--filete);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.tablero-pantalla canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 62vh;
+  width: auto;
+  height: auto;
+}
+
+.tablero-sin-fuente {
+  position: absolute;
+}
+
+.tablero-antes,
+.tablero-rec {
+  position: absolute;
+  top: 8px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: var(--font-dato);
+  font-size: 12px;
+  background: rgba(10, 10, 10, 0.75);
+}
+
+.tablero-antes {
+  left: 8px;
+  color: var(--texto);
+}
+
+.tablero-rec {
+  right: 8px;
+  color: var(--texto);
+}
+
+/* La luz de estudio: el punto en `al-aire`, la palabra en `texto`. */
+.tablero-rec::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--al-aire);
+  box-shadow: 0 0 6px var(--al-aire);
+}
+
+.tablero-fuente {
+  display: none;
+}
+
+.tablero-transporte,
+.tablero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tablero-boton-grande {
+  min-width: 46px;
+  font-size: 15px;
+}
+
+.tablero-reloj {
+  min-width: 118px;
+}
+
+.tablero-barra {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 200px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.tablero-barra input[type="range"] {
+  width: 100%;
+  accent-color: var(--texto);
+  position: relative;
+  z-index: 2;
+}
+
+.tablero-marca {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  z-index: 1;
+}
+
+.tablero-marca.entrada {
+  background: var(--dato);
+}
+
+.tablero-marca.salida {
+  background: var(--texto-2);
+}
+
+.tablero-pistas-mini {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tablero-pistas-mini polyline {
+  fill: none;
+  stroke: var(--al-aire);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.9;
+}
+
+.tablero-casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--texto-2);
+}
+
+.tablero button.activo {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+.tablero-grabar {
+  color: var(--texto-2);
+}
+
+.tablero-grabar.activo {
+  background: none;
+  border-color: var(--al-aire) !important;
+  box-shadow: inset 0 0 0 1px var(--al-aire);
+  color: var(--texto) !important;
+}
+
+.tablero-render {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.tablero-renderizar {
+  background: var(--texto);
+  color: var(--sobre-texto);
+  border-color: var(--texto);
+  font-weight: 600;
+}
+
+.tablero-aviso {
+  cursor: pointer;
+  color: var(--texto);
+}
+
+.tablero-lista {
+  border-top: 1px solid var(--filete);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tablero-lista h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.tablero-pista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.tablero-pista button {
+  margin-left: auto;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+.tablero-log {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  padding: 8px 10px;
+  background: var(--sala-hondo);
+  border: 1px solid var(--filete);
+  border-radius: 4px;
+  font-family: var(--font-dato);
+  font-size: 11.5px;
+  color: var(--texto-2);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.tablero-salida {
+  width: 100%;
+  max-height: 46vh;
+  background: #000;
+  border-radius: 4px;
+}
+
+.tablero-salida-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  background: transparent;
+  border-color: var(--filete);
+}
+
+.tablero-rack {
+  overflow: auto;
+  padding: 14px 16px 40px;
+  border-left: 1px solid var(--filete);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--sala-hondo);
+}
+
+@media (max-width: 1100px) {
+  .tablero-rack {
+    border-left: 0;
+    border-top: 1px solid var(--filete);
+  }
+}
+
+.tablero-sumar {
+  display: flex;
+  gap: 8px;
+}
+
+.tablero-sumar select {
+  flex: 1;
+}
+
+.tablero-modulo {
+  background: var(--sala-panel);
+  border: 1px solid var(--filete);
+  border-radius: 4px;
+  padding: 10px 12px 12px;
+}
+
+.tablero-modulo.apagado {
+  opacity: 0.55;
+}
+
+.tablero-modulo > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* El nombre del aparato, serigrafiado: `serigrafia` del manual. */
+.tablero-modulo > header b {
+  font-family: var(--font-dato);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tablero-modulo .chip {
+  margin-left: 0;
+  font-size: 11px;
+}
+
+.tablero-modulo .chip-render {
+  border-style: dashed;
+  color: var(--dato);
+}
+
+.tablero-mover {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.tablero-mover button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.tablero-led {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sala-hondo);
+  border: 1px solid var(--filete-fuerte);
+}
+
+/* El LED encendido toma el color del mundo del aparato (`--mundo`, que pone el módulo). */
+.tablero-led.encendido {
+  background: var(--mundo, var(--texto));
+  border-color: var(--mundo, var(--texto));
+  box-shadow: 0 0 6px var(--mundo, var(--texto));
+}
+
+.tablero-doc {
+  margin: 6px 0 0;
+  font-family: var(--font-texto);
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--texto-2);
+}
+
+.tablero-diales {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 8px 4px;
+  margin-top: 10px;
+}
+
+.dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 0 4px;
+  border-radius: 4px;
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.dial:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.dial.aprendiendo {
+  cursor: crosshair;
+  box-shadow: 0 0 0 1px var(--filete-fuerte) inset;
+}
+
+.dial.atada .dial-nombre::after {
+  content: " ·m";
+  color: var(--dato);
+}
+
+.dial-pista {
+  fill: none;
+  stroke: var(--filete-fuerte);
+  stroke-width: 3;
+  stroke-linecap: butt;
+}
+
+/* El arco se llena con el color del mundo del aparato; automatizado, lo dice el punto `al-aire`. */
+.dial-lleno {
+  fill: none;
+  stroke: var(--mundo, var(--mundo-senal));
+  stroke-width: 3;
+  stroke-linecap: butt;
+}
+
+.dial.tocada .dial-lleno {
+  stroke: var(--texto);
+}
+
+.dial-marca {
+  fill: var(--filete-fuerte);
+}
+
+.dial-cuerpo {
+  fill: var(--sala-alto);
+  stroke: var(--filete-fuerte);
+  stroke-width: 1;
+}
+
+.dial-aguja {
+  stroke: var(--texto);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.dial-grabada {
+  fill: var(--al-aire);
+}
+
+.dial-nombre {
+  font-size: 11px;
+  color: var(--texto-2);
+  text-align: center;
+  line-height: 1.15;
+  max-width: 76px;
+  overflow-wrap: anywhere;
+}
+
+.dial-valor {
+  font-family: var(--font-dato);
+  font-size: 10.5px;
+  color: var(--dato);
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dial-si-no {
+  cursor: default;
+  justify-content: center;
+}
+
+.dial-si-no button {
+  padding: 4px 10px;
+  font-size: 12px;
+  margin: 10px 0 6px;
+}
+
+.dial-si-no button.encendido {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+.tablero-texto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tablero-texto input {
+  flex: 1;
+  min-width: 0;
 }

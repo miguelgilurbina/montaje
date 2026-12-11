@@ -25,6 +25,8 @@ type Props = {
   onSeleccionar: (sel: Seleccion) => void;
   onAgregar: (compas: number, tipo: TipoMomento) => void;
   onMover: (sel: Seleccion, compas: number) => void;
+  /** Un ancho fijo en px (en un video no hay ventana que medir); sin esto, el de su caja. */
+  ancho?: number;
 };
 
 /**
@@ -35,7 +37,8 @@ type Props = {
  */
 export default function Tira(p: Props) {
   const caja = useRef<HTMLDivElement>(null);
-  const [W, setW] = useState(1000);
+  const [medido, setW] = useState(1000);
+  const W = p.ancho ?? medido;
   const [menu, setMenu] = useState<{compas: number; x: number} | null>(null);
   const [arrastre, setArrastre] = useState<{sel: Seleccion; x0: number; compas: number; movido: boolean} | null>(null);
 
@@ -115,13 +118,13 @@ export default function Tira(p: Props) {
           setArrastre(null);
         }}
       >
-        <rect x={0} y={0} width={W} height={ALTO} fill="#07090d" />
-        {musica ? <polygon points={curva} fill="#3a4b61" /> : null}
+        <rect x={0} y={0} width={W} height={ALTO} style={{fill: 'var(--sala-hondo)'}} />
+        {musica ? <polygon points={curva} style={{fill: 'var(--sala-alto)', stroke: 'var(--texto-2)', strokeWidth: 1}} /> : null}
         {inicios.map((t, i) => (
-          <line key={`l${i}`} x1={x(t)} x2={x(t)} y1={0} y2={ALTO} stroke={i % 4 === 0 ? '#5a6d85' : '#1f2c3e'} strokeWidth={1} />
+          <line key={`l${i}`} x1={x(t)} x2={x(t)} y1={0} y2={ALTO} style={{stroke: i % 4 === 0 ? 'var(--filete-fuerte)' : 'var(--filete)'}} strokeWidth={1} />
         ))}
         {!musica ? (
-          <text x={W / 2} y={ALTO_CURVA / 2} fill="#7e93aa" fontSize={12} textAnchor="middle">
+          <text x={W / 2} y={ALTO_CURVA / 2} style={{fill: 'var(--dato)', fontFamily: 'var(--font-dato)'}} fontSize={12} textAnchor="middle">
             sin análisis de música: corre «Analizar música» para ver los compases
           </text>
         ) : null}
@@ -138,7 +141,7 @@ export default function Tira(p: Props) {
                 y={Y_FILA}
                 width={Math.max(1, anchoCeldas(c, 1) - 1)}
                 height={ALTO_FILA}
-                fill={destino ? 'rgba(230,180,60,0.25)' : 'transparent'}
+                fill={destino ? 'rgba(236,236,236,0.14)' : 'transparent'}
                 onPointerDown={(e) => {
                   e.stopPropagation();
                   if (quien) return;
@@ -147,7 +150,7 @@ export default function Tira(p: Props) {
                 }}
               />
               {c % cadaCuantos === 0 ? (
-                <text x={celdaX(c) + 3} y={ALTO - 5} fill="#7e93aa" fontSize={10} fontFamily="ui-monospace, monospace" pointerEvents="none">
+                <text x={celdaX(c) + 3} y={ALTO - 5} style={{fill: 'var(--dato)', fontFamily: 'var(--font-dato)'}} fontSize={10} pointerEvents="none">
                   {c}
                 </text>
               ) : null}
@@ -173,11 +176,11 @@ export default function Tira(p: Props) {
                 setArrastre({sel: b.sel, x0: e.clientX, compas: b.compas, movido: false});
               }}
             >
-              <rect x={celdaX(c) + 1} y={Y_FILA + 3} width={ancho} height={ALTO_FILA - 6} rx={3} fill={MOMENTOS[b.tipo]?.color ?? '#eee6d4'} stroke={elegido ? '#e6b43c' : 'none'} strokeWidth={2}>
+              <rect x={celdaX(c) + 1} y={Y_FILA + 3} width={ancho} height={ALTO_FILA - 6} style={{fill: 'var(--sala-panel)', stroke: elegido ? 'var(--foco)' : 'var(--filete-fuerte)'}} strokeWidth={elegido ? 2 : 1}>
                 <title>{MOMENTOS[b.tipo]?.nombre ?? b.tipo}</title>
               </rect>
               {ancho > 16 ? (
-                <text x={celdaX(c) + 1 + ancho / 2} y={Y_FILA + ALTO_FILA / 2 + 4} fill="#eee6d4" fontSize={11} fontWeight={600} textAnchor="middle" pointerEvents="none" fontFamily="ui-monospace, monospace">
+                <text x={celdaX(c) + 1 + ancho / 2} y={Y_FILA + ALTO_FILA / 2 + 4} style={{fill: 'var(--texto)', fontFamily: 'var(--font-dato)'}} fontSize={11} fontWeight={600} textAnchor="middle" pointerEvents="none">
                   {b.rotulo}
                 </text>
               ) : null}
@@ -185,7 +188,7 @@ export default function Tira(p: Props) {
           );
         })}
 
-        <line x1={x(frame / fps)} x2={x(frame / fps)} y1={0} y2={Y_FILA} stroke="#e6b43c" strokeWidth={2} pointerEvents="none" />
+        <line x1={x(frame / fps)} x2={x(frame / fps)} y1={0} y2={Y_FILA} style={{stroke: 'var(--texto)'}} strokeWidth={2} pointerEvents="none" />
       </svg>
 
       {menu ? (
@@ -200,7 +203,7 @@ export default function Tira(p: Props) {
                 setMenu(null);
               }}
             >
-              <span className="punto" style={{background: MOMENTOS[t].color}} />
+              <span className="punto">{MOMENTOS[t].letra}</span>
               {MOMENTOS[t].nombre}
             </button>
           ))}

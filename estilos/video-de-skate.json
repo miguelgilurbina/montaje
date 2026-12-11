@@ -1,0 +1,55 @@
+{
+ "nombre": "Video de skate",
+ "frase": "El video de skate de fines de los 90: el ojo de pez delante de una cámara MiniDV (la VX1000), en 4:3 con barras, los bordes muy afilados y lo que se mueve rápido peinado por los dos campos de cada cuadro.",
+ "para": [
+  "subir la energía",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "lente",
+    "barril": 1.6,
+    "vineta": 0.6,
+    "aberracion": 1.2
+   },
+   {
+    "aparato": "sensor",
+    "resolucion": [
+     640,
+     480
+    ],
+    "ruido": 0.3,
+    "detalle": 1.2,
+    "rango": 0.6,
+    "aliasing": 0.0,
+    "entrelazado": 1.0
+   },
+   {
+    "aparato": "compresion",
+    "modo": "dv",
+    "calidad": 0.85
+   }
+  ]
+ },
+ "estado": "a medias",
+ "miguel": [
+  "el ojo de pez y el skate se parecen"
+ ],
+ "visto_en": [
+  "25-mas-aparatos"
+ ],
+ "evitar": [
+  "las caras de cerca: se deforman",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ],
+ "veredicto": {
+  "estado": "a medias",
+  "fecha": "2026-11-21",
+  "via": "chat"
+ }
+}

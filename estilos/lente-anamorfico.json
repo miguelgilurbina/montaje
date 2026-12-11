@@ -1,0 +1,38 @@
+{
+ "nombre": "Lente anamórfico",
+ "frase": "Las luces del video estiradas en rayas horizontales azuladas, como en el cine anamórfico, con un poco de color corrido en los bordes. Sale sólo de las luces que hay: para material de noche, faroles, focos de autos.",
+ "para": [
+  "destacar",
+  "abrir"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "lente",
+    "raya": 1.5,
+    "aberracion": 0.4,
+    "vineta": 0.3
+   }
+  ]
+ },
+ "estado": "a medias",
+ "miguel": [
+  "el anamorfico parece más una animación que un efecto"
+ ],
+ "visto_en": [
+  "25-mas-aparatos"
+ ],
+ "evitar": [
+  "material sin luces puntuales (el banco del probador): no se ve; con un sol dibujado encima parece agregado (Miguel: «parece más una animación que un efecto»)",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ],
+ "veredicto": {
+  "estado": "a medias",
+  "fecha": "2026-11-21",
+  "via": "chat"
+ }
+}

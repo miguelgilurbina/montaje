@@ -1,0 +1,40 @@
+{
+ "nombre": "El rótulo de la mesa",
+ "familia": "rotulos",
+ "frase": "Cómo se nombra un aparato o un estilo en montaje: el nombre en Instrument Sans y debajo su mundo, serigrafiado en mono y mayúsculas.",
+ "para": [
+  "dato",
+  "presentar",
+  "tutorial"
+ ],
+ "fuente": "Instrument Sans",
+ "peso": 600,
+ "tamano": 0.048,
+ "color": "#ececec",
+ "lugar": "abajo-izquierda",
+ "ancho": 0.6,
+ "secundario": {
+  "fuente": "Martian Mono",
+  "peso": 600,
+  "tamano": 0.022,
+  "mayusculas": true,
+  "espaciado": 0.08,
+  "color": "#b4b4b4"
+ },
+ "entrada": {
+  "tipo": "barrido",
+  "dura": 0.6
+ },
+ "salida": {
+  "tipo": "fundido",
+  "dura": 0.4
+ },
+ "ejemplo": {
+  "texto": "Noche americana",
+  "secundario": "color · la luz"
+ },
+ "fondo": "oscuro",
+ "origen": "Manual de montaje: el texto se lee, el dato se mide",
+ "estado": "propuesta",
+ "miguel": []
+}
