@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Marca from '@/components/Marca';
 import {listar} from '@/lib/proyectos';
+import paquete from '@/package.json';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +12,7 @@ export default function Portada() {
       <h1>
         <Marca alto={56} className="portada-marca" />
       </h1>
+      <p className="portada-version">v{paquete.version}</p>
       <section>
         <h2>Herramientas</h2>
         <Link href="/estilos" className="tarjeta">

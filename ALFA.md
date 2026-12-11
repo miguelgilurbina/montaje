@@ -50,16 +50,23 @@ Cada punto lo decide o lo hace Miguel; lo marcado ✓ ya está en el repo.
 - [ ] **Revisión de privacidad antes de subir** (el repo es público): que no entren los timelines del 22, `AGENTS.md`,
       nada del proyecto 23, ni direcciones de páginas privadas. Un `git grep` de nombres y rutas personales sobre lo
       que se va a subir, como antes de cada push.
-- [ ] **La identidad visual** (`MARCA.md`): la marca, la sala y los siete mundos, aplicados a todo el panel. Miguel,
-      el 2026-11-24: «hacer un overhaul visual a todo montaje, y luego vamos con el teaser para lanzarlo». Primer
-      paso en la rama `identidad-visual`.
-- [ ] **El teaser** (`direccion/TEASER.md`): elegir concepto y material, y hacerlo con montaje mismo. El material
-      sale del archivo de Midjourney de Miguel; el cartón final, con la marca nueva.
+- [x] **La identidad visual** (`MARCA.md`): la marca, la sala y los siete mundos, aplicados a todo el panel. Miguel,
+      el 2026-11-24: «hacer un overhaul visual a todo montaje, y luego vamos con el teaser para lanzarlo». En la rama
+      `identidad-visual`.
+- [ ] **El video de presentación** (experimento 41, `proyectos/41-presentacion-de-montaje/`): Miguel eligió el
+      2026-12-09 «La mesa primero» (unos 75 s), música escrita en código con el sonido de los aparatos y su archivo de
+      midjourney.com como material. Hecho con montaje mismo; falta su veredicto. Del 37 (el teaser) queda la idea de un
+      loop corto para el README, que sale del mismo armado.
+- [ ] **Las mejoras de la interfaz para quien llega**: propuestas en un lienzo privado de Miguel (P1 la portada con
+      «Empezar aquí», P2 la consola vacía con el material de prueba; P3 y P4 pueden ir después). Esperan su elección.
 - [ ] **El manual de usuario**: instalar, el primer video con `demo`, el panel, la consola, la galería y el
       veredicto, la mesa analógica; en español, con una página corta en inglés.
-- [ ] **El README renovado**: la marca arriba, el loop del teaser, qué es en dos líneas, cómo probarlo sin material
-      propio y el enlace al manual de usuario.
-- [ ] **Las notas de la versión** (abajo, en borrador) y la etiqueta `v0.1.0-alfa`.
+- [ ] **El README renovado**: hecho arriba (la marca, qué es en una línea, «Qué tiene», un párrafo en inglés y «Probar
+      en cinco minutos»); falta el video, que se sube como adjunto de GitHub al publicar, y el enlace al manual de
+      usuario.
+- [ ] **Las notas de la versión** (`CHANGELOG.md`, que también dice cómo se versiona) y la etiqueta `v0.1.0-alfa`,
+      que va cuando Miguel mergee el PR a `main`. La versión vive en `package.json`; `python montaje.py --version` y la
+      portada del panel la leen de ahí.
 - [ ] **Una prueba en otra máquina**, desde cero: clonar, instalar, `demo`, panel, consola, render. Si se puede, en
       macOS o Linux.
 - [ ] **Dónde anunciar** (abajo) y en qué orden.

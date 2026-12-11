@@ -362,6 +362,9 @@ def main() -> None:
     from . import catalogo, musica, planificar
 
     ap = argparse.ArgumentParser(prog="montaje", description=__doc__)
+    # La versión vive en un solo lugar, package.json (la lee también el panel); CHANGELOG.md dice qué trae cada una.
+    version = leer_json(RAIZ / "package.json")["version"]
+    ap.add_argument("--version", action="version", version=f"montaje {version}")
     sub = ap.add_subparsers(dest="comando", required=True)
 
     def nuevo(nombre: str, ayuda: str):

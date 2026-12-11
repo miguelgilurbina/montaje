@@ -5,23 +5,53 @@
   </picture>
 </h1>
 
-Un harness para editar video **con** un agente de IA (Claude Code), no a pesar
-de él. La edición vive en un archivo de texto, `timeline.json`, que la persona
-y el agente leen y escriben; [Remotion](https://www.remotion.dev) lo dibuja y lo
-renderiza; Python escucha la música y planifica los cortes; ffmpeg hace la
-postproducción. El agente no ve el video correr: lee la canción como números,
-las imágenes como catálogo y el render como hojas de contacto, y escribe la
-edición. La persona mira, opina y corrige.
+<p align="center"><b>Editar video con un agente de IA, en español, con una mesa de aparatos analógicos simulados en su señal.</b></p>
 
-Nació para los videos de [Curiana Radio](https://curianaradio.com): montajes de
-cientos de imágenes al pulso de una canción. Está escrito en español, de
-principio a fin, a propósito.
+<p align="center"><code>v0.1.0-alfa</code> · código abierto (MIT) · corre en tu computador · <a href="CHANGELOG.md">versiones</a></p>
 
-> *English:* a text-first video editing harness for working with an AI coding
-> agent. The edit is a `timeline.json`; Remotion renders it; Python analyses the
-> music (beats, bars, energy, key) and plans the cuts; ffmpeg does sound design,
-> glitches, idents and mastering. The agent reads contact sheets instead of
-> watching video. Docs and code are in Spanish.
+<!-- La presentación (74 s, hecha con montaje mismo: proyectos/41-presentacion-de-montaje). Se sube como adjunto de
+GitHub al publicar la alfa y su enlace va aquí. -->
+
+## Qué tiene
+
+- **La mesa analógica.** Una imagen pasa por la cinta VHS, la antena, el televisor de tubo, el Super 8, la imprenta,
+  el cine mudo o un zoótropo, y los defectos salen de cómo funcionaba cada aparato, no de un filtro pintado encima.
+  Cada uno con sus referencias y, cuando tiene un momento que se oye, su sonido.
+- **La consola de diales.** La mesa a mano y en vivo: giras un dial con el video corriendo, queda grabado, y el motor
+  lo renderiza igual.
+- **El agente.** La edición vive en un archivo de texto, `timeline.json`, que la persona y el agente (Claude Code)
+  leen y escriben. El agente no ve el video correr: lee la canción como números, las imágenes como catálogo y el
+  render como hojas de contacto, y escribe la edición. La persona mira, opina y corrige.
+- **El corte al pulso.** La canción leída en golpes, compases y energía, y el montaje que la sigue.
+- **La galería con veredictos.** Cada estilo con su receta, su muestra en el mismo banco y lo que dijo quien dirige:
+  ● sí, ◐ a medias, ○ no. El agente propone desde lo aprobado.
+
+Nació para los videos de [Curiana Radio](https://curianaradio.com) y está escrito en español de principio a fin, a
+propósito. [Remotion](https://www.remotion.dev) dibuja y renderiza, Python escucha la música y planifica, ffmpeg hace
+la postproducción, y todo corre en tu máquina.
+
+> *English:* edit video with an AI agent, in Spanish, with a desk of analog devices simulated in their signal (VHS
+> tape, antenna, CRT, Super 8, print, silent-film color, optical toys) and a dial console to play them live: what you
+> turn while the video runs is recorded and rendered by the engine. The edit is a text file (`timeline.json`) that you
+> and the agent both write; the agent reads the song as numbers and the render as contact sheets. Remotion renders,
+> Python analyses the music and plans the cuts, ffmpeg finishes. Local, MIT, alpha. Docs and code are in Spanish.
+
+## Probar en cinco minutos
+
+Hace falta Node.js 22 o más nuevo, Python 3.11 o más nuevo y `ffmpeg` en el PATH.
+
+```bash
+git clone https://github.com/miguelgilurbina/montaje && cd montaje
+npm install
+python -m pip install --user -r requirements.txt
+python montaje.py demo        # material de prueba hecho con código, CC0
+npm run panel                 # el panel en http://127.0.0.1:3310 → «consola»
+```
+
+En la consola: elige `demo/clips/cielo-con-sol.mp4`, parte de una cadena de la galería (por ejemplo `cinta-gastada`)
+y gira. Más abajo, [cómo seguir con tus propias imágenes](#empezar-con-tus-imágenes).
+
+## Cómo se ve el flujo
 
 ```
 imágenes ──catalogo──▶ catalogo.json ─┐
@@ -105,7 +135,7 @@ npm install
 python -m pip install --user -r requirements.txt
 ```
 
-## Probar sin material propio
+## La consola con el material de prueba
 
 ```bash
 python montaje.py demo        # cinco clips hechos con código, CC0 → ~/Videos/montaje/demo/clips/
@@ -115,7 +145,8 @@ npm run panel                 # el panel en http://127.0.0.1:3310 → «consola�
 En la consola: elige `demo/clips/cielo-con-sol.mp4`, parte de una cadena de la galería (por
 ejemplo `destello-de-sol` o `cinta-gastada`) y gira. Con **grabar** encendido y el video
 corriendo, lo que giras queda escrito; **renderizar con el motor** saca el video de verdad a
-`~/Videos/montaje/consola/renders/`, con su receta al lado.
+`~/Videos/montaje/consola/renders/`, con su receta al lado. Una sesión guardada se vuelve a
+abrir con `/consola?sesion=<nombre>`.
 
 Desde la línea de comandos, lo mismo sin el panel:
 
@@ -212,7 +243,8 @@ están en el repo.
 - `py/montaje/`: catálogo, análisis de música, planificador y modos (`collage`,
   `cinta`, `actos`), marca y logo, sonido, señal, ensamblado, publicación.
 - `src/`: la composición de Remotion (`Montaje.tsx`) y los tipos del timeline
-  (`tipos.ts`).
+  (`tipos.ts`); en `src/presentacion/`, la del video que presenta montaje, que dibuja la
+  interfaz con los componentes del panel.
 - `app/`, `components/`, `lib/`: el panel (Next): páginas, reproductor, tira,
   servidor de medios con rangos, los comandos como API y la consola de diales
   (`components/Consola.tsx`; los shaders de la vista previa en `lib/consola-gl.ts`).
@@ -224,6 +256,11 @@ están en el repo.
   `python montaje.py identidad`) y las reglas de su identidad: la sala, la franja y
   los siete mundos de aparatos. `fuentes/`: las tipografías libres que usan el
   panel y los letreros, cada una con su licencia.
+
+## Versiones
+
+`python montaje.py --version` dice cuál tienes; [`CHANGELOG.md`](CHANGELOG.md), qué trae cada una y cómo se numeran.
+Es una alfa: se probó en Windows 11, y macOS y Linux están sin probar.
 
 ## Licencias
 
