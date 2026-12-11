@@ -1,0 +1,446 @@
+{
+  "titulo": "41 · La presentación de montaje",
+  "idea": "El video que presenta montaje para la alfa: la mesa primero (una imagen por todos los aparatos), después la consola a mano, el pedido al agente, el corte al pulso, la galería con sus veredictos y el cartón. Lo arma `armar.py` con el motor y con la composición `Presentacion` de Remotion, que dibuja la interfaz con los componentes del panel.",
+  "fuentes": [],
+  "salida": {
+    "ancho": 1920,
+    "alto": 1080,
+    "fps": 30,
+    "fondo": "#101010"
+  },
+  "componer": {
+    "bpm": 120,
+    "tonalidad": "la menor",
+    "progresion": "i VI III VII",
+    "semilla": 7,
+    "archivo": "audio/compuesta.wav",
+    "forma": [
+      {
+        "nombre": "sintonía",
+        "compases": 2,
+        "capas": [
+          "pad"
+        ]
+      },
+      {
+        "nombre": "la marca",
+        "compases": 2,
+        "capas": [
+          "pad",
+          "bajo",
+          "arpegio"
+        ],
+        "golpe": true
+      },
+      {
+        "nombre": "los aparatos",
+        "compases": 8,
+        "capas": [
+          "pad",
+          "arpegio",
+          "bajo",
+          "bombo",
+          "toque",
+          "charles",
+          "maraca"
+        ],
+        "golpe": true
+      },
+      {
+        "nombre": "a mano",
+        "compases": 6,
+        "capas": [
+          "pad",
+          "arpegio",
+          "bajo",
+          "charles"
+        ],
+        "golpe": true
+      },
+      {
+        "nombre": "o se lo pides",
+        "compases": 6,
+        "capas": [
+          "pad",
+          "arpegio",
+          "bajo",
+          "toque",
+          "charles"
+        ]
+      },
+      {
+        "nombre": "al pulso",
+        "compases": 5,
+        "capas": [
+          "pad",
+          "arpegio",
+          "bajo",
+          "bombo",
+          "toque",
+          "charles",
+          "maraca"
+        ],
+        "golpe": true
+      },
+      {
+        "nombre": "la galería",
+        "compases": 4,
+        "capas": [
+          "pad",
+          "arpegio",
+          "bajo",
+          "bombo",
+          "toque",
+          "charles",
+          "maraca"
+        ]
+      },
+      {
+        "nombre": "el cartón",
+        "compases": 3,
+        "capas": [
+          "pad",
+          "bajo"
+        ],
+        "golpe": true
+      }
+    ]
+  },
+  "presentacion": {
+    "nota": "Videos de Miguel en midjourney.com, elegidos de su archivo y bajados por él (2026-12-09). Quedan en <medios>/41-presentacion-de-montaje/midjourney/ con su número del archivo y su escena (traer.py).",
+    "material": "41-presentacion-de-montaje/midjourney",
+    "sintonia": {
+      "clip": "041-sintonia.mp4",
+      "automatizacion": "../37-el-teaser-de-la-alfa/sintonia.json"
+    },
+    "aparatos": [
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 0.0,
+        "cadena": "camara-de-los-90"
+      },
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 1.0,
+        "cadena": "super-8-de-la-familia"
+      },
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 2.0,
+        "cadena": "celular-de-2006"
+      },
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 0.5,
+        "cadena": "fotocopia"
+      },
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 1.5,
+        "cadena": "antena-lejana"
+      },
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 0.8,
+        "cadena": "colorizador-de-tintas"
+      },
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 0.2,
+        "cadena": "pelicula-destenida"
+      },
+      {
+        "clip": "149-galeria.mp4",
+        "desde": 1.8,
+        "cadena": "super-8-escaneado"
+      }
+    ],
+    "consola": {
+      "clip": "033-consola.mp4",
+      "sesion": "presentacion-41",
+      "semilla": 27,
+      "rects": {
+        "nota": "Cajas en px del panel a 1920 × 1080 (medidas en /consola?sesion=presentacion-41): la imagen, el dial que gira, el botón de grabar y lo que se tapa (la lista de lo que salió, que nombra renders de otros proyectos, y el botón de Next en desarrollo).",
+        "video": [
+          16,
+          69,
+          1368,
+          514
+        ],
+        "dial": [
+          1740,
+          200,
+          74,
+          84
+        ],
+        "grabar": [
+          16,
+          640,
+          75,
+          34
+        ],
+        "tapar": [
+          [
+            10,
+            730,
+            1380,
+            120
+          ],
+          [
+            6,
+            1012,
+            60,
+            60
+          ]
+        ]
+      },
+      "cadena": [
+        {
+          "aparato": "cinta",
+          "formato": "EP",
+          "desgaste": 0.45,
+          "sonido": "lineal"
+        },
+        {
+          "aparato": "pantalla"
+        }
+      ],
+      "perilla": {
+        "paso": 0,
+        "nombre": "tracking",
+        "rango": [
+          0,
+          1
+        ],
+        "puntos": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            2.2,
+            0.05
+          ],
+          [
+            3.6,
+            1.0
+          ],
+          [
+            5.2,
+            0.95
+          ],
+          [
+            6.4,
+            0.08
+          ],
+          [
+            8.4,
+            0.1
+          ],
+          [
+            9.6,
+            0.95
+          ],
+          [
+            11.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "agente": {
+      "clip": "063-galeria.mp4",
+      "cadena": "cinta-gastada",
+      "pedido": {
+        "es": "pásalo por una cinta gastada, como un VHS muy usado",
+        "en": "run it through a worn tape, like a well-used VHS"
+      }
+    },
+    "pulso": {
+      "clips": [
+        "028-pulso.mp4",
+        "005-pulso.mp4",
+        "015-pulso.mp4",
+        "037-pulso.mp4",
+        "019-pulso.mp4",
+        "082-galeria.mp4",
+        "186-pulso.mp4",
+        "665-galeria.mp4",
+        "233-galeria.mp4",
+        "052-galeria.mp4",
+        "163-galeria.mp4",
+        "040-galeria.mp4",
+        "004-galeria.mp4",
+        "079-pulso.mp4",
+        "054-pulso.mp4",
+        "262-galeria.mp4"
+      ],
+      "nota": "Ya no sale en el video: el 2026-12-10 la reemplazó la galería de transiciones. Queda por si vuelve."
+    },
+    "transiciones": {
+      "clips": [
+        "186-pulso.mp4",
+        "079-pulso.mp4",
+        "028-pulso.mp4",
+        "054-pulso.mp4",
+        "005-pulso.mp4",
+        "015-pulso.mp4"
+      ],
+      "nota": "La galería de transiciones (2026-12-10, en lugar de «Al pulso», pedido de Miguel): una toma por cada transición aprobada de la ronda del motor, cada tres golpes, dibujadas con Planos.tsx (las mismas del motor). Tomas de las que iban en «Al pulso», que ya no sale: de día y de noche alternadas, para que se vea el paso."
+    },
+    "galeria": [
+      {
+        "cadena": "cinta-gastada",
+        "clip": "078-galeria.mp4"
+      },
+      {
+        "cadena": "super-8-escaneado",
+        "clip": "040-galeria.mp4"
+      },
+      {
+        "cadena": "cianotipo",
+        "clip": "019-pulso.mp4"
+      },
+      {
+        "cadena": "canal-con-interferencia",
+        "clip": "064-galeria.mp4"
+      },
+      {
+        "cadena": "risografia",
+        "clip": "082-galeria.mp4"
+      },
+      {
+        "cadena": "camara-de-bolsillo",
+        "clip": "052-galeria.mp4"
+      },
+      {
+        "cadena": "daguerrotipo",
+        "clip": "149-galeria.mp4"
+      },
+      {
+        "cadena": "colorizador-de-tintas",
+        "clip": "262-galeria.mp4"
+      },
+      {
+        "cadena": "camara-de-tubo",
+        "clip": "281-galeria.mp4"
+      },
+      {
+        "cadena": "ferrotipo",
+        "clip": "364-galeria.mp4"
+      },
+      {
+        "cadena": "copia-de-copia",
+        "clip": "065-galeria.mp4"
+      },
+      {
+        "cadena": "lente-anamorfico",
+        "clip": "004-galeria.mp4"
+      },
+      {
+        "cadena": "fotomaton",
+        "clip": "063-galeria.mp4"
+      },
+      {
+        "cadena": "cinta-con-tbc",
+        "clip": "163-galeria.mp4"
+      },
+      {
+        "cadena": "foco-al-pulso",
+        "clip": "233-galeria.mp4"
+      },
+      {
+        "cadena": "super-8-pasado-a-vhs",
+        "clip": "665-galeria.mp4"
+      }
+    ],
+    "textos": {
+      "es": {
+        "marca": "primera versión · 0.1.0",
+        "aparatos": [
+          "Galería de filtros"
+        ],
+        "consola": [
+          "Edición a mano",
+          "En la consola, cada aparato tiene sus diales, como en una mesa de video."
+        ],
+        "consola_pasos": [
+          "Eliges un aparato de la cadena",
+          "Giras su dial con el video corriendo",
+          "El cambio queda grabado"
+        ],
+        "agente": [
+          "O se lo pides",
+          "A un agente de IA, con tus palabras: busca el estilo en la galería y lo aplica."
+        ],
+        "pulso": [
+          "Al pulso",
+          "Lee el ritmo de la canción y corta en cada golpe."
+        ],
+        "transiciones": [
+          "Galería de transiciones"
+        ],
+        "galeria": [
+          "La galería",
+          "Cada estilo con su muestra y tu veredicto: sí, a medias o no."
+        ],
+        "carton": [
+          "Edita video con un agente de IA, en español.",
+          "Cámaras, cintas y pantallas de antes, recreadas en código.",
+          "Código abierto · corre en tu computador"
+        ],
+        "repo": "github.com/miguelgilurbina/montaje",
+        "veredicto": {
+          "aprobado": "● sí",
+          "a medias": "◐ a medias",
+          "rechazado": "○ no",
+          "propuesta": "○ por juzgar"
+        }
+      },
+      "en": {
+        "marca": "first release · 0.1.0",
+        "aparatos": [
+          "Filter gallery"
+        ],
+        "consola": [
+          "Editing by hand",
+          "In the console, every device has its own dials, like a video desk."
+        ],
+        "consola_pasos": [
+          "Pick a device in the chain",
+          "Turn its dial while the video plays",
+          "The change is recorded"
+        ],
+        "agente": [
+          "Or just ask",
+          "Ask an AI agent in plain words: it finds the style in the gallery and applies it."
+        ],
+        "pulso": [
+          "On the beat",
+          "It reads the song's rhythm and cuts on every beat."
+        ],
+        "transiciones": [
+          "Transition gallery"
+        ],
+        "galeria": [
+          "The gallery",
+          "Every style with a sample and your verdict: yes, half or no."
+        ],
+        "carton": [
+          "Edit video with an AI agent, in plain words.",
+          "Old cameras, tapes and screens, recreated in code.",
+          "Open source · runs on your computer"
+        ],
+        "repo": "github.com/miguelgilurbina/montaje",
+        "veredicto": {
+          "aprobado": "● yes",
+          "a medias": "◐ half",
+          "rechazado": "○ no",
+          "propuesta": "○ to judge"
+        }
+      }
+    },
+    "nota_material": "Fuera a propósito: el 380 (el logo de Curiana Radio: la presentación de montaje no lleva la marca de Curiana) y el 14 (el cuerpo de un señor caquetío).",
+    "nota_aparatos": "Los ocho filtros sobre una misma toma, la 149, elegida por Miguel el 2026-12-09 en la tabla de ocho videos por los ocho filtros (la cara se lee en todos; gira y la cámara la rodea). Los ocho y su orden los eligió Miguel el 2026-12-10 entre los 46 estilos de aparatos aprobados, vistos sobre la 149: salen el imán en el televisor y el destello de sol (casi no se distinguía del original), entran la película desteñida y el super 8 escaneado."
+  }
+}
