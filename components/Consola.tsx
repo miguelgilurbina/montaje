@@ -125,6 +125,20 @@ export default function Consola() {
 
   useEffect(() => {
     cargarCatalogo();
+    // `/consola?sesion=<nombre>` abre una sesión guardada (para volver a ella con un enlace, o para una toma);
+    // sin eso, la última que quedó en este navegador.
+    const pedida = new URLSearchParams(window.location.search).get('sesion');
+    if (pedida) {
+      fetch(`/api/consola/sesion?nombre=${encodeURIComponent(pedida)}`)
+        .then(async (r) => {
+          if (!r.ok) throw new Error(await r.text());
+          setS({...sesionVacia(), ...((await r.json()) as Sesion)});
+          setNombreSesion(pedida);
+        })
+        .catch((e) => setAviso(`no se abrió «${pedida}»: ${(e as Error).message}`))
+        .finally(() => setRestaurada(true));
+      return;
+    }
     try {
       const guardada = localStorage.getItem(GUARDADA);
       if (guardada) setS({...sesionVacia(), ...(JSON.parse(guardada) as Sesion)});

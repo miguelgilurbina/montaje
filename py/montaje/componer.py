@@ -30,6 +30,18 @@ Configuración en proyecto.json:
       "semilla": 3,
       "capas": ["pad", "arpegio", "bajo"]   # opcional: qué suena (por defecto, todo)
     }
+
+Para un video que tiene partes (el de presentación: la sintonía, los aparatos, la consola…), `forma` dice qué suena
+en cada sección, en compases, y si la sección entra con un golpe (bombo y platillo en su primer tiempo):
+
+    "forma": [
+      {"compases": 2, "capas": ["pad"]},
+      {"compases": 2, "capas": ["pad", "bajo"], "golpe": true},
+      {"compases": 8, "capas": ["pad", "arpegio", "bajo", "bombo", "toque", "charles", "maraca"], "golpe": true}
+    ]
+
+Con `forma`, la duración es la suma de sus compases (más el último, que cierra en la tónica) y la entrada de a poco
+del principio no corre: cada sección suena como dice.
 """
 
 from __future__ import annotations
@@ -117,6 +129,12 @@ def _maraca(rng) -> np.ndarray:
     return _banda(rng.standard_normal(len(t)), 3000, 9000) * env
 
 
+def _platillo(rng) -> np.ndarray:
+    """El golpe que abre una sección: ruido agudo con una caída larga."""
+    t = _t(1.6)
+    return _banda(rng.standard_normal(len(t)), 4500, 14000) * np.exp(-t / 0.45) * (1 - np.exp(-t / 0.002))
+
+
 def _eco(x: np.ndarray, retardo: float, veces: int, caida: float) -> np.ndarray:
     y = x.copy()
     d = int(retardo * SR)
@@ -130,8 +148,8 @@ def _eco(x: np.ndarray, retardo: float, veces: int, caida: float) -> np.ndarray:
 def componer(p: Proyecto, duracion: float | None = None) -> tuple[np.ndarray, dict]:
     cfg = {**POR_DEFECTO, **p.cfg.get("componer", {})}
     dur = float(duracion or cfg.get("duracion") or 0)
-    if dur <= 0:
-        salir("falta `componer.duracion` (segundos)")
+    if dur <= 0 and not cfg.get("forma"):
+        salir("falta `componer.duracion` (segundos) o su `forma`")
     rng = np.random.default_rng(cfg["semilla"])
     tonica, modo = _tonalidad(cfg["tonalidad"])
     grados = GRADOS[modo]
@@ -141,10 +159,20 @@ def componer(p: Proyecto, duracion: float | None = None) -> tuple[np.ndarray, di
             salir(f"grado «{g}» no existe en {modo}: {', '.join(grados)}")
     golpe = 60 / cfg["bpm"]
     compas = 4 * golpe
-    n_compases = math.ceil(dur / compas)
+    # La forma: por compás, qué capas suenan y dónde entra un golpe. Sin forma, todo suena y entra de a poco.
+    forma = cfg.get("forma") or []
+    suenan: list[set[str]] = []
+    golpes: set[int] = set()
+    for seccion in forma:
+        if seccion.get("golpe"):
+            golpes.add(len(suenan))
+        suenan += [set(seccion.get("capas") or [])] * int(seccion["compases"])
+    if forma:
+        dur = len(suenan) * compas + compas   # y un compás más, que cierra en la tónica
+    n_compases = len(suenan) + 1 if forma else math.ceil(dur / compas)
     cola = 2.0
     n = int((dur + cola) * SR)
-    capas = {k: np.zeros(n) for k in ("pad", "arpegio", "bajo", "bombo", "toque", "charles", "maraca")}
+    capas = {k: np.zeros(n) for k in ("pad", "arpegio", "bajo", "bombo", "toque", "charles", "maraca", "platillo")}
 
     def poner(capa: str, y: np.ndarray, t0: float, nivel: float) -> None:
         i = int(round(t0 * SR))
@@ -154,6 +182,17 @@ def componer(p: Proyecto, duracion: float | None = None) -> tuple[np.ndarray, di
         capas[capa][i:fin] += y[: fin - i] * nivel
 
     ultimo = n_compases - 1
+
+    def suena(capa: str, c: int) -> bool:
+        """Si la capa suena en el compás c: la forma manda; sin forma, la entrada de a poco de siempre."""
+        if forma:
+            return c < len(suenan) and capa in suenan[c]
+        if capa == "bajo":
+            return c >= 1
+        if capa == "arpegio":
+            return True
+        return 2 <= c < ultimo   # la percusión
+
     for c in range(n_compases):
         t0 = c * compas
         # El último compás se queda en la tónica para cerrar.
@@ -161,8 +200,9 @@ def componer(p: Proyecto, duracion: float | None = None) -> tuple[np.ndarray, di
         semis = grados[grado]
         notas = [_hz(tonica, 3) * 2 ** (s / 12) for s in semis]
         largo = compas if c < ultimo else max(compas, dur - t0 + 0.2)
-        poner("pad", _pad(notas, largo, rng), t0, 1.0)
-        if c >= 1:
+        if c == ultimo or not forma or suena("pad", c):
+            poner("pad", _pad(notas, largo, rng), t0, 1.0)
+        if (c >= 1) if not forma else (c < ultimo and suena("bajo", c)):
             poner("bajo", _bajo(notas[0] / 2, compas * 0.95), t0, 1.0)
             poner("bajo", _bajo(notas[0] / 2, golpe * 0.6), t0 + 2 * golpe + golpe / 2, 0.55)
         # Arpegio en corcheas, sube y baja por dos octavas; en la intro arranca en el tercer golpe.
@@ -170,26 +210,33 @@ def componer(p: Proyecto, duracion: float | None = None) -> tuple[np.ndarray, di
         arpegio = notas + [f * 2 for f in notas]
         for k, idx in enumerate(patron):
             tk = t0 + k * golpe / 2 + rng.normal(0, 0.004)
-            if c == 0 and k < 4:
+            if c == 0 and k < 4 and not forma:
                 continue
             if c == ultimo and k > 0:
                 continue
+            if c < ultimo and not suena("arpegio", c):
+                continue
             poner("arpegio", _pulsada(arpegio[idx], rng), tk, 0.9 if k % 2 == 0 else 0.65)
-        if 2 <= c < ultimo:
+        if c in golpes:
+            poner("bombo", _bombo(), t0, 1.0)
+            poner("platillo", _platillo(rng), t0, 1.0)
+        if c < ultimo:
             for g in range(4):
                 tg = t0 + g * golpe
-                if g in (0, 2):
+                if g in (0, 2) and suena("bombo", c) and not (g == 0 and c in golpes):
                     poner("bombo", _bombo(), tg, 1.0)
-                else:
+                elif g in (1, 3) and suena("toque", c):
                     poner("toque", _toque(rng), tg, 1.0)
-                poner("charles", _charles(rng), tg, 0.8)
-                poner("charles", _charles(rng, abierto=g == 3), tg + golpe / 2, 0.5)
-                poner("maraca", _maraca(rng), tg + golpe / 2 + rng.normal(0, 0.003), 1.0)
-        elif c == ultimo:
+                if suena("charles", c):
+                    poner("charles", _charles(rng), tg, 0.8)
+                    poner("charles", _charles(rng, abierto=g == 3), tg + golpe / 2, 0.5)
+                if suena("maraca", c):
+                    poner("maraca", _maraca(rng), tg + golpe / 2 + rng.normal(0, 0.003), 1.0)
+        else:
             poner("bombo", _bombo(), t0, 1.0)
 
     # Niveles de cada capa (pico, dB), espacio y color.
-    nivel = {"pad": -15, "arpegio": -13, "bajo": -11, "bombo": -11, "toque": -21, "charles": -24, "maraca": -26}
+    nivel = {"pad": -15, "arpegio": -13, "bajo": -11, "bombo": -11, "toque": -21, "charles": -24, "maraca": -26, "platillo": -22}
     mezcla = np.zeros((n, 2))
     # `capas` elige qué suena: bajo una voz en off, sin percusión (["pad", "arpegio", "bajo"]).
     elegidas = set(cfg.get("capas") or capas)

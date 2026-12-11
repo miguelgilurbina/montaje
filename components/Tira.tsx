@@ -25,6 +25,8 @@ type Props = {
   onSeleccionar: (sel: Seleccion) => void;
   onAgregar: (compas: number, tipo: TipoMomento) => void;
   onMover: (sel: Seleccion, compas: number) => void;
+  /** Un ancho fijo en px (en un video no hay ventana que medir); sin esto, el de su caja. */
+  ancho?: number;
 };
 
 /**
@@ -35,7 +37,8 @@ type Props = {
  */
 export default function Tira(p: Props) {
   const caja = useRef<HTMLDivElement>(null);
-  const [W, setW] = useState(1000);
+  const [medido, setW] = useState(1000);
+  const W = p.ancho ?? medido;
   const [menu, setMenu] = useState<{compas: number; x: number} | null>(null);
   const [arrastre, setArrastre] = useState<{sel: Seleccion; x0: number; compas: number; movido: boolean} | null>(null);
 

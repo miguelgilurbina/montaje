@@ -63,7 +63,9 @@ def analizar(p: Proyecto, archivo: str | None = None) -> Path:
     previos = []
     t0 = beats[0] - periodo
     while t0 > -0.05:  # hasta el comienzo, incluido un golpe que caiga justo en 0
-        previos.append(t0)
+        # Uno que cae apenas antes del cero (una canción compuesta que arranca en el golpe) queda en el cero:
+        # un tiempo negativo daba un cuadro negativo y el análisis se caía.
+        previos.append(max(t0, 0.0))
         t0 -= periodo
     golpes_intro = len(previos)
     if previos:
