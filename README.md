@@ -9,8 +9,10 @@
 
 <p align="center"><code>v0.1.0-alfa</code> · código abierto (MIT) · corre en tu computador · <a href="CHANGELOG.md">versiones</a></p>
 
-<!-- La presentación (74 s, hecha con montaje mismo: proyectos/41-presentacion-de-montaje). Se sube como adjunto de
-GitHub al publicar la alfa y su enlace va aquí. -->
+<!-- La presentación (74 s, hecha con montaje mismo: proyectos/41-presentacion-de-montaje). Es un adjunto de GitHub:
+el enlace va solo en su línea para que se vea el reproductor. -->
+
+https://github.com/user-attachments/assets/3ac9388d-fbc6-41a5-bbfb-2b77c8abc5ac
 
 ## Qué tiene
 
