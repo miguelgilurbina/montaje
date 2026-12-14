@@ -89,6 +89,28 @@ def test_las_bandas_oyen_lo_suyo():
     assert en("volumen", 1.0) > 0.9 and en("volumen", 3.0) > 0.9 and en("volumen", 2.2) < 0.2
 
 
+def test_el_pulso_del_audio_da_el_tempo_y_el_uno():
+    """Una canción a 120 con la caja más fuerte que todo, en el dos y el cuatro, y el bajo y el acorde en el uno."""
+    n, sr = 24, C.SR
+    t = np.arange(n * sr) / sr
+    y = np.zeros(len(t), np.float32)
+    azar = np.random.default_rng(1)
+    for k in range(n * 2):
+        i = int(k * 0.5 * sr)
+        u = np.arange(min(sr // 4, len(y) - i)) / sr
+        y[i: i + len(u)] += 0.2 * azar.standard_normal(len(u)) * np.exp(-60 * u)     # un platillo en cada golpe
+        if k % 4 == 0:
+            y[i: i + len(u)] += 0.35 * np.sin(2 * np.pi * 65 * u) * np.exp(-6 * u)
+        if k % 2:
+            y[i: i + len(u)] += 0.6 * azar.standard_normal(len(u)) * np.exp(-30 * u)
+    acorde = np.array([[220.0, 261.6, 329.6], [196.0, 246.9, 293.7]])[(t // 2).astype(int) % 2]
+    y += 0.05 * np.sin(2 * np.pi * acorde * t[:, None]).sum(axis=1)
+    m = C.pulso(y.astype(np.float32))
+    assert abs(m["bpm"] - 120) < 0.5
+    unos = np.array(m["primeros_tiempos"][1:-1])
+    assert np.abs(unos - 2 * np.round(unos / 2)).max() < 0.06
+
+
 # ── En la mesa ─────────────────────────────────────────────────────────────
 
 def test_una_clavija_mueve_su_perilla_y_no_se_sale_del_rango():

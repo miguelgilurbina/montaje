@@ -270,6 +270,22 @@ def envolventes(y: np.ndarray) -> dict:
     return sale
 
 
+def _el_uno(y: np.ndarray, beats: np.ndarray, cuadros: np.ndarray) -> int:
+    """Cuál de cada cuatro golpes es el primero del compás: donde entra el bajo y cambia la armonía. El golpe más fuerte no
+    sirve: suele ser la caja, en el dos o el cuatro. Con una canción sin bajo ni acordes es una apuesta."""
+    import librosa
+
+    bajo = envolventes(y)["bajo"]
+    en = lambda t: bajo[np.clip((t / PASO_AUDIO).astype(int), 0, len(bajo) - 1)]   # noqa: E731
+    entra = en(beats + 0.08) - en(beats - 0.06)
+    croma = librosa.util.sync(librosa.feature.chroma_stft(y=y, sr=SR), cuadros)     # de un golpe al siguiente
+    croma = croma / (np.linalg.norm(croma, axis=0) + 1e-9)
+    cambia = 1 - np.sum(croma[:, 1:] * croma[:, :-1], axis=0)[: len(beats)]
+    cambia = np.pad(cambia, (0, len(beats) - len(cambia)))
+    puntos = [(x - x.mean()) / (x.std() + 1e-9) for x in (entra, cambia)]
+    return int(np.argmax([sum(p[k::4].mean() for p in puntos) for k in range(4)]))
+
+
 def pulso(y: np.ndarray) -> dict | None:
     """Los golpes del audio de un video (lo mismo que `musica_de`, sin proyecto). None si no hay un pulso claro."""
     import librosa
@@ -281,10 +297,11 @@ def pulso(y: np.ndarray) -> dict | None:
     beats = librosa.frames_to_time(cuadros, sr=SR)
     if len(beats) < 4:
         return None
-    periodo = float(np.median(np.diff(beats)))
+    # El período, por la recta que pasa por todos los golpes: cada uno cae en una grilla de 23 ms, y la mediana de las
+    # distancias redondea (daba 117 en una canción a 120, y al extenderlo hacia la intro se corría).
+    periodo = float(np.polyfit(np.arange(len(beats)), beats, 1)[0])
     antes = np.arange(beats[0] - periodo, -0.05, -periodo)[::-1]
-    fuerza = ataque[np.clip(cuadros, 0, len(ataque) - 1)]
-    fase = int(np.argmax([fuerza[k::4].mean() if len(fuerza[k::4]) else 0 for k in range(4)]))
+    fase = _el_uno(y, beats, cuadros)
     todos = np.maximum(np.concatenate([antes, beats]), 0)
     return {"beats": [round(float(b), 3) for b in todos], "primeros_tiempos": [round(float(b), 3) for b in todos[(len(antes) + fase) % 4:: 4]],
             "energia": [1.0] * len(todos), "bpm": round(60 / periodo, 2)}
