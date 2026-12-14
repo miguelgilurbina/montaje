@@ -1,0 +1,44 @@
+{
+ "nombre": "Bajo el agua",
+ "frase": "Todo ondula como visto desde abajo de la superficie, con la ola grande y la chica. El bajo la agita.",
+ "para": [
+  "respirar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "desplazar",
+    "mapa": "nubes",
+    "cantidad": 9.0,
+    "fuerza": 0.4,
+    "clavijas": {
+     "fuerza": {
+      "bajo": 0.2
+     }
+    },
+    "avance": 0.35
+   },
+   {
+    "aparato": "desplazar",
+    "mapa": "nubes",
+    "cantidad": 40.0,
+    "fuerza": 0.12,
+    "avance": 0.6
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "con un texto encima: ondula también",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

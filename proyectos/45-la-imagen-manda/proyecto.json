@@ -1,0 +1,16 @@
+{
+ "titulo": "45 · La imagen manda",
+ "idea": "Un mapa dice, punto por punto, dónde entra una cadena, de qué instante es cada lugar y hacia dónde se corre: la imagen mueve a la imagen. Tercer paso hacia el sintetizador. Miguel: «me gustaría seguir viendo cómo seguir desarrollando las capacidades sintetizador de vídeo».",
+ "biblioteca": "probador",
+ "nota": "No tiene montaje propio: los estilos se muestran sobre el banco del probador (sus muestras en /estilos y en la mesa). El banco casi no se mueve: los que dependen del movimiento se miraron además en un video de prueba con cortes.",
+ "cadenas": [
+  "la-cinta-en-las-sombras",
+  "solo-lo-que-se-mueve",
+  "roto-lo-que-se-mueve",
+  "la-luz-llega-tarde",
+  "el-corte-en-anillos",
+  "vidrio-acanalado",
+  "bajo-el-agua",
+  "la-luz-se-derrama"
+ ]
+}

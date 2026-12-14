@@ -1,0 +1,43 @@
+{
+ "nombre": "Roto lo que se mueve",
+ "frase": "La señal se rompe y se tiñe sólo donde algo se mueve; lo quieto queda intacto. Quien pasa, pasa desarmado.",
+ "para": [
+  "subir la energía",
+  "transición"
+ ],
+ "material": "clips",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "cinta",
+    "formato": "EP",
+    "tracking": 0.9,
+    "temblor": 3.0
+   },
+   {
+    "aparato": "colorizador",
+    "mezcla": 1.0
+   },
+   {
+    "aparato": "cruce",
+    "donde": "movimiento",
+    "umbral": 0.35
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "con un clip casi quieto: no se ve nada",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

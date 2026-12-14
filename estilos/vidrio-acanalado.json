@@ -1,0 +1,38 @@
+{
+ "nombre": "El vidrio acanalado",
+ "frase": "La escena detrás de un vidrio de canales, como el de una puerta de consultorio: se adivina más que se ve. El golpe lo aprieta.",
+ "para": [
+  "transición",
+  "abrir",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "desplazar",
+    "mapa": "vidrio",
+    "cantidad": 13.0,
+    "fuerza": 0.55,
+    "clavijas": {
+     "fuerza": {
+      "golpe": 0.2
+     }
+    },
+    "avance": 0.1
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "cuando hay que reconocer una cara: el vidrio la parte",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

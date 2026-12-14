@@ -1,0 +1,45 @@
+{
+ "nombre": "Sólo lo que se mueve",
+ "frase": "El mundo en gris y con color sólo lo que se está moviendo: un caballo, una mano, una garza que pasa. Cuando para, se apaga.",
+ "para": [
+  "destacar",
+  "mostrar el archivo"
+ ],
+ "material": "clips",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "pliegue",
+    "dobleces": 0.0
+   },
+   {
+    "aparato": "tbc",
+    "brillo": -0.1,
+    "contraste": 0.8
+   },
+   {
+    "aparato": "cruce",
+    "donde": "movimiento",
+    "al_reves": true,
+    "umbral": 0.3,
+    "suave": 0.35
+   },
+   {
+    "aparato": "tbc",
+    "color": 1.35
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "con la cámara en mano o un paneo: se mueve todo y todo queda en color",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

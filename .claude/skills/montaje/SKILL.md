@@ -370,6 +370,10 @@ a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual)
 - **Imagen sin material** (experimento 44; `py/montaje/osciladores.py`): `analogo --sin-material 20 --audio cancion.mp3
   --cadena mosaico-que-late`. `oscilador` dibuja; otro detrás, con `mueve`, se deja torcer por el primero; `pliegue`,
   `colorizador` y `realimentacion` hacen el resto. Sirve para fondos, cortinas y fichas cuando no hay clip.
+- **Los mapas** (experimento 45; `py/montaje/mapas.py`): `cruce` con `donde = oscuro` (claro, color, movimiento, borde)
+  al final de cualquier cadena la mete sólo en esa parte de la imagen. `tiempo` hace que cada punto sea de otro
+  instante: sobre un video ya editado, vuelve transición a cada corte. Esos estilos se juzgan sobre algo con cortes o
+  movimiento, no sobre el banco.
 - **El parche** (`py/montaje/parche.py`): `python montaje.py parche <estilo>` escribe una cadena en líneas
   (`tracking = 0.1 + bajo*0.6`); `--cadena mio.parche` la usa. Para proponerle una cadena a Miguel o comparar dos,
   escribirla así: se lee mejor que el JSON y la puede pegar en la consola.

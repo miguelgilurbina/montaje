@@ -130,6 +130,9 @@ controla. Si dices la palabra, ya sé qué perilla mover.
 | **Pliegue** | wavefolding, luma folding | La curva de tonos doblada: lo que pasa de blanco vuelve a bajar. | `pliegue` |
 | **Solarizado** | solarization, Sabattier effect | Los tonos dados vuelta a medias, como una copia que vio la luz a mitad del revelado. | `pliegue` con `por: canal` |
 | **Diferenciador** | differentiator | Deja sólo lo que cambia de un punto al de al lado: los bordes. | `contorno` |
+| **Mapa** | map, matte | Una imagen de grises que dice cuánto, punto por punto: dónde entra un efecto, de qué instante es cada lugar. | `cruce.donde`, `tiempo` |
+| **Desplazamiento** | displacement | Correr cada punto de su lugar según un mapa. | `desplazar` |
+| **Vidrio acanalado** | reeded glass, fluted glass | Un vidrio de canales paralelos: cada uno es una lente. | `desplazar` con `mapa: vidrio` |
 | **Clavija** | patch, modulation | Lo que conecta una señal con una perilla para que la mueva: el bajo con el tracking. | `clavijas`, `--clavija` |
 | **Parche** | patch | La cadena entera escrita: los aparatos, sus perillas y lo que las mueve. | `montaje.py parche`, `.parche` |
 | **Vaivén** | LFO | Una onda lenta que va y viene y no se oye: sólo mueve. | `lento`, `vaiven(8)` |

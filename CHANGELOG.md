@@ -30,6 +30,16 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - `--sin-material`: un video hecho de la nada, con `--audio` para que una canción lo mueva.
 - Nueve estilos, cuatro de ellos sin video de entrada.
 
+### La imagen manda
+
+- La barra `cruce` sabe dónde: lo que hizo la cadena entra sólo en lo claro, lo oscuro, lo que tiene color, lo que se
+  mueve o los bordes.
+- `tiempo`: cada punto de la imagen muestra un instante distinto. Sobre un video ya editado, vuelve transición a cada
+  corte sin tocarlo.
+- `desplazar`: el vidrio acanalado, el agua y la luz que se derrama.
+- Ocho estilos.
+- Arreglado: dos probadores a la vez ya no se borran el registro.
+
 ### La voz grabada en una sala
 
 - `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,

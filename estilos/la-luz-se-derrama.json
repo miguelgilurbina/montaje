@@ -1,0 +1,37 @@
+{
+ "nombre": "La luz se derrama",
+ "frase": "Lo claro se corre de su lugar empujado por su propia luz, y con el bajo se derrama hacia un lado como si la imagen fuera líquida.",
+ "para": [
+  "transición",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "desplazar",
+    "mapa": "luz",
+    "fuerza": 0.0,
+    "clavijas": {
+     "fuerza": {
+      "bajo": 0.5,
+      "vaiven(9)": -0.3
+     }
+    },
+    "suave": 0.5
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "con una imagen muy clara: se corre entera y no se deforma",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

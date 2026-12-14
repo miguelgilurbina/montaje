@@ -185,7 +185,7 @@ los 90 tocadas como instrumento.
 | # | Idea | Qué | Cómo |
 |---|---|---|---|
 | K16 | ~~Osciladores y rampas.~~ **Hecho el 2026-12-14** (experimento 44): `oscilador` | imagen sin material: rampas horizontal y vertical, osciladores a ritmo de línea o de cuadro; multiplicadas o comparadas dan barras, rejillas, círculos | un shader de coordenadas con `sin` y `step` que alimenta al colorizador y a la llave |
-| K17 | **Modulación por imagen** | el brillo de una fuente mueve, punto a punto, la perilla de otra: lo que separa la síntesis de un filtro | cada dial acepta un mapa (la luma de un clip o de un oscilador) en vez de un número |
+| K17 | ~~Modulación por imagen.~~ **Hecho el 2026-12-14** (experimentos 44 y 45): `oscilador.mueve` y los mapas, al final de la cadena en vez de en cada perilla | el brillo de una fuente mueve, punto a punto, la perilla de otra: lo que separa la síntesis de un filtro | cada dial acepta un mapa (la luma de un clip o de un oscilador) en vez de un número |
 | K18 | ~~Matriz de modulación.~~ **Hecho el 2026-12-14** (experimento 43): las clavijas, en el motor y en la consola | LFO, envolvente del audio, golpe y azar repartidos a los diales, con su cantidad en cada cruce (el patchboard del EMS Spectre) | una grilla fuentes × diales con funciones deterministas que Python evalúa igual en el render |
 | K19 | **Scanimate para rótulos** | títulos que se doblan, brillan y se colorean por gris, como las identificaciones de canal de los 70 | texto deformado por funciones de (x, y, t), halo, colorizado y pasadas acumuladas |
 | K20 | ~~Parches escritos.~~ **Hecho el 2026-12-14** (experimento 43): `montaje.py parche` | una cadena legible que el agente escribe y se compara entre versiones: `osc(8).modular(clip, 0.2).colorizar(6)` | un parser chico hacia las pasadas que ya existen (gramática nuestra: Hydra es AGPL) |
@@ -193,7 +193,7 @@ los 90 tocadas como instrumento.
 | K22 | **Audio a la entrada de video** | la canción escrita como señal compuesta: barras horizontales, más finas cuanto más agudo | el motor ya trabaja muestra a muestra |
 | K23 | **Los monitores como imagen** | la forma de onda y el vectorscopio del propio clip, como capa o como fuente | `waveform`, `vectorscope` y `oscilloscope` de ffmpeg |
 | K24 | ~~Diferenciador.~~ **Hecho el 2026-12-14** (experimento 44): `contorno` | los bordes del Sandin IP mandados al colorizador o a la llave (no es `camara.detalle`, que sólo afila) | Sobel sobre la luma |
-| K25 | **Tiempo por mapa** | el barrido generalizado: cada punto toma su instante según un mapa de luma, no según su fila | un búfer de N cuadros indexado por el mapa |
+| K25 | ~~Tiempo por mapa.~~ **Hecho el 2026-12-14** (experimento 45): `tiempo` | el barrido generalizado: cada punto toma su instante según un mapa de luma, no según su fila | un búfer de N cuadros indexado por el mapa |
 | K26 | ~~Plegado de luma.~~ **Hecho el 2026-12-14** (experimento 44): `pliegue` | la curva tonal doblada en pliegues que dan contornos (pseudo Sabattier) | `abs(fract(y*k)*2-1)` o una tabla |
 | K27 | **Cruz de pulsos** | la imagen corrida media línea y medio cuadro: se ven el borrado, el sincronismo y la salva | `analogo.py` ya tiene `BORRADO` y el pulso vertical |
 | K28 | **Reescaneo vectorial** | el contorno del video dibujado por el haz del osciloscopio (hoy el XY sólo dibuja audio) | contornos de la imagen como recorrido XY |
