@@ -1002,15 +1002,16 @@ def _imagen() -> dict:
     global _IMAGEN
     if _IMAGEN is None:
         from . import (aire, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, imprenta, juguetes, optica,
-                       pelicula, proyeccion, radio, rollo)
+                       pantallas, pelicula, proyeccion, radio, rollo)
 
         _IMAGEN = {}
         for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio,
-                  aire, digital, consola, casetera):
+                  aire, pantallas, digital, consola, casetera):
             _IMAGEN.update(getattr(m, "APARATOS", {}))
             APARATOS.update(getattr(m, "SENAL", {}))
             POR_DEFECTO.update(m.POR_DEFECTO)
             RANGOS.update(m.RANGOS)
+            DESCRIPCION.update(getattr(m, "DESCRIPCION", {}))
             _MODULOS_IMAGEN.append(m)
         APARATOS.update(_IMAGEN)
     return _IMAGEN

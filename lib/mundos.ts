@@ -17,12 +17,12 @@ export const NOMBRE_MUNDO: Record<Mundo, string> = {
 };
 
 const DE: Record<string, Mundo> = {
-  cinta: 'senal', antena: 'senal', pantalla: 'senal', casetera: 'senal', tbc: 'senal', osd: 'senal',
+  cinta: 'senal', antena: 'senal', pantalla: 'senal', casetera: 'senal', tbc: 'senal', osd: 'senal', teletexto: 'senal', vitrina: 'senal',
   pelicula: 'pelicula', rollo: 'pelicula', tinte: 'pelicula', proyector: 'pelicula', juguete: 'pelicula',
-  camara: 'camara', sensor: 'camara', compresion: 'camara',
+  camara: 'camara', sensor: 'camara', compresion: 'camara', vigilancia: 'camara',
   consola: 'consola', cruce: 'consola', iman: 'consola', realimentacion: 'consola', colorizador: 'consola', relieve: 'consola',
-  lente: 'luz', color: 'luz', cinetico: 'luz',
-  imprenta: 'papel', placa: 'papel', copia: 'papel',
+  lente: 'luz', color: 'luz', cinetico: 'luz', tablero: 'luz', cristal: 'luz',
+  imprenta: 'papel', placa: 'papel', copia: 'papel', letras: 'papel',
   radiofoto: 'aire', dial: 'aire', osciloscopio: 'aire', satelite: 'aire', hell: 'aire', cascada: 'aire',
 };
 
