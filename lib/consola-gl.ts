@@ -451,10 +451,75 @@ void main() {
 }`,
   },
   // La barra del mezclador: el cuadro como entró, fundido con lo que salió de la cadena hasta aquí.
+  // Con `donde`, sólo en una parte (py/montaje/mapas.py). El movimiento compara con la luz del cuadro anterior, que esta
+  // misma pasada dejó en el alfa: el motor mira doce cuadros.
   cruce: {
+    opciones: {donde: ['todo', 'claro', 'oscuro', 'color', 'movimiento', 'borde']},
+    memoria: true,
     frag: `
-uniform float u_cantidad;
-void main() { color = vec4(mix(texture(uOrig, vUv).rgb, texture(uImg, vUv).rgb, u_cantidad), 1.0); }`,
+uniform float u_cantidad, u_donde, u_umbral, u_suave, u_al_reves;
+vec3 entro(vec2 uv, float r) {
+  vec3 s = texture(uOrig, uv).rgb;
+  for (int k = 1; k < 16; k++) { float a = float(k) * 2.39996, d = r * sqrt(float(k) / 15.0); s += texture(uOrig, uv + d * vec2(cos(a) * uRes.y / uRes.x, sin(a))).rgb; }
+  return s / 16.0;
+}
+float escalon(float x, float u, float ancho) { float v = clamp((x - u) / max(ancho, 0.001) + 0.5, 0.0, 1.0); return v * v * (3.0 - 2.0 * v); }
+void main() {
+  vec3 o = texture(uOrig, vUv).rgb, c = texture(uImg, vUv).rgb;
+  float rampa = 0.08 + 0.5 * u_suave, m = 1.0, guarda = 1.0;
+  if (u_donde > 0.5) {
+    vec3 s = entro(vUv, 0.004 + u_suave * 0.023);
+    if (u_donde < 1.5) m = escalon(luma(s), u_umbral, rampa);
+    else if (u_donde < 2.5) m = 1.0 - escalon(luma(s), u_umbral, rampa);
+    else if (u_donde < 3.5) m = escalon(max(s.r, max(s.g, s.b)) - min(s.r, min(s.g, s.b)), u_umbral * 0.6, rampa * 0.6);
+    else if (u_donde < 4.5) {
+      vec4 antes = texture(uPrev, vUv);
+      guarda = luma(entro(vUv, 0.012));
+      m = escalon(abs(guarda - antes.a) * 1.6, u_umbral * 0.12, 0.02 + 0.08 * u_suave);
+    } else {
+      vec2 d = vec2(uRes.y / uRes.x, 1.0) * (0.004 + 0.01 * u_suave);
+      float gx = luma(entro(vUv + vec2(d.x, 0.0), 0.003)) - luma(entro(vUv - vec2(d.x, 0.0), 0.003));
+      float gy = luma(entro(vUv + vec2(0.0, d.y), 0.003)) - luma(entro(vUv - vec2(0.0, d.y), 0.003));
+      m = escalon(length(vec2(gx, gy)) * 4.0, u_umbral * 0.4, rampa * 0.4);
+    }
+    if (u_al_reves > 0.5) m = 1.0 - m;
+  }
+  color = vec4(mix(o, c, u_cantidad * m), guarda);
+}`,
+  },
+  // Lo que empuja a la imagen: el vidrio acanalado, las nubes o su propia luz (py/montaje/mapas.py).
+  desplazar: {
+    opciones: {mapa: ['luz', 'nubes', 'vidrio']},
+    frag: `
+uniform float u_mapa, u_fuerza, u_cantidad, u_giro, u_avance, u_fase, u_suave;
+const float VUELTA = 6.2831853;
+${SUAVIZAR}
+float nubes(vec2 p, float n, float t, float q) {
+  float s = 0.0;
+  for (int capa = 0; capa < 3; capa++) {
+    float f = n * 0.5 * exp2(float(capa)), g = exp2(-float(capa));
+    for (int k = 0; k < 5; k++) {
+      float a = VUELTA * hash(vec2(float(capa) * 7.0 + q, float(k))), fase = VUELTA * hash(vec2(float(k) + 3.0, float(capa) * 5.0 + q));
+      float u = cos(a) * p.x + sin(a) * p.y, v = -sin(a) * p.x + cos(a) * p.y;
+      s += g / 5.0 * sin(VUELTA * (f * u + 0.4 * sin(VUELTA * 0.6 * f * v + fase) + t * (0.3 + 0.15 * float(k))) + fase);
+    }
+  }
+  return (s + 1.2) * 0.9;
+}
+void main() {
+  float asp = uRes.x / uRes.y, a = radians(u_giro), camina = u_avance * uT + u_fase, brillo = 1.0;
+  vec2 p = vec2(vUv.x * asp, 1.0 - vUv.y), eje = vec2(cos(a), sin(a)), d;
+  if (u_mapa > 1.5) {
+    float u = dot(p, eje) * u_cantidad + camina, v = fract(u) * 2.0 - 1.0;
+    d = eje * u_fuerza * 2.2 / u_cantidad * v * sqrt(abs(v));
+    brillo = 1.0 + 0.22 * abs(u_fuerza) * (cos(3.14159 * v) * 0.5 - v * 0.5);
+  } else if (u_mapa > 0.5) {
+    d = u_fuerza * 0.09 * vec2(nubes(p, u_cantidad * 0.25, camina, 1.0) - 1.1, nubes(p.yx + vec2(7.3, -3.1), u_cantidad * 0.25, camina * 1.1, 2.0) - 1.1);
+  } else d = eje * u_fuerza * 0.35 * luma(suavizada(vUv, max(0.02, u_suave)));
+  vec2 uv = vUv + vec2(d.x / asp, -d.y);
+  uv = 1.0 - abs(1.0 - mod(uv, 2.0));
+  color = vec4(clamp(texture(uImg, uv).rgb * brillo, 0.0, 1.0), 1.0);
+}`,
   },
   // Los osciladores (py/montaje/osciladores.py): una onda dibujada en el cuadro, que lo que entra puede torcer. Las
   // mismas fórmulas que el motor, menos las nubes (allá los ángulos salen de la semilla).

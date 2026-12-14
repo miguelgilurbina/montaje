@@ -41,6 +41,7 @@ Y los que no trabajan en la señal sino en la imagen (2026-11-21), en sus módul
 | `compresion` | el códec: bloques, lo que no se actualiza, el cuadro clave, los errores que se arrastran | `digital.py` |
 | `consola` | la consola de mezcla de los 90: mosaico, estrobo, multi, pintura, negativo, llave (siempre, a ratos o al pulso) | `consola.py` |
 | `oscilador`, `pliegue`, `contorno` | el sintetizador: la imagen que sale de una onda, la curva de tonos doblada y los bordes (2026-12-14) | `osciladores.py` |
+| `tiempo`, `desplazar` | los mapas: cada punto muestra su instante, o se corre de su lugar, según una imagen (2026-12-14) | `mapas.py` |
 | `proyector` | la película proyectada en la pared o en la sábana: la mancha de luz, el trapecio, el cuarto oscuro | `proyeccion.py` |
 
 Y uno de señal en su propio módulo: `casetera` (la pausa, rebobinar, el arranque en azul, el entrelazado), en
@@ -1013,12 +1014,12 @@ def _imagen() -> dict:
     de mezcla: su `APARATOS`) y los de señal que no están aquí (la casetera: su `SENAL`)."""
     global _IMAGEN
     if _IMAGEN is None:
-        from . import (aire, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, imprenta, juguetes, optica,
+        from . import (aire, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, imprenta, juguetes, mapas, optica,
                        osciladores, pelicula, proyeccion, radio, rollo)
 
         _IMAGEN = {}
         for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio,
-                  aire, digital, consola, casetera, osciladores):
+                  aire, digital, consola, casetera, osciladores, mapas):
             _IMAGEN.update(getattr(m, "APARATOS", {}))
             APARATOS.update(getattr(m, "SENAL", {}))
             POR_DEFECTO.update(m.POR_DEFECTO)
