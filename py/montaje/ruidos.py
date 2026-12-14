@@ -21,6 +21,7 @@ perilla `sonido` de su aparato, así que viaja con la cadena y suena también en
 | `radiofoto` | `tonos` | (2026-11-22) los tonos que dibujan la foto que llega por radio: cada línea, la altura sigue el brillo (1 500 Hz el negro, 2 300 el blanco, 1 200 el sincronismo); el encabezado de la sstv, la franja de fase del fax; la canción baja mientras llega |
 | `dial` | `sintonia` | (2026-11-22) la canción que se va en la estática mientras la aguja busca, el silbido entre emisoras, y vuelve en sintonía |
 | `juguete` | `mecanismo` | (2026-11-23) el juguete óptico: el tambor del zoótropo con el aleteo de las ranuras, el disco que gira, las hojas del libro que pasan, el obturador de la cronofotografía en cada pose |
+| `grabado` | `buril` | (2026-12-14) la plancha que se talla, sólo mientras la imagen se graba: el buril que rasga el cobre, la gubia que saca astillas de la madera, la punta del aguafuerte y el ácido que chispea, el martilleo del picado; al terminar, el golpe de la prensa |
 | `rollo` | `proyector` | (2026-11-22) el proyector cuando falla la película: la quema traba el mecanismo y crepita; el cuadro que se corre es la uña que salta las perforaciones; el empalme pasa con un chasquido; la cola es la punta suelta que golpea en el carrete |
 
 Los momentos caen donde caen en la imagen: la misma semilla y el mismo lugar en la cadena (`_paso`, que pasa
@@ -41,6 +42,7 @@ from . import analogo as A
 SONIDOS = {"casetera": ("ninguno", "mecanica"), "antena": ("ninguno", "aire"), "pantalla": ("ninguno", "parlante"),
            "camara": ("ninguno", "microfono"), "compresion": ("ninguno", "llamada"), "rollo": ("ninguno", "proyector"),
            "copia": ("ninguno", "camara"), "imprenta": ("ninguno", "maquina"),
+           "grabado": ("ninguno", "buril"),
            "radiofoto": ("ninguno", "tonos"), "dial": ("ninguno", "sintonia"),
            "juguete": ("ninguno", "mecanismo")}
 
@@ -457,6 +459,65 @@ def imprenta(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: i
     return m.salida()
 
 
+# ── El grabado ────────────────────────────────────────────────────────────
+
+#: Lo que suena al tallar cada técnica [sin verificar: puntos de partida para el oído]: cuántos trazos por segundo,
+#: cuánto dura cada uno, en qué banda y a cuántos dB de la canción.
+TRAZOS = {"cobre": (7.0, (0.06, 0.20), (2200, 8500), -22), "madera": (4.0, (0.10, 0.26), (500, 3200), -19),
+          "acido": (8.0, (0.04, 0.16), (3000, 9500), -25), "picado": (13.0, None, (900, 5200), -12)}
+
+
+def trazos_en(p: dict, semilla: int, desde: float, hasta: float) -> list[tuple[float, int, int]]:
+    """Los trazos que suenan en [desde, hasta): (segundo, plancha, cuál). Sólo mientras la plancha se talla
+    (`grabado.avance`): el mismo reloj que la imagen."""
+    if p["tallar"] <= 0:
+        return []
+    por_segundo = TRAZOS[p["tecnica"]][0]
+    sale = []
+    for j in range(max(0, math.floor(desde / p["cada"])), math.ceil(hasta / p["cada"]) + 1):
+        r = np.random.default_rng([semilla, A._num("trazos"), j])
+        t, n = j * p["cada"] + 0.08, 0
+        while t < j * p["cada"] + p["tallar"] - 0.1:
+            if desde <= t < hasta:
+                sale.append((t, j, n))
+            t += (0.55 + 0.9 * r.random()) / por_segundo
+            n += 1
+    return sale
+
+
+def grabado(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """La herramienta sobre la plancha, mientras la imagen se graba (`tallar`), y la prensa cuando queda entera."""
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x) or p["tallar"] <= 0:
+        return x
+    m = _Mezcla(x, t0, sr)
+    s = semilla * 100 + p.get("_paso", 0)
+    fin = t0 + m.n / sr
+    _, dura, banda, db = TRAZOS[p["tecnica"]]
+    for t, plancha, n in trazos_en(p, s, t0 - 0.3, fin):
+        rng = np.random.default_rng([s, A._num("trazo"), plancha, n])
+        nivel = db + 4 * rng.random() - 2
+        if dura is None:                                  # el picado: el martillo sobre el cincel
+            m.poner(golpecito(sr, rng, banda, 0.004, cuerpo=0.35), t, nivel)
+            continue
+        k = int(rng.uniform(*dura) * sr)
+        u = np.arange(k) / max(k - 1, 1)
+        # El filo raspa en la banda de su material y va soltando: entra rápido, sigue con temblor y se corta.
+        raspa = _filtrar(rng.standard_normal(k), "bandpass", banda, sr) * np.minimum(u / 0.12, 1) * (1 - u) ** 0.6
+        raspa *= 1 + 0.5 * np.sin(2 * np.pi * rng.uniform(40, 90) * u * k / sr)
+        m.poner(raspa / (_rms(raspa) + 1e-9), t, nivel)
+    for j in range(max(0, math.floor(t0 / p["cada"]) - 1), math.ceil(fin / p["cada"]) + 1):
+        a, b = j * p["cada"], j * p["cada"] + p["tallar"]
+        rng = np.random.default_rng([s, A._num("prensa"), j])
+        if p["tecnica"] == "acido":                       # el baño: burbujas finas mientras muerde
+            k = int((b - a) * sr)
+            sisea = _filtrar(rng.standard_normal(k), "bandpass", (4500, 11000), sr)
+            sisea *= np.sin(np.pi * np.arange(k) / k) ** 0.5 * (0.6 + 0.4 * (rng.random(k // 400 + 1).repeat(400)[:k] > 0.6))
+            m.poner(sisea / (_rms(sisea) + 1e-9), a, -34)
+        if b < fin:
+            m.poner(golpecito(sr, rng, (90, 900), 0.02, cuerpo=1.2), b, -9)
+    return m.salida()
+
+
 # ── La radio ──────────────────────────────────────────────────────────────
 
 def _tonos_radiofoto(lineas: np.ndarray, modo: str, dura: float, sr: int) -> np.ndarray:
@@ -593,7 +654,7 @@ def juguete(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: in
 
 #: Para `analogo._audio_de_aparatos`: el ruido de cada aparato que lo tiene aquí.
 RUIDOS = {"casetera": casetera, "antena": antena, "pantalla": pantalla, "camara": camara, "compresion": llamada, "rollo": rollo,
-          "copia": copia, "imprenta": imprenta, "radiofoto": radiofoto, "dial": dial,
+          "copia": copia, "imprenta": imprenta, "grabado": grabado, "radiofoto": radiofoto, "dial": dial,
           "juguete": juguete}
 
 
