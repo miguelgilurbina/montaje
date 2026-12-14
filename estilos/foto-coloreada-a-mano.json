@@ -1,0 +1,30 @@
+{
+ "nombre": "Foto coloreada a mano",
+ "frase": "La foto en blanco y negro pintada con anilinas, pegada con esquineros en el álbum: pocos colores, parejos, que se salen un poco de la línea, y el carmín en los labios y los cachetes.",
+ "para": [
+  "mostrar el archivo",
+  "respirar",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "coloreada",
+    "salida": 0.6,
+    "rubor": 0.6
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

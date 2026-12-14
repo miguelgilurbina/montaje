@@ -151,9 +151,9 @@ Miguel, el 2026-11-23: «Tu busca más por favor». Lo que se encontró buscando
 | K10 | **El color del cine mudo** | el tintado (azul noche, rojo fuego, ámbar lámpara: sin reglas fijas), el virado, los dos colores con su franja en lo que se mueve | **Abierto: experimento 34** (por juzgar). |
 | K11 | **Antes del cine** | el zoótropo, el fenaquistiscopio, el libro animado, la postal lenticular, la cronofotografía de Marey | **Abierto: experimento 35** (por juzgar). |
 | K12 | **La televisión mecánica** | treinta líneas, el disco de Nipkow, el naranja del neón | Nada. |
-| K13 | **La gráfica popular** | el mimeógrafo, el esténcil, el cartel serigrafiado de cine, la rotulación popular | Nada (una letra desde fotos de rótulos, con su ok). |
+| K13 | **La gráfica popular** | el mimeógrafo, el esténcil, el cartel serigrafiado de cine, la rotulación popular | **Abierto: experimento 50** (por juzgar; falta la rotulación popular: una letra desde fotos de rótulos, con su ok). |
 | K14 | **La cámara de juguete de cassette** | el video de juguete de 1987 grabado en cassette de audio: blanco y negro, pocos pixeles, el mecanismo ruidoso | Nada. |
-| K15 | **El autocromo** | la primera foto en color (1907): granos de almidón teñidos, color en grumos, oscura | Nada. |
+| K15 | **El autocromo** | la primera foto en color (1907): granos de almidón teñidos, color en grumos, oscura | **Abierto: experimento 50** (por juzgar). |
 
 Pidió también moldes de trabajo para armar trabajo más adelante, y en la tarjeta eligió los tres:
 

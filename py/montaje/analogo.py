@@ -45,6 +45,8 @@ Y los que no trabajan en la señal sino en la imagen (2026-11-21), en sus módul
 | `otra` | el mezclador de A y B: un segundo video en la cadena (2026-12-14) | `mezclador.py` |
 | `orden`, `regrabado`, `escaner`, `lectura`, `ventana` | el archivo que se rompe (2026-12-14): los pixeles ordenados, el JPEG guardado cientos de veces, la foto que se mueve en el escáner, los bytes mal leídos, la ventana que deja su rastro | `averia.py` |
 | `lluvia`, `sombra`, `buceo`, `haz`, `maqueta`, `mano` | lo que hay entre la cámara y la escena: el vidrio mojado, la sombra de las hojas o de la persiana, el fondo del mar, la luz con polvo, el foco de maqueta y el pulso de quien la lleva (2026-12-14) | `intemperie.py` |
+| `estencil`, `afiche`, `multigrafo`, `recorte`, `picado` | la gráfica popular: planchas y aerosol en la pared, el afiche de dos tintas mezcladas, la hoja de mimeógrafo, el papel cortado y el picado (2026-12-14) | `popular.py` |
+| `coloreada`, `autocromo` | el color hecho a mano: la foto pintada con anilinas y la placa de féculas de 1907 (2026-12-14) | `anilinas.py` |
 | `proyector` | la película proyectada en la pared o en la sábana: la mancha de luz, el trapecio, el cuarto oscuro | `proyeccion.py` |
 
 Y uno de señal en su propio módulo: `casetera` (la pausa, rebobinar, el arranque en azul, el entrelazado), en
@@ -989,9 +991,16 @@ def pantalla(s: Senal, p: dict, ctx: Contexto) -> np.ndarray:
 APARATOS = {"camara": camara, "osd": osd, "cinta": cinta, "antena": antena, "tbc": tbc, "colorizador": colorizador,
             "iman": iman, "relieve": relieve, "realimentacion": realimentacion, "pantalla": pantalla}
 CAPTURAS = ("peine", "muesca")
-# Qué es cada aparato de señal, en una línea (la consola del panel lo muestra en su tarjeta). Los de imagen lo dicen
-# en la primera línea de su módulo.
+# Qué es cada aparato de señal, en una línea (la consola del panel lo muestra en su tarjeta), y el de los módulos que
+# traen varios. Los demás de imagen lo dicen en la primera línea de su módulo.
 DESCRIPCION = {
+    "estencil": "El esténcil: la imagen en pocas planchas con sus puentes, en aerosol sobre la pared de bloque o encalada.",
+    "afiche": "El afiche: la foto en negro, en trama gruesa, sobre dos o tres tintas que se mezclan en el rodillo.",
+    "multigrafo": "La hoja de mimeógrafo: línea y rayas en violeta, azul o negro, y una copia nueva, más pálida, cada tanto.",
+    "recorte": "El papel cortado: papeles de color apilados, cada uno con su sombra.",
+    "picado": "El papel picado: la imagen calada en hojas de seda colgadas, con la luz detrás y el viento.",
+    "coloreada": "La foto en blanco y negro coloreada a mano con anilinas, pegada en el álbum.",
+    "autocromo": "El autocromo (1907): la placa de color hecha de granos de almidón naranjas, verdes y violetas.",
     "camara": "La cámara de tubo o de los 90: la mancha clara sobre las luces, los blancos que se queman, el ruido y la estela.",
     "osd": "Los letreros de la cámara y la casetera en pantalla: la fecha, la hora, REC, PLAY.",
     "cinta": "La cinta de video (VHS, Betamax, Video8): el color corrido, el temblor, el tracking, la costura del cabezal "
@@ -1025,12 +1034,12 @@ def _imagen() -> dict:
     de mezcla: su `APARATOS`) y los de señal que no están aquí (la casetera: su `SENAL`)."""
     global _IMAGEN
     if _IMAGEN is None:
-        from . import (aire, averia, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, grabado, imprenta, intemperie,
-                       juguetes, mapas, mezclador, optica, osciladores, pantallas, pelicula, proyeccion, radio, rollo)
+        from . import (aire, anilinas, averia, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, grabado, imprenta,
+                       intemperie, juguetes, mapas, mezclador, optica, osciladores, pantallas, pelicula, popular, proyeccion, radio, rollo)
 
         _IMAGEN = {}
         for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio, aire, digital,
-                  consola, casetera, osciladores, mapas, mezclador, pantallas, averia, grabado, intemperie):
+                  consola, casetera, osciladores, mapas, mezclador, pantallas, averia, grabado, intemperie, popular, anilinas):
             _IMAGEN.update(getattr(m, "APARATOS", {}))
             APARATOS.update(getattr(m, "SENAL", {}))
             POR_DEFECTO.update(m.POR_DEFECTO)

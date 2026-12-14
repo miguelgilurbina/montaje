@@ -1,0 +1,33 @@
+{
+ "nombre": "Se pinta en la pared",
+ "frase": "Una pared de bloque vacía. Suena la lata que se agita y la imagen se pinta en tres planchas, una detrás de otra: hueso, rojo y negro. Quedan los puentes del recorte, la pintura que se pasó del borde y lo que chorrea, y desde ahí la pared se mueve.",
+ "para": [
+  "abrir",
+  "presentar la marca",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "estencil",
+    "pared": "bloque",
+    "pinta": 1.1,
+    "chorreo": 0.7,
+    "sonido": "aerosol"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "en una ventana que se abre a la mitad del video: la pared se pinta al principio del archivo, no de la ventana",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

@@ -326,3 +326,20 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | desenfoque de lente | bokeh | fuera de foco, cada punto de luz se abre en un redondel, no en una mancha | `maqueta.foco`, `lluvia.foco` |
 | cámara en mano | handheld | la cámara sin trípode: el pulso, la respiración y el paso de quien la lleva | `mano` |
 | barrido de movimiento | motion blur, shutter angle | lo que se corre mientras el obturador está abierto sale estirado | `mano.obturador` |
+
+## La gráfica popular y el color a mano (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| esténcil, plantilla | stencil | la imagen recortada en una plancha: la pintura pasa por los huecos | `estencil` |
+| puente | bridge | la tira sin cortar que sostiene una isla de la plancha para que no se caiga | `estencil.puentes` |
+| pintura que se pasa | overspray | la nube de puntitos que se cuela por debajo de la plancha y alrededor | `estencil.nube` |
+| chorreo | drip | la gota que baja donde la pintura quedó cargada | `estencil.chorreo` |
+| degradado de rodillo, arcoíris | split fountain, rainbow roll | dos o tres tintas en el mismo tintero: el rodillo las mezcla donde se tocan | `afiche.tintas`, `afiche.corre` |
+| letra de madera | wood type | las letras grandes de los carteles, con la veta y los golpes a la vista | `afiche.texto`, `afiche.gastado` |
+| mimeógrafo, multígrafo | mimeograph, duplicator | la copiadora de esténcil y tinta de la escuela y del volante | `multigrafo` |
+| matriz | master | de donde salen las copias; se gasta, y cada una sale más pálida | `multigrafo.palida` |
+| sacabocados | punch | la punta que hace los agujeros del papel calado, en unos pocos tamaños | `picado.calado` |
+| anilina | aniline dye | el tinte transparente con que se pintaban las fotos en blanco y negro | `coloreada.anilina` |
+| autocromo | autochrome | la placa de color de 1907, de granos de almidón teñidos | `autocromo` |
+| fécula | starch grain | cada granito: naranja, verde o violeta; al azar se juntan en grumos | `autocromo.fecula` |

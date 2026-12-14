@@ -24,6 +24,8 @@ perilla `sonido` de su aparato, así que viaja con la cadena y suena también en
 | `escaner` | `motor` | (2026-12-14) el escáner de mesa: el relé de la lámpara, el motor de pasos que canta parejo mientras baja la luz y el regreso, más rápido y más agudo |
 | `ventana` | `cuelgue` | (2026-12-14) el computador que se cuelga: la canción se queda pegada en su último pedacito, que se repite, y sigue como si nada |
 | `grabado` | `buril` | (2026-12-14) la plancha que se talla, sólo mientras la imagen se graba: el buril que rasga el cobre, la gubia que saca astillas de la madera, la punta del aguafuerte y el ácido que chispea, el martilleo del picado; al terminar, el golpe de la prensa |
+| `estencil` | `aerosol` | (2026-12-14) la lata que pinta: la bolita que suena al agitarla antes de cada plancha y el soplido de cada barrido; sólo mientras la pared se pinta (`pinta`) |
+| `multigrafo` | `maquina` | (2026-12-14) la vuelta del tambor y la hoja que cae, en cada copia nueva |
 | `rollo` | `proyector` | (2026-11-22) el proyector cuando falla la película: la quema traba el mecanismo y crepita; el cuadro que se corre es la uña que salta las perforaciones; el empalme pasa con un chasquido; la cola es la punta suelta que golpea en el carrete |
 
 Los momentos caen donde caen en la imagen: la misma semilla y el mismo lugar en la cadena (`_paso`, que pasa
@@ -46,7 +48,9 @@ SONIDOS = {"casetera": ("ninguno", "mecanica"), "antena": ("ninguno", "aire"), "
            "copia": ("ninguno", "camara"), "imprenta": ("ninguno", "maquina"),
            "grabado": ("ninguno", "buril"),
            "radiofoto": ("ninguno", "tonos"), "dial": ("ninguno", "sintonia"),
-           "juguete": ("ninguno", "mecanismo"), "escaner": ("ninguno", "motor"), "ventana": ("ninguno", "cuelgue")}
+           "juguete": ("ninguno", "mecanismo"), "escaner": ("ninguno", "motor"),
+           "ventana": ("ninguno", "cuelgue"), "estencil": ("ninguno", "aerosol"),
+           "multigrafo": ("ninguno", "maquina")}
 
 #: De las capturas donde la llamada rompe la imagen, en cuántas se pierde también el audio.
 PAQUETES_DE_AUDIO = 0.4
@@ -714,10 +718,57 @@ def ventana(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: in
     return y.astype(np.float32)
 
 
+# ── La gráfica popular (2026-12-14) ────────────────────────────────────────
+
+def estencil(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """La lata, donde la imagen se pinta (`popular.pasadas`): la bolita contra el metal mientras se agita y, en cada
+    barrido, el soplido, que baja un poco al dar la vuelta."""
+    from .popular import BARRIDOS, ENTRE_PLANCHAS, TINTAS_PARED, pasadas
+
+    if p.get("sonido", "ninguno") == "ninguno" or p["pinta"] <= 0 or not len(x):
+        return x
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("estencil-sonido"), indice])
+    for empieza, dura in pasadas(p, len(p["tintas"] or TINTAS_PARED[p["pared"]])):
+        for k in range(5):                                             # la bolita: de ida y de vuelta
+            n = int(0.05 * sr)
+            tt = np.arange(n) / sr
+            f = 3100 * rng.uniform(0.92, 1.08)
+            toque = (np.sin(2 * np.pi * f * tt) + 0.6 * np.sin(2 * np.pi * 1.83 * f * tt)) * np.exp(-tt / 0.007)
+            t = t0 + empieza - ENTRE_PLANCHAS + 0.04 + 0.07 * k + rng.uniform(-0.008, 0.008)
+            m.poner(toque / np.abs(toque).max(), t, -8 - 3 * (k % 2))
+        n = int((dura + 0.06) * sr)
+        tt = np.arange(n) / sr
+        u = np.clip(tt / dura, 0, 1) * BARRIDOS
+        lleno = np.clip(tt / 0.02, 0, 1) * np.clip((dura + 0.06 - tt) / 0.05, 0, 1) * (0.55 + 0.45 * np.sin(np.pi * (u % 1)) ** 0.6)
+        soplo = _filtrar(rng.standard_normal(n), "bandpass", (1800, 12000), sr) + 0.5 * _filtrar(rng.standard_normal(n), "bandpass", (350, 900), sr)
+        m.poner(soplo / (_rms(soplo) + 1e-9) * lleno, t0 + empieza, -11)
+    return m.salida()
+
+
+def multigrafo(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """Cada copia nueva: la vuelta de la manivela y el tambor mientras la hoja sale, y la hoja que se acomoda en la pila."""
+    from .popular import CAE
+
+    if p.get("sonido", "ninguno") == "ninguno" or p["hoja"] <= 0 or not len(x):
+        return x
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("multigrafo-sonido"), indice])
+    for j in range(1, int(m.n / sr / p["hoja"]) + 1):
+        t = t0 + j * p["hoja"]
+        m.poner(golpecito(sr, rng, (120, 1100), 0.010, cuerpo=0.9), t - 0.10, -6)          # el tambor
+        n = int(CAE * sr)
+        roce = _filtrar(rng.standard_normal(n), "bandpass", (1600, 8000), sr) * np.sin(np.pi * np.arange(n) / n) ** 0.8
+        m.poner(roce / (_rms(roce) + 1e-9), t, -15)                                        # la hoja que sale
+        m.poner(golpecito(sr, rng, (300, 3500), 0.006), t + CAE, -8)                       # y cae en la pila
+    return m.salida()
+
+
 #: Para `analogo._audio_de_aparatos`: el ruido de cada aparato que lo tiene aquí.
 RUIDOS = {"casetera": casetera, "antena": antena, "pantalla": pantalla, "camara": camara, "compresion": llamada, "rollo": rollo,
           "copia": copia, "imprenta": imprenta, "radiofoto": radiofoto, "dial": dial, "juguete": juguete,
-          "escaner": escaner, "ventana": ventana, "grabado": grabado}
+          "escaner": escaner, "ventana": ventana, "grabado": grabado, "estencil": estencil,
+          "multigrafo": multigrafo}
 
 
 def sonido(nombre: str, x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
