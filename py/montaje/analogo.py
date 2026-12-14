@@ -44,6 +44,7 @@ Y los que no trabajan en la señal sino en la imagen (2026-11-21), en sus módul
 | `tiempo`, `desplazar` | los mapas: cada punto muestra su instante, o se corre de su lugar, según una imagen (2026-12-14) | `mapas.py` |
 | `otra` | el mezclador de A y B: un segundo video en la cadena (2026-12-14) | `mezclador.py` |
 | `orden`, `regrabado`, `escaner`, `lectura`, `ventana` | el archivo que se rompe (2026-12-14): los pixeles ordenados, el JPEG guardado cientos de veces, la foto que se mueve en el escáner, los bytes mal leídos, la ventana que deja su rastro | `averia.py` |
+| `lluvia`, `sombra`, `buceo`, `haz`, `maqueta`, `mano` | lo que hay entre la cámara y la escena: el vidrio mojado, la sombra de las hojas o de la persiana, el fondo del mar, la luz con polvo, el foco de maqueta y el pulso de quien la lleva (2026-12-14) | `intemperie.py` |
 | `proyector` | la película proyectada en la pared o en la sábana: la mancha de luz, el trapecio, el cuarto oscuro | `proyeccion.py` |
 
 Y uno de señal en su propio módulo: `casetera` (la pausa, rebobinar, el arranque en azul, el entrelazado), en
@@ -1003,6 +1004,13 @@ DESCRIPCION = {
     "realimentacion": "La cámara que mira su propio monitor: lo de antes vuelve más chico, girado y corrido de color.",
     "pantalla": "El televisor de tubo: el vidrio curvo, las líneas de barrido, la máscara de fósforos, el resplandor y "
                 "la persistencia.",
+    # Los seis de la intemperie comparten módulo: cada uno dice lo suyo.
+    "lluvia": "Un vidrio mojado delante de la cámara: gotas que son lentes, que corren y dejan su camino en el vaho.",
+    "sombra": "La luz que pasa por algo antes de llegar: las hojas de un árbol, una palma, una persiana, una ventana.",
+    "buceo": "La escena en el fondo del mar: el agua que se come el rojo, las redes de luz que bailan y los rayos.",
+    "haz": "La luz que entra por un lado y se ve en el aire, con el polvo que brilla adentro.",
+    "maqueta": "El foco de algo chico: una franja nítida, los colores de juguete y el movimiento a saltitos.",
+    "mano": "La cámara llevada por una persona: el pulso, el paso y el barrido de cada movimiento.",
 }
 
 # ── Los aparatos de imagen: la película y lo digital ───────────────────────
@@ -1017,12 +1025,12 @@ def _imagen() -> dict:
     de mezcla: su `APARATOS`) y los de señal que no están aquí (la casetera: su `SENAL`)."""
     global _IMAGEN
     if _IMAGEN is None:
-        from . import (aire, averia, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, grabado, imprenta, juguetes,
-                       mapas, mezclador, optica, osciladores, pantallas, pelicula, proyeccion, radio, rollo)
+        from . import (aire, averia, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, grabado, imprenta, intemperie,
+                       juguetes, mapas, mezclador, optica, osciladores, pantallas, pelicula, proyeccion, radio, rollo)
 
         _IMAGEN = {}
-        for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio, aire,
-                  digital, consola, casetera, osciladores, mapas, mezclador, pantallas, averia, grabado):
+        for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio, aire, digital,
+                  consola, casetera, osciladores, mapas, mezclador, pantallas, averia, grabado, intemperie):
             _IMAGEN.update(getattr(m, "APARATOS", {}))
             APARATOS.update(getattr(m, "SENAL", {}))
             POR_DEFECTO.update(m.POR_DEFECTO)

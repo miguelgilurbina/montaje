@@ -65,7 +65,7 @@ PASO_AUDIO = 0.01   # s: cada cuánto se sabe cuánto suena
 DE_RITMO = {"cuadros", "gop", "busqueda", "cada", "celdas", "memoria", "por_minuto", "dura", "dura_golpes", "pausa", "pausa_dura",
             "rebobinar", "rebobinar_dura", "inicio", "quema", "quema_dura", "corrido", "corrido_dura", "cambio", "empalme", "cola",
             "ciclo", "intervalo", "poses", "revelado", "historia", "retardo_ms", "irregular", "velocidad", "rodar", "deriva",
-            "sintonizar", "frecuencia", "quemado", "avance"}
+            "sintonizar", "frecuencia", "quemado", "avance", "cadencia", "faros"}
 
 
 def leer_fuente(texto: str) -> tuple[str, tuple]:

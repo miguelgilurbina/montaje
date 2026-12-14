@@ -380,6 +380,9 @@ a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual)
   `compas 5 - 8  la-luz-llega-tarde fundido 0.5`, `fuerte  roto-en-el-golpe`, `cada 4 compases  limpio, vhs-de-la-casa`.
   Es la manera de poner varias cadenas en un video: no encadenar renders. Antes de renderizar, `--ver`; para empezar,
   `--proponer mio.mesa` y corregir con Miguel.
+- **Óptica y aire** (experimento 49; `py/montaje/intemperie.py`): lo que hay entre la cámara y la escena. `lluvia`, `sombra`
+  (`de`: hojas, palma, persiana o ventana; con `faros`, un carro que pasa cada tantos segundos), `buceo`, `haz`, `maqueta`
+  y `mano`. Para que una foto fija no parezca foto, `camara-en-mano`; para contar dónde o cuándo pasa algo, los demás.
 - **El parche** (`py/montaje/parche.py`): `python montaje.py parche <estilo>` escribe una cadena en líneas
   (`tracking = 0.1 + bajo*0.6`); `--cadena mio.parche` la usa. Para proponerle una cadena a Miguel o comparar dos,
   escribirla así: se lee mejor que el JSON y la puede pegar en la consola.

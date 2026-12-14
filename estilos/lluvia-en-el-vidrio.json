@@ -1,0 +1,38 @@
+{
+ "nombre": "La lluvia en el vidrio",
+ "frase": "Afuera llueve y se mira por la ventana: cada gota es una lente con la escena entera adentro, chica y dada vuelta. Las pesadas corren a tirones, se tragan a las otras y dejan un camino limpio en el vaho. Suena la lluvia, y las gotas grandes suenan cuando caen.",
+ "para": [
+  "respirar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "lluvia",
+    "cantidad": 0.65,
+    "gota": 1.5,
+    "foco": 0.2,
+    "vaho": 0.28,
+    "sonido": "lluvia",
+    "clavijas": {
+     "foco": {
+      "vaiven(11)": 0.28
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "una cara chica que tiene que leerse todo el tiempo: el foco va y viene entre el vidrio y la escena (sin la clavija se queda quieto)",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

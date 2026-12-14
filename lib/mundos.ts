@@ -22,10 +22,13 @@ const DE: Record<string, Mundo> = {
   pelicula: 'pelicula', rollo: 'pelicula', tinte: 'pelicula', proyector: 'pelicula', juguete: 'pelicula',
   camara: 'camara', sensor: 'camara', compresion: 'camara', vigilancia: 'camara', regrabado: 'camara',
   consola: 'consola', cruce: 'consola', iman: 'consola', realimentacion: 'consola', colorizador: 'consola', relieve: 'consola',
+  maqueta: 'camara', mano: 'camara',
   oscilador: 'consola', pliegue: 'consola', contorno: 'consola', tiempo: 'consola', otra: 'consola', orden: 'consola',
   ventana: 'consola',
-  desplazar: 'luz', lente: 'luz', color: 'luz', cinetico: 'luz', tablero: 'luz', cristal: 'luz',
+  desplazar: 'luz', lente: 'luz', color: 'luz', cinetico: 'luz', tablero: 'luz', cristal: 'luz', sombra: 'luz', buceo: 'luz',
+  haz: 'luz',
   imprenta: 'papel', placa: 'papel', copia: 'papel', letras: 'papel', escaner: 'papel', grabado: 'papel',
+  lluvia: 'aire',
   radiofoto: 'aire', dial: 'aire', osciloscopio: 'aire', satelite: 'aire', hell: 'aire', cascada: 'aire',
 };
 

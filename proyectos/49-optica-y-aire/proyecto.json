@@ -1,0 +1,16 @@
+{
+ "titulo": "49 · Óptica y aire: lo que hay entre la cámara y la escena, y la luz que le cae encima",
+ "idea": "Miguel, 2026-12-14: «sacar más filtros y formas de editar y modificar video». Es K5 en PROPUESTAS.md. Los aparatos: `lluvia`, `sombra`, `buceo`, `haz`, `maqueta` y `mano`, en py/montaje/intemperie.py, con su sonido ahí mismo.",
+ "biblioteca": "probador",
+ "nota": "No tiene montaje propio: los estilos se muestran sobre el banco del probador (sus muestras en /estilos y en la mesa).",
+ "cadenas": [
+  "lluvia-en-el-vidrio",
+  "la-siesta-bajo-el-arbol",
+  "la-sombra-de-la-palma",
+  "los-faros-por-la-persiana",
+  "el-fondo-del-mar",
+  "la-luz-que-entra",
+  "la-maqueta",
+  "camara-en-mano"
+ ]
+}

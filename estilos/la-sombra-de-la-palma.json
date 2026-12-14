@@ -1,0 +1,34 @@
+{
+ "nombre": "La sombra de la palma",
+ "frase": "Tarde de playa: las hojas de una palma que no se ve cabecean con el viento y su sombra cruza la escena.",
+ "para": [
+  "respirar",
+  "abrir"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "sombra",
+    "de": "palma",
+    "luz": "tarde",
+    "fuerza": 0.8,
+    "sol": 0.7,
+    "viento": 1.0,
+    "sonido": "ambiente"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "un material que ya tiene palmas grandes adelante",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

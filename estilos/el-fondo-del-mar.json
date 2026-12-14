@@ -1,0 +1,42 @@
+{
+ "nombre": "El fondo del mar",
+ "frase": "La escena a cinco metros de hondo: el agua se come el rojo, la luz llega en redes que bailan y en rayos que bajan, y la cámara flota. La canción se oye desde abajo.",
+ "para": [
+  "transición",
+  "respirar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "mano",
+    "pulso": 1.1,
+    "obturador": 0.3
+   },
+   {
+    "aparato": "buceo",
+    "hondura": 5,
+    "redes": 0.9,
+    "rayos": 0.6,
+    "sonido": "sumergido",
+    "clavijas": {
+     "redes": {
+      "vaiven(9)": 0.2
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "donde se tiene que entender la letra de la canción: suena bajo el agua",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}
