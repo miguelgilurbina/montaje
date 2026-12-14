@@ -1,0 +1,54 @@
+{
+ "nombre": "El contorno con estela",
+ "frase": "La imagen reducida a sus bordes, encendidos en el televisor, con una estela que gira y se abre cada dos golpes.",
+ "para": [
+  "subir la energía",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "contorno",
+    "fuerza": 1.6,
+    "clavijas": {
+     "fuerza": {
+      "agudo": 0.5
+     }
+    },
+    "grosor": 1.2
+   },
+   {
+    "aparato": "realimentacion",
+    "mezcla": 0.88,
+    "zoom": 1.02,
+    "clavijas": {
+     "zoom": {
+      "golpe(2)": 0.06
+     },
+     "giro": {
+      "vaiven(9)": 0.12
+     }
+    },
+    "giro": 0.6,
+    "tono": 22.0
+   },
+   {
+    "aparato": "pantalla",
+    "brillo": 0.6
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "con una imagen desenfocada: no hay bordes que encender",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

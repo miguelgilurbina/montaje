@@ -1,0 +1,48 @@
+{
+ "nombre": "Curvas de nivel",
+ "frase": "La luz de la imagen doblada siete veces: las sombras y las luces se vuelven curvas de nivel, como un mapa en verde, que caminan despacio.",
+ "para": [
+  "mostrar el archivo",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "pliegue",
+    "dobleces": 7.0,
+    "clavijas": {
+     "dobleces": {
+      "lento": 0.1
+     },
+     "corrimiento": {
+      "vaiven(16, sierra)": 1.0
+     }
+    },
+    "corrimiento": 0.0,
+    "suave": 0.16
+   },
+   {
+    "aparato": "colorizador",
+    "tintas": [
+     "#03110c",
+     "#0f3b2e",
+     "#4fae7e",
+     "#e8f7e2"
+    ]
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "con una imagen de poco contraste: salen dos o tres curvas sueltas",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

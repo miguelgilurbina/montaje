@@ -23,6 +23,13 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - Siete estilos que se mueven con la canción, para juzgar.
 - Arreglado: lo grabado a mano en la consola que subía una realimentación podía dejar una costura entre pedazos.
 
+### Las fuentes del sintetizador
+
+- Tres aparatos: `oscilador` (la imagen que sale de una onda, y que otra imagen puede torcer), `pliegue` (la curva de
+  tonos doblada) y `contorno` (sólo los bordes), también en la vista previa de la consola.
+- `--sin-material`: un video hecho de la nada, con `--audio` para que una canción lo mueva.
+- Nueve estilos, cuatro de ellos sin video de entrada.
+
 ### La voz grabada en una sala
 
 - `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,

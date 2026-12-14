@@ -126,6 +126,10 @@ controla. Si dices la palabra, ya sé qué perilla mover.
 | **Perfil de ruido** | noise print, noise profile | Cómo suena el lugar cuando nadie habla. Se aprende de una pausa y se resta de toda la grabación. | `limpiar-voz --perfil sala`, `--pausa` |
 | **Ruido musical** | musical noise | Las campanitas que deja una reducción de ruido torpe: puntos sueltos que sobrevivieron. | `sala.reducir_ruido` |
 | **Cola de la sala** | reverb tail | Lo que el lugar sigue sonando cuando la voz ya se calló. Con mucha, la voz suena lejos. | `--eco` |
+| **Oscilador** (de video) | video oscillator | Una onda tan rápida que, en vez de oírse, se ve: barras, círculos, rejillas. | `oscilador` |
+| **Pliegue** | wavefolding, luma folding | La curva de tonos doblada: lo que pasa de blanco vuelve a bajar. | `pliegue` |
+| **Solarizado** | solarization, Sabattier effect | Los tonos dados vuelta a medias, como una copia que vio la luz a mitad del revelado. | `pliegue` con `por: canal` |
+| **Diferenciador** | differentiator | Deja sólo lo que cambia de un punto al de al lado: los bordes. | `contorno` |
 | **Clavija** | patch, modulation | Lo que conecta una señal con una perilla para que la mueva: el bajo con el tracking. | `clavijas`, `--clavija` |
 | **Parche** | patch | La cadena entera escrita: los aparatos, sus perillas y lo que las mueve. | `montaje.py parche`, `.parche` |
 | **Vaivén** | LFO | Una onda lenta que va y viene y no se oye: sólo mueve. | `lento`, `vaiven(8)` |

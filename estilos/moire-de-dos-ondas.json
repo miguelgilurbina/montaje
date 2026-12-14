@@ -1,0 +1,53 @@
+{
+ "nombre": "El moiré de dos ondas",
+ "frase": "Círculos finos por líneas finas: lo que se ve no está en ninguna de las dos, aparece donde se cruzan, y el centro se pasea. Sin video.",
+ "para": [
+  "transición",
+  "loop"
+ ],
+ "material": "ninguno",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "oscilador",
+    "forma": "circulos",
+    "cantidad": 34.0,
+    "avance": 0.5,
+    "x": 0.5,
+    "clavijas": {
+     "x": {
+      "vaiven(17)": 0.4
+     }
+    }
+   },
+   {
+    "aparato": "oscilador",
+    "cantidad": 36.0,
+    "giro": 40.0,
+    "clavijas": {
+     "giro": {
+      "lento": 0.08
+     }
+    },
+    "avance": 0.0,
+    "entra": "producto"
+   },
+   {
+    "aparato": "pantalla",
+    "mascara": "ninguna",
+    "lineas": 0.3
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "en un teléfono chico a menos de 720: las líneas finas se empastan"
+ ]
+}

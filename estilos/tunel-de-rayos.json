@@ -1,0 +1,68 @@
+{
+ "nombre": "El túnel de rayos",
+ "frase": "Cinco aspas de fuego que se enroscan y se tragan a sí mismas por la realimentación. El golpe las aprieta. Sin video.",
+ "para": [
+  "transición",
+  "subir la energía",
+  "loop"
+ ],
+ "material": "ninguno",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "oscilador",
+    "forma": "circulos",
+    "cantidad": 3.0,
+    "avance": 0.5
+   },
+   {
+    "aparato": "oscilador",
+    "forma": "rayos",
+    "cantidad": 5.0,
+    "avance": 0.1,
+    "mueve": 0.2,
+    "clavijas": {
+     "mueve": {
+      "golpe": 0.1
+     }
+    }
+   },
+   {
+    "aparato": "colorizador",
+    "tintas": [
+     "#07060a",
+     "#3a1210",
+     "#b64924",
+     "#e6b43c",
+     "#f3ead4"
+    ]
+   },
+   {
+    "aparato": "realimentacion",
+    "mezcla": 0.86,
+    "zoom": 1.04,
+    "giro": 2.0,
+    "clavijas": {
+     "giro": {
+      "vaiven(11)": 0.2
+     }
+    },
+    "tono": 6.0
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "detrás de un texto: se lleva el ojo"
+ ]
+}
