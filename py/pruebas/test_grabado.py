@@ -231,3 +231,65 @@ def test_el_buril_suena_mientras_se_talla_y_calla_despues():
         assert all(G.avance(t, p) is not None for t, _, _ in R.trazos_en(p, 100, 0.0, 10.0))
     callado = perillas(tallar=0.0, sonido="buril", _paso=0)
     assert np.array_equal(R.grabado(x, callado, 1, 0.0, SR, 0), x)
+
+
+# ── Los rasgos: una cara en penumbra ───────────────────────────────────────
+
+CARA = (slice(60, 200), slice(120, 240))
+
+
+def penumbra(alto: int = 360, ancho: int = 540) -> np.ndarray:
+    """Una cara de piel oscura en un cuarto oscuro, con los ojos y la boca un poco más oscuros que la piel, y una ventana y
+    una camisa claras que se llevan casi todos los tonos."""
+    yy, xx = np.mgrid[0:alto, 0:ancho].astype(np.float32)
+
+    def bulto(y, x, ry, rx):
+        return np.clip(1.6 - 1.6 * np.hypot((yy - y) / ry, (xx - x) / rx), 0, 1)
+
+    img = np.full((alto, ancho), 0.05, np.float32)
+    img += 0.11 * bulto(130, 180, 72, 54)
+    for x in (160, 202):
+        img -= 0.05 * bulto(112, x, 7, 13)                          # los ojos
+    img += 0.05 * bulto(130, 181, 8, 6)                             # la punta de la nariz
+    img -= 0.05 * bulto(142, 181, 5, 15)
+    img += 0.10 * bulto(162, 181, 6, 22)                            # los dientes
+    img = np.maximum(img, 0.75 * bulto(330, 180, 130, 150))         # la camisa
+    img[30:150, 380:500] = 0.85                                     # la ventana
+    return np.repeat(np.clip(img, 0, 1)[..., None], 3, axis=-1)
+
+
+def estructura(img: np.ndarray, estampa: np.ndarray, donde=CARA) -> float:
+    """Cuánto de los ojos, la nariz y la boca queda en la estampa: la correlación, por ventanas, en la banda de los rasgos."""
+    from scipy.ndimage import gaussian_filter as g
+
+    a, b = np.log(img.mean(-1)[donde] + 0.03), estampa.mean(-1)[donde]
+    a, b = (g(x, 3.0) - g(x, 10.0) for x in (a, b))
+    m = [g(x, 12.0) for x in (a, b, a * a, b * b, a * b)]
+    return float(((m[4] - m[0] * m[1] + 1e-5) / (np.sqrt(np.maximum((m[2] - m[0] ** 2) * (m[3] - m[1] ** 2), 0)) + 1e-5)).mean())
+
+
+@pytest.mark.parametrize("tecnica,lineas,gana", (("cobre", 60, 0.012), ("madera", 34, 0.04), ("acido", 55, 0.02), ("picado", 60, 0.02)))
+def test_los_rasgos_de_una_cara_en_penumbra_no_se_pierden(tecnica, lineas, gana):
+    """Con líneas gruesas para el tamaño de la cara, la perilla deja más de los ojos, la nariz y la boca."""
+    img = penumbra()
+    sin, con = (estructura(img, correr([img], perillas(tecnica=tecnica, lineas=lineas, rasgos=r, planchas=0))[0]) for r in (0.0, 1.0))
+    assert con > sin + gana, (sin, con)
+
+
+def test_los_rasgos_no_inventan_grano_ni_tocan_lo_que_ya_se_ve():
+    """En lo liso y donde el tono ya tiene contraste, la perilla no hace nada; sin ella, el dibujo es el tono solo."""
+    r = np.random.default_rng(2)
+    liso = np.full((270, 405), 0.12, np.float32) + 0.004 * r.standard_normal((270, 405)).astype(np.float32)
+    liso[:, 300:] = 0.8
+    franjas = np.where((np.arange(405) // 14) % 2, 0.7, 0.15)[None, :].repeat(270, 0).astype(np.float32)
+    for lum, donde in ((liso, (slice(60, 210), slice(60, 220))), (franjas, (slice(60, 210), slice(80, 320)))):
+        p = perillas(rasgos=1.0)
+        d = G._mirar(lum, p, (float(lum.min()), float(lum.max())))
+        assert np.abs(d.tono - G._tono(lum, p, (float(lum.min()), float(lum.max())))[0])[donde].max() < 0.02
+        assert np.abs(d.rasgo)[donde].max() < 0.1 and d.fino[donde].max() < 0.02
+    assert G._mirar(liso, perillas(rasgos=0.0), (0.1, 0.8))[1:] == (None, None)
+
+
+def test_la_cara_tampoco_tiembla():
+    sale = correr(con_grano(penumbra(), 10, 0.01), perillas(lineas=90, planchas=0))
+    assert np.mean([saltan(a[CARA], b[CARA]) for a, b in zip(sale[6:], sale[7:])]) < 0.01

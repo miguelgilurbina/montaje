@@ -309,4 +309,5 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | esgrafiado | scratchboard, sgraffito | rasgar un fondo oscuro para que salga lo claro | `grabado.dibuja` (`luz`) |
 | huella de la plancha | plate mark | el borde hundido que deja el metal en el papel al pasar por la prensa | `grabado.margen` |
 | tensor de estructura | structure tensor | la dirección que mandan los bordes alrededor de un punto | `grabado.guia` (`borde`) |
+| rasgos | local contrast, retinex | la luz dividida por la de su entorno: lo que hace visible un ojo en la penumbra | `grabado.rasgos` |
 | ancla | screening | lo que devuelve cada línea a su lugar para que un cambio lejos no la corra | `grabado._anclado` |

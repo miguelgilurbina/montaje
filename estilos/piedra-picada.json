@@ -35,6 +35,7 @@
  ],
  "evitar": [
   "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
-  "presentarla como un petroglifo de verdad o junto a uno: es una técnica de imagen, no una pieza del archivo"
+  "presentarla como un petroglifo de verdad o junto a uno: es una técnica de imagen, no una pieza del archivo",
+  "con una cara de un quinto del alto o menos: aun con `rasgos`, queda en manchas. Se ve la cara y el gesto, no de quién es; para eso, `aguafuerte`, `lamina-de-viaje` o `esgrafiado-en-oro`"
  ]
 }

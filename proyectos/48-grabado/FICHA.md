@@ -25,9 +25,10 @@ cada cuadro.
   debajo, en tres tonos de grano.
 - `picado`: puntos golpeados, más juntos donde hay que cubrir.
 
-Y tres perillas que valen para todas:
+Y cuatro perillas que valen para todas:
 
 - `dibuja: luz` invierte el trabajo: la línea o el punto dibujan lo claro sobre un fondo oscuro.
+- `rasgos` (0 a 1, de fábrica 0,85) cuida las caras en penumbra: está contado abajo.
 - `margen` pone la estampa en su hoja, con la huella de la plancha de metal en el papel.
 - `tallar` hace que la imagen se grabe sola: el contorno, las líneas una por una, las que las cruzan. El video sigue
   andando debajo. Con `sonido: buril` suena la herramienta de cada técnica y, al final, la prensa (`ruidos.py`).
@@ -49,6 +50,7 @@ papel y la tinta) y cuántos pixeles pasan de papel a tinta o al revés. Todo co
 | la forma como relieve, anclada (`guia: forma`) | no | una por cuadro | 14,2 % | 9,7 % | 6,1 % | 2,5 % |
 | la misma | 0,25 s | una por cuadro | 2,6 % | 0,2 % | 3,4 % | 0,7 % |
 | **la misma, la elegida** | 0,25 s | 8 por segundo | **1,3 %** | **0,2 %** | **2,9 %** | **1,7 %** |
+| la misma, con `rasgos` de fábrica: como quedan los estilos | 0,25 s | 8 por segundo | 1,5 % | 0,2 % | 3,1 % | 1,8 % |
 | la rejilla sin doblar (`guia: recta`) | 0,25 s | 8 por segundo | 1,2 % | 0,2 % | 1,5 % | 0,7 % |
 
 - **La orientación de cada cuadro** (el tensor de estructura tal como sale) es el camino de manual y hierve: el ruido
@@ -67,8 +69,61 @@ Lo que hace que funcione:
    no deja estela. Sola baja el temblor de la forma de 14,2 % a 2,6 %.
 3. **Las planchas**: ocho por segundo, cada una se repite. Entre una y otra el temblor es cero.
 
-Las otras técnicas, con la misma forma, memoria y planchas, sobre la foto con grano: la madera cambia un 0,4 %, el
-aguafuerte un 1,1 % y el picado un 1,2 %.
+Las otras técnicas, con la misma forma, memoria y planchas y con `rasgos`, sobre la foto con grano: la madera cambia
+entre un 0,5 y un 0,7 %, el aguafuerte un 1,2 % y el picado un 1,3 %.
+
+## La cara en la penumbra (segunda vuelta)
+
+El defecto, visto en las muestras: la cara de la mujer de la cocina se perdía en casi todos los estilos. Quedaban dos
+manchas claras, la frente y el mentón, sin ojos ni nariz. Es una cara de piel oscura en penumbra, y el material de
+Curiana está lleno de caras así.
+
+**Por qué.** Parecía sólo un problema de rango, y no lo era. Se probaron siete curvas de contraste por zonas y ninguna
+la trajo de vuelta: en cuatro estilos, la nota de la cara se movió entre seis centésimas menos y seis más. La cara mide
+un quinto del alto y un ojo, poco más que el paso de una línea, así que el tono bien separado igual se perdía al
+tallarlo. El retrato grande se lee porque ahí el contorno dibuja los ojos enteros; en la penumbra el contorno no llegaba
+a su umbral.
+
+**La perilla `rasgos`.** Mira la luz dividida por su entorno, para que un ojo en la sombra pese lo mismo que uno al sol, y
+hace tres cosas:
+
+1. abre el tono donde hay rasgos, sin llevarlos a los extremos;
+2. dibuja los rasgos enteros, llenos de tinta o limpios, y no con líneas;
+3. aprieta la línea en la sombra donde hay varios rasgos juntos (al tamaño de la muestra ayuda en la madera y en
+   los puntos; en el cobre, donde ya no caben más líneas, no).
+
+Y tiene dos topes: no toca lo liso, para no subir el grano, ni lo que ya tiene contraste, para no ensuciar una reja, la
+orilla o el retrato con luz. En 0, el dibujo es el de antes.
+
+**La medida.** En el recorte de la cara, de la frente a la boca, y a la escala de los ojos, la nariz y la boca: cuánto se
+*parece* la estampa a la original (1 es igual; compara por ventanas, para que un ojo valga lo mismo que los dientes) y con
+cuánta *fuerza* están dibujados los rasgos (qué parte del recorrido entre el papel y la tinta usan). Tres momentos de la
+cocina y dos del retrato, a 540 de alto:
+
+| Estilo | Cocina: parecido | Cocina: fuerza | Retrato: parecido | Retrato: fuerza |
+|---|---|---|---|---|
+| lámina de viaje | 0,70 → 0,72 | 7,7 → 10,7 % | 0,84 → 0,84 | 11,4 → 11,3 % |
+| xilografía a dos planchas | 0,66 → 0,72 | 7,8 → 10,9 % | 0,81 → 0,81 | 12,6 → 12,6 % |
+| xilografía | 0,41 → 0,64 | 7,7 → 12,1 % | 0,76 → 0,78 | 13,0 → 12,8 % |
+| aguafuerte | 0,53 → 0,61 | 5,6 → 9,3 % | 0,82 → 0,82 | 10,7 → 10,6 % |
+| esgrafiado en oro | 0,81 → 0,82 | 12,0 → 13,5 % | 0,86 → 0,86 | 12,5 → 12,5 % |
+| piedra picada | 0,55 → 0,64 | 9,1 → 10,3 % | 0,73 → 0,73 | 11,3 → 11,3 % |
+| puntillado | 0,64 → 0,73 | 9,1 → 11,9 % | 0,77 → 0,77 | 11,1 → 11,1 % |
+| la plancha que se talla | 0,73 → 0,77 | 8,3 → 11,6 % | 0,85 → 0,85 | 11,3 → 11,3 % |
+
+En la cocina la fuerza llega cerca de la del retrato, que ya se leía, y el retrato no cambia. En la xilografía además
+van más líneas (de 54 a 62).
+
+- **El parecido solo engaña en la lámina de viaje.** Sube dos centésimas, y la cara pasa de no estar a estar. Las líneas
+  ya dejaban la frente, los pómulos y los dientes en su lugar; lo que faltaba era fuerza en lo oscuro. La segunda cifra
+  se sumó después de mirar, por eso.
+- **A 1080**, el tamaño del render final, caben líneas más finas. La xilografía va de 0,51 a 0,72 de parecido, el
+  aguafuerte de 0,62 a 0,71 y la lámina de viaje de 0,74 a 0,77 (fuerza, de 8,1 a 11,4 %).
+- **El temblor en la cara misma**, con la cocina quieta y grano nuevo en cada cuadro: en la lámina de viaje pasa de 1,1 a
+  1,4 %; en la xilografía, de 0,3 a 0,6 %.
+
+**Lo que no se arregló.** En las dos xilografías y en la piedra picada, una cara de ese tamaño queda en manchas: se ve
+la cara y el gesto, no de quién es. Va en su `evitar`.
 
 ## Lo demás que midió Claude
 
@@ -76,20 +131,18 @@ aguafuerte un 1,1 % y el picado un 1,2 %.
   más doblado); con el tensor anclado, 10; con el tensor crudo, 14.
 - **La tinta cubre lo que dice el tono**: con las tres tallas cruzadas, menos de 5 puntos de diferencia; con los
   puntos, menos de 4 (son pruebas).
-- **Tiempo**: a 720 de alto, grabar una plancha cuesta entre 0,26 s (el picado) y 0,64 s (el aguafuerte). Con ocho por
-  segundo (los estilos van entre 6 y 12), el promedio por cuadro queda entre 0,12 y 0,19 s.
+- **Tiempo**: a 720 de alto y con el computador ocupado, grabar una plancha con `rasgos` cuesta entre 0,42 s (la
+  xilografía) y 0,99 (el aguafuerte). Con ocho por segundo (los estilos van entre 6 y 12), el promedio por cuadro queda entre 0,15 y
+  0,40 s. Sin `rasgos`, y con el computador libre, iba de 0,12 a 0,19.
 - **Parpadeo**: el brillo del cuadro entero no salta en siete de los ocho. En `la-plancha-que-se-talla` hay un salto
   cada cinco segundos, cuando empieza otra plancha en blanco.
 - **El sonido**: el buril queda unos 22 dB bajo la canción y la prensa, entre 13 y 22. Fuera de la talla no suma nada (es
   una prueba). Claude no oye: el nivel es del oído de Miguel.
 - **Las pruebas se rompieron a propósito** (sin ancla, sin memoria, con estela, con el calentamiento corto, los puntos
-  al azar, el buril corrido y otras): las doce roturas las vieron.
+  al azar, el buril corrido, los rasgos al revés y otras): las dieciséis roturas las vieron.
 
 ## Lo que costó
 
-- **Las caras chicas.** Con la primera curva de tono, la mujer de la cocina no tenía ojos: la línea es más gruesa que
-  el rasgo. Se subió el detalle del tamaño de los rasgos y mejoró, pero una cara como la suya, de un quinto del alto, sigue
-  quedando con lo justo. Va dicho en el `evitar`.
 - **Los puntos dejaban claros** que se repetían cada azulejo, como estrellas en el cielo. Ahora los golpes se empujan
   entre sí hasta quedar parejos, y una prueba mide el hueco más grande.
 - **El aguafuerte parecía una pared de ladrillos**: la segunda talla cruzaba a 28 grados y desde muy claro. Ahora cruza
@@ -100,7 +153,7 @@ aguafuerte un 1,1 % y el picado un 1,2 %.
 - **Con la cámara en movimiento** la rejilla no viaja con la imagen: las líneas se doblan por donde pasa, pero el dibujo
   se desliza debajo de ellas. En el paneo de las guacamayas hasta el cielo liso cambia de una plancha a otra. Haría
   falta mover la rejilla con la cámara, y eso obliga a recordar desde el principio del plano.
-- **Pesa más al comprimir**: una muestra ocupa 2,7 MB (la xilografía) y 5,7 (el puntillado), contra 1,6 de la serigrafía. La línea fina es lo
+- **Pesa más al comprimir**: una muestra ocupa 3,5 MB (la xilografía a dos planchas) y 6,5 (el puntillado), contra 1,6 de la serigrafía. La línea fina es lo
   que peor lleva el video de las redes.
 - En la consola sale «sólo en el render»: no tiene shader.
 - Los ángulos, los pasos y los umbrales son [sin verificar]: puntos de partida mirados en las hojas.
