@@ -45,7 +45,7 @@ Tienen vista previa: `cinta`, `antena`, `pantalla`, `pelicula`, `tinte`, `impren
 cadena y 0 el cuadro como entró. Se pone donde termina lo que se mezcla (antes del tubo, que va siempre al final) y
 se graba moviéndola, como cualquier perilla.
 
-Los demás (`tiempo`, `placa`, `copia`, `juguete`, `osciloscopio`, `radiofoto`, `hell`, `satelite`, `cascada`, `relieve`,
+Los demás (`tiempo`, `nipkow`, `camarita`, `haz`, `reaccion`, `placa`, `copia`, `juguete`, `osciloscopio`, `radiofoto`, `hell`, `satelite`, `cascada`, `relieve`,
 `proyector`, `tbc`, `osd` y los gestos) se pueden poner en la cadena y girar, pero en la vista previa pasan sin tocar
 la imagen y llevan la marca «sólo en el render».
 

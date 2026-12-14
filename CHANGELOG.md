@@ -40,6 +40,14 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - Ocho estilos.
 - Arreglado: dos probadores a la vez ya no se borran el registro.
 
+### Más aparatos raros
+
+- `nipkow`: la televisión de disco, con treinta líneas curvas de neón y el motor que pierde el paso; uno o varios discos.
+- `camarita`: la cámara de juguete que grababa video en un cassette de audio, con pilas que se gastan.
+- `haz`: los contornos de la imagen dibujados por un haz, y el audio del video corriendo por ellos.
+- `reaccion`: manchas, laberintos y corales que crecen desde la luz de la imagen; también como máscara de la cadena.
+- Dos ruidos nuevos (`sonido: motor`) y ocho estilos.
+
 ### La voz grabada en una sala
 
 - `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,

@@ -1,0 +1,37 @@
+{
+ "nombre": "La canción por los bordes",
+ "frase": "Los contornos de la escena, cada uno con su color, son cuerdas: la onda de la canción corre por ellos y los hace vibrar. En silencio la imagen queda quieta y dibujada; cuando suena fuerte, tiembla toda.",
+ "para": [
+  "subir la energía",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "haz",
+    "tinta": "imagen",
+    "detalle": 0.55,
+    "umbral": 0.35,
+    "trazo": 1.5,
+    "puntos": 0.2,
+    "saltos": 0.0,
+    "onda": 1.0,
+    "persistencia": 0.35
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "en un video sin sonido: los contornos no se mueven",
+  "con una cara de protagonista y la canción fuerte: los rasgos se pierden en el temblor",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

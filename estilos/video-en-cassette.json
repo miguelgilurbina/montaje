@@ -1,0 +1,31 @@
+{
+ "nombre": "Video en cassette",
+ "frase": "Una cámara de juguete de 1987 que grababa en cassettes de música: gris duro, puntos gordos, la imagen chica dentro de un marco negro y lo claro que deja fantasma cuando se mueve. La canción suena angosta, con el mecanismo encima.",
+ "para": [
+  "mostrar el archivo",
+  "respirar",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "camarita",
+    "arrastre": 0.6,
+    "sonido": "motor"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "con un plano general lejano: en ciento veinte puntos de ancho la gente chica desaparece",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

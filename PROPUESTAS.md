@@ -150,9 +150,9 @@ Miguel, el 2026-11-23: «Tu busca más por favor». Lo que se encontró buscando
 | K9 | **La radio, segunda vuelta** | el satélite del tiempo (dos imágenes, las barras de sincronismo, el tic-tac de 2 400 Hz; se apagaron en 2025), el texto que llega por radio (Hellschreiber), la imagen dibujada en la cascada de frecuencias | **Abierto: experimento 33** (por juzgar). |
 | K10 | **El color del cine mudo** | el tintado (azul noche, rojo fuego, ámbar lámpara: sin reglas fijas), el virado, los dos colores con su franja en lo que se mueve | **Abierto: experimento 34** (por juzgar). |
 | K11 | **Antes del cine** | el zoótropo, el fenaquistiscopio, el libro animado, la postal lenticular, la cronofotografía de Marey | **Abierto: experimento 35** (por juzgar). |
-| K12 | **La televisión mecánica** | treinta líneas, el disco de Nipkow, el naranja del neón | Nada. |
+| K12 | ~~La televisión mecánica.~~ **Hecho el 2026-12-14** (experimento 53): `nipkow` | treinta líneas, el disco de Nipkow, el naranja del neón | Nada. |
 | K13 | **La gráfica popular** | el mimeógrafo, el esténcil, el cartel serigrafiado de cine, la rotulación popular | Nada (una letra desde fotos de rótulos, con su ok). |
-| K14 | **La cámara de juguete de cassette** | el video de juguete de 1987 grabado en cassette de audio: blanco y negro, pocos pixeles, el mecanismo ruidoso | Nada. |
+| K14 | ~~La cámara de juguete de cassette.~~ **Hecho el 2026-12-14** (experimento 53): `camarita` | el video de juguete de 1987 grabado en cassette de audio: blanco y negro, pocos pixeles, el mecanismo ruidoso | Nada. |
 | K15 | **El autocromo** | la primera foto en color (1907): granos de almidón teñidos, color en grumos, oscura | Nada. |
 
 Pidió también moldes de trabajo para armar trabajo más adelante, y en la tarjeta eligió los tres:
@@ -196,8 +196,8 @@ los 90 tocadas como instrumento.
 | K25 | ~~Tiempo por mapa.~~ **Hecho el 2026-12-14** (experimento 45): `tiempo` | el barrido generalizado: cada punto toma su instante según un mapa de luma, no según su fila | un búfer de N cuadros indexado por el mapa |
 | K26 | ~~Plegado de luma.~~ **Hecho el 2026-12-14** (experimento 44): `pliegue` | la curva tonal doblada en pliegues que dan contornos (pseudo Sabattier) | `abs(fract(y*k)*2-1)` o una tabla |
 | K27 | **Cruz de pulsos** | la imagen corrida media línea y medio cuadro: se ven el borrado, el sincronismo y la salva | `analogo.py` ya tiene `BORRADO` y el pulso vertical |
-| K28 | **Reescaneo vectorial** | el contorno del video dibujado por el haz del osciloscopio (hoy el XY sólo dibuja audio) | contornos de la imagen como recorrido XY |
-| K29 | **Reacción y difusión** | patrones que crecen desde la luma | Gray-Scott sembrado con la imagen |
+| K28 | ~~Reescaneo vectorial.~~ **Hecho el 2026-12-14** (experimento 53): `haz` | el contorno del video dibujado por el haz del osciloscopio (hoy el XY sólo dibuja audio) | contornos de la imagen como recorrido XY |
+| K29 | ~~Reacción y difusión.~~ **Hecho el 2026-12-14** (experimento 53): `reaccion` | patrones que crecen desde la luma | Gray-Scott sembrado con la imagen |
 
 Licencias de lo consultado: Hydra AGPL y el SDK de Videomancer GPL, sólo se estudian; EYESY_OS es BSD-3 (se puede
 reusar con su aviso); waaaave_pool sin licencia visible, sólo se estudia.
