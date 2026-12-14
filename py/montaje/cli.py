@@ -608,6 +608,22 @@ def main() -> None:
     s.add_argument("--golpes", default=None, metavar="PROYECTO",
                    help="los golpes de la canción de ese proyecto, para lo que va al pulso (la consola `al pulso`)")
 
+    s = sub.add_parser("tocar", help="un video por la mesa según una partitura: qué cadena va en cada momento, en segundos, en compases o donde la canción va fuerte",
+                       description="un video por la mesa según una partitura (.mesa): cada línea dice cuándo y qué cadena, y todo sale de una sola "
+                                   "pasada desde el original (ver py/montaje/partitura.py)")
+    s.add_argument("entrada", help="el video (ruta absoluta o dentro de los medios)")
+    s.add_argument("partitura", nargs="?", help="el archivo .mesa")
+    s.add_argument("--ver", action="store_true", help="sólo dice qué cae en cada segundo, sin renderizar")
+    s.add_argument("--proponer", metavar="ARCHIVO", help="escribe una partitura para empezar, desde la canción del video")
+    s.add_argument("--semilla", type=int, default=1, help="con --proponer: otra semilla, otra propuesta")
+    s.add_argument("--golpes", metavar="PROYECTO", help="la canción de ese proyecto (sus golpes y secciones); sin esto, la que suena en el video")
+    s.add_argument("--otra", metavar="VIDEO", help="el segundo video, para las cadenas que mezclan dos")
+    s.add_argument("--salida", help="dónde dejarlo (por defecto, <entrada>-<partitura>.mp4 al lado)")
+    s.add_argument("--alto", type=int, help="alto de la salida (por defecto, el de la entrada)")
+    s.add_argument("--desde", type=float, help="segundo inicial (para probar un pedazo)")
+    s.add_argument("--hasta", type=float, help="segundo final")
+    s.add_argument("--hilos", type=int, help="procesos a la vez")
+
     s = sub.add_parser("parche", help="una cadena de la mesa escrita en líneas que se leen (aparato, perilla = valor + bajo*0.6), y de vuelta",
                        description="una cadena de la mesa escrita como parche: un aparato, y debajo sus perillas con lo que las mueve. Lee un estilo, "
                                    "una receta, un archivo .parche o una cadena JSON (ver py/montaje/parche.py)")
@@ -661,6 +677,11 @@ def main() -> None:
             from . import voz
 
             voz.limpiar(a.archivo, a.salida, a.transcripcion, 30.0 if a.atenuar is None else a.atenuar, 0.09 if a.hueco is None else a.hueco, a.lufs)
+        return
+    if a.comando == "tocar":
+        from . import partitura
+
+        partitura.cmd(a)
         return
     if a.comando == "parche":
         from . import parche

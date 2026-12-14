@@ -1575,18 +1575,29 @@ def _leer(entrada: Path, info: dict, a: int, n: int, alto: int, ancho: int):
         proc.wait()
 
 
+def _cerca(t: float, capa: dict, fps: float) -> bool:
+    """¿Falta menos para que se abra una ventana de lo que la cadena necesita para calentarse?"""
+    if capa["ventanas"] is None:
+        return True
+    antes = (capa["calentar"] + 1) / fps + capa["fundido"]
+    return any(a - antes <= t < b for a, b in capa["ventanas"])
+
+
 def _pedazo(tarea: dict) -> str:
     """Un pedazo del video, en un proceso aparte: lee sus cuadros (más los de calentar), los pasa por la
     cadena y los escribe en su propio archivo."""
-    pasos, captura, semilla = tarea["pasos"], tarea["captura"], tarea["semilla"]
     alto, ancho, fps = tarea["alto"], tarea["ancho"], float(Fraction(tarea["fps"]))
-    a, b, cal = tarea["a"], tarea["b"], tarea["calentar"]
-    desde = max(0, a - cal)
-    ctx = Contexto(semilla, fps, alto, ancho)
-    ctx.musica, ctx.sonido = tarea.get("musica"), tarea.get("sonido")
-    ctx.inicio = tarea["k0"] / fps
-    ctx.fin = tarea["k_fin"] / fps if tarea.get("k_fin") is not None else None
-    ctx.entrada = tarea["entrada"]
+    a, b = tarea["a"], tarea["b"]
+    capas = tarea["capas"]
+    desde = max(0, a - max((c["calentar"] for c in capas), default=0))
+    contextos = []
+    for c in capas:
+        ctx = Contexto(c["semilla"], fps, alto, ancho)
+        ctx.musica, ctx.sonido = tarea.get("musica"), tarea.get("sonido")
+        ctx.inicio = tarea["k0"] / fps
+        ctx.fin = tarea["k_fin"] / fps if tarea.get("k_fin") is not None else None
+        ctx.entrada = tarea["entrada"]
+        contextos.append(ctx)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ancho}x{alto}",
            "-r", tarea["fps"], "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
            "-c:v", "libx264", "-preset", "medium", "-crf", str(tarea["crf"]), "-threads", "2", "-pix_fmt", "yuv420p",
@@ -1595,22 +1606,27 @@ def _pedazo(tarea: dict) -> str:
     try:
         for n, rgb8 in enumerate(_leer(Path(tarea["entrada"]), tarea["info"], tarea["origen"] + desde, b - desde, alto, ancho)):
             k = desde + n
-            ctx.k, ctx.t = tarea["k0"] + k, (tarea["k0"] + k) / fps
-            e = envolvente(k / fps, tarea["ventanas"], tarea["fundido"])
-            if e <= 0 and k >= a and not cal:
-                enc.stdin.write(np.ascontiguousarray(rgb8).tobytes())
-                continue
-            # Lo que tiene memoria (estela, realimentación, fósforo) sigue andando fuera de las ventanas: si no, al
-            # abrir una la memoria dependería de dónde cayó la costura entre pedazos.
-            sale = procesar_cuadro(rgb8, pasos, captura, ctx)
-            if k < a:
-                continue
-            if e <= 0:
-                enc.stdin.write(np.ascontiguousarray(rgb8).tobytes())
-                continue
-            if e < 1:
-                sale = (sale.astype(np.float32) * e + rgb8.astype(np.float32) * (1 - e) + 0.5).astype(np.uint8)
-            enc.stdin.write(sale.tobytes())
+            sale = rgb8
+            for c, ctx in zip(capas, contextos):   # de abajo hacia arriba: cada cadena parte del video, no de la anterior
+                if k < a - c["calentar"]:
+                    continue
+                e = envolvente(k / fps, c["ventanas"], c["fundido"])
+                # Lo que tiene memoria (estela, realimentación, fósforo) sigue andando fuera de las ventanas: si no, al
+                # abrir una la memoria dependería de dónde cayó la costura entre pedazos. Lejos de una ventana no hace
+                # falta: con lo que `calentar` pide antes de abrirla, llega igual.
+                if e <= 0 and not (c["calentar"] and _cerca(k / fps, c, fps)):
+                    continue
+                if c["pasos"]:
+                    ctx.k, ctx.t = tarea["k0"] + k, (tarea["k0"] + k) / fps
+                    hecho = procesar_cuadro(rgb8, c["pasos"], c["captura"], ctx)
+                else:   # «limpio»: el video tal cual, por encima de lo que haya debajo
+                    hecho = rgb8
+                if e >= 1:
+                    sale = hecho
+                elif e > 0:
+                    sale = (hecho.astype(np.float32) * e + sale.astype(np.float32) * (1 - e) + 0.5).astype(np.uint8)
+            if k >= a:
+                enc.stdin.write(np.ascontiguousarray(sale).tobytes())
     finally:
         enc.stdin.close()
         err = enc.stderr.read().decode(errors="replace")
@@ -1791,11 +1807,17 @@ def ruta_entrada(texto: str) -> Path:
 def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None, hasta: float | None = None,
              segundos: float = 6.0, fps_foto: str = "30", alto: int | None = None, ventanas=None, fundido: float = 0.5,
              hilos: int | None = None, crf: int = 16, pedazo: int = 48, callado: bool = False,
-             musica: dict | None = None) -> Path:
+             musica: dict | None = None, capas: list[dict] | None = None) -> Path:
     """La entrada (video o foto) pasada por la cadena → `salida`, con el audio de la entrada. `musica`: los golpes
-    de la canción (`musica_de`), para lo que va al pulso."""
-    pasos, captura, semilla = preparar(cadena)
-    _sin_golpes(pasos, musica)
+    de la canción (`musica_de`), para lo que va al pulso. Con `capas`, varias cadenas en una sola pasada, cada una en sus
+    ventanas: [{cadena (None: el video tal cual), ventanas, fundido}], la última encima (lo usa `partitura.py`)."""
+    pedidas = capas if capas is not None else [{"cadena": cadena, "ventanas": ventanas, "fundido": fundido}]
+    listas = []
+    for c in pedidas:
+        pasos, captura, semilla = preparar(c["cadena"]) if c["cadena"] is not None else ([], "peine", 1)
+        _sin_golpes(pasos, musica)
+        listas.append({"pasos": pasos, "captura": captura, "semilla": semilla, "ventanas": c["ventanas"], "fundido": c["fundido"]})
+    todos = [x for c in listas for x in c["pasos"]]
     sonido = None
     if _es_foto(entrada):
         from PIL import Image
@@ -1814,7 +1836,7 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
         if abs(float(Fraction(info["fps"])) / float(Fraction(info["fps_r"])) - 1) > 0.01:
             salir(f"{entrada.name} tiene cuadros por segundo variables: pásalo antes a fijos (sus copias de trabajo ya lo son)")
         info["fps"] = info["fps_r"]
-    musica, sonido = clavijas.oir(entrada, info, clavijas.fuentes_de(pasos), musica)
+    musica, sonido = clavijas.oir(entrada, info, clavijas.fuentes_de(todos), musica)
     fps = Fraction(info["fps"])
     ancho, alto_ = info["ancho"], info["alto"]
     if alto:
@@ -1827,9 +1849,12 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
         total = min(total, info["cuadros"] - a0)
     if total <= 0:
         salir("no queda ningún cuadro entre esos segundos")
-    cal = calentar(pasos, float(fps))
-    for mal in _revisar_memoria(pasos, float(fps)):  # más memoria que el tope dejaría costuras
-        salir(mal)
+    for c in listas:
+        for mal in _revisar_memoria(c["pasos"], float(fps)):  # más memoria que el tope dejaría costuras
+            salir(mal)
+        c["calentar"] = calentar(c["pasos"], float(fps))
+        c["ventanas"] = [(a - (desde or 0), b - (desde or 0)) for a, b in c["ventanas"]] if c["ventanas"] else None
+    cal = max((c["calentar"] for c in listas), default=0)
     hilos = hilos or max(1, min(12, (os.cpu_count() or 4) - 2))
     # Pedazos chicos si el video es corto (que trabajen todos los procesos), de hasta `pedazo` cuadros si no.
     pedazo = int(np.clip(math.ceil(total / hilos), 8, pedazo))
@@ -1838,10 +1863,8 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
     temporal = salida.parent / f".{salida.stem}-pedazos"
     shutil.rmtree(temporal, ignore_errors=True)
     temporal.mkdir(parents=True)
-    vent = [(a - (desde or 0), b - (desde or 0)) for a, b in ventanas] if ventanas else None
     tareas = [{"entrada": str(entrada), "info": info, "origen": a0, "k0": a0, "k_fin": a0 + total, "a": a, "b": min(total, a + pedazo),
-               "calentar": cal, "pasos": pasos, "captura": captura, "semilla": semilla, "alto": alto_, "ancho": ancho,
-               "fps": info["fps"], "crf": crf, "ventanas": vent, "fundido": fundido, "musica": musica, "sonido": sonido,
+               "capas": listas, "alto": alto_, "ancho": ancho, "fps": info["fps"], "crf": crf, "musica": musica, "sonido": sonido,
                "salida": str(temporal / f"{a:07d}.mp4")} for a in range(0, total, pedazo)]
     inicio = time.time()
     hechos = 0
@@ -1871,12 +1894,15 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista)]
         # Cada uno sabe su lugar en la cadena (`_paso`: la semilla de sus eventos es la de la imagen) y a cuántas
         # capturas por segundo va el sensor que tiene antes (`_cps`: la llamada pierde paquetes por captura).
-        sonidos = [(nombre, {**p_, "_paso": n, "_cps": _capturas_antes(pasos, n, float(fps)), "_fin": (a0 + total) / float(fps),
-                                   "_entrada": str(entrada)})
-                   for n, (nombre, p_) in enumerate(pasos) if p_.get("sonido", "ninguno") != "ninguno"]
-        if info["audio"] and sonidos:
+        suenan = []
+        for c in listas:
+            sonidos = [(nombre, {**p_, "_paso": n, "_cps": _capturas_antes(c["pasos"], n, float(fps)), "_fin": (a0 + total) / float(fps),
+                                       "_entrada": str(entrada)})
+                       for n, (nombre, p_) in enumerate(c["pasos"]) if p_.get("sonido", "ninguno") != "ninguno"]
+            suenan.append({**c, "sonidos": sonidos})
+        if info["audio"] and any(c["sonidos"] for c in suenan):
             cmd += ["-i", str(_audio_de_aparatos(entrada, temporal, (desde or 0.0) + info.get("desfase", 0.0), a0 / float(fps),
-                                                 total / float(fps), sonidos, semilla, vent, fundido, float(fps))),
+                                                 total / float(fps), suenan, float(fps))),
                     "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
         elif info["audio"]:
             cmd += ["-ss", f"{(desde or 0) + info.get('desfase', 0.0):.6f}", "-t", f"{total / fps:.6f}", "-i", str(entrada),
@@ -1894,11 +1920,10 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
     return salida
 
 
-def _audio_de_aparatos(entrada: Path, carpeta: Path, corte: float, t0: float, dura: float, sonidos: list[tuple[str, dict]],
-                       semilla: int, ventanas, fundido: float, fps: float = 30.0) -> Path:
-    """El audio de la entrada pasado por los aparatos que suenan (la cinta, el micrófono del celular…), sólo
-    dentro de las ventanas si las hay. `corte`: desde dónde se lee en el archivo; `t0`: a qué segundo de la imagen
-    corresponde (para que el temblor y las arrugas caigan donde caen en la imagen)."""
+def _audio_de_aparatos(entrada: Path, carpeta: Path, corte: float, t0: float, dura: float, capas: list[dict], fps: float = 30.0) -> Path:
+    """El audio de la entrada pasado por los aparatos que suenan (la cinta, el micrófono del celular…), los de cada capa
+    (`sonidos`) sólo dentro de sus ventanas si las tiene. `corte`: desde dónde se lee en el archivo; `t0`: a qué segundo de
+    la imagen corresponde (para que el temblor y las arrugas caigan donde caen en la imagen)."""
     import soundfile as sf
 
     crudo, sale = carpeta / "audio.wav", carpeta / "audio-cinta.wav"
@@ -1907,21 +1932,25 @@ def _audio_de_aparatos(entrada: Path, carpeta: Path, corte: float, t0: float, du
     if r.returncode:
         salir(f"no pude leer el audio de {entrada.name}: {r.stderr.strip()[-300:]}")
     x, _ = sf.read(crudo, dtype="float32", always_2d=True)
-    y = x
     from . import ruidos
 
-    for n, (nombre, p) in enumerate(sonidos):
-        if nombre == "cinta":
-            y = sonido_de_cinta(y, p, semilla, t0, indice=n)
-        elif nombre in ruidos.RUIDOS:   # la casetera, la antena, la pantalla, la cámara, la llamada (2026-11-22)
-            y = ruidos.sonido(nombre, y, {**p, "_fps": fps}, semilla, t0, SR_AUDIO, n)
-        else:
-            y = _modulo(nombre).sonido(nombre, y, {**p, "_fps": fps}, semilla, t0, SR_AUDIO, n)
-    if ventanas:
-        rejilla = np.arange(0, dura + 0.01, 0.01)
-        e = np.interp(np.arange(len(x)) / SR_AUDIO, rejilla, [envolvente(s, ventanas, fundido) for s in rejilla])[:, None]
-        y = x * (1 - e) + y * e
-    sf.write(sale, np.clip(y, -1, 1), SR_AUDIO, subtype="FLOAT")
+    mezcla = x
+    for c in capas:
+        y = x
+        for n, (nombre, p) in enumerate(c["sonidos"]):
+            if nombre == "cinta":
+                y = sonido_de_cinta(y, p, c["semilla"], t0, indice=n)
+            elif nombre in ruidos.RUIDOS:   # la casetera, la antena, la pantalla, la cámara, la llamada (2026-11-22)
+                y = ruidos.sonido(nombre, y, {**p, "_fps": fps}, c["semilla"], t0, SR_AUDIO, n)
+            else:
+                y = _modulo(nombre).sonido(nombre, y, {**p, "_fps": fps}, c["semilla"], t0, SR_AUDIO, n)
+        if not c["ventanas"]:
+            mezcla = y
+        elif y is not x or mezcla is not x:   # una capa callada también cuenta: tapa lo que suene debajo
+            rejilla = np.arange(0, dura + 0.01, 0.01)
+            e = np.interp(np.arange(len(x)) / SR_AUDIO, rejilla, [envolvente(s, c["ventanas"], c["fundido"]) for s in rejilla])[:, None]
+            mezcla = mezcla * (1 - e) + y * e
+    sf.write(sale, np.clip(mezcla, -1, 1), SR_AUDIO, subtype="FLOAT")
     return sale
 
 
