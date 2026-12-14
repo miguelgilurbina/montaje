@@ -42,6 +42,7 @@ Y los que no trabajan en la señal sino en la imagen (2026-11-21), en sus módul
 | `consola` | la consola de mezcla de los 90: mosaico, estrobo, multi, pintura, negativo, llave (siempre, a ratos o al pulso) | `consola.py` |
 | `oscilador`, `pliegue`, `contorno` | el sintetizador: la imagen que sale de una onda, la curva de tonos doblada y los bordes (2026-12-14) | `osciladores.py` |
 | `tiempo`, `desplazar` | los mapas: cada punto muestra su instante, o se corre de su lugar, según una imagen (2026-12-14) | `mapas.py` |
+| `otra` | el mezclador de A y B: un segundo video en la cadena (2026-12-14) | `mezclador.py` |
 | `proyector` | la película proyectada en la pared o en la sábana: la mancha de luz, el trapecio, el cuarto oscuro | `proyeccion.py` |
 
 Y uno de señal en su propio módulo: `casetera` (la pausa, rebobinar, el arranque en azul, el entrelazado), en
@@ -85,6 +86,7 @@ mismo resultado, y los pedazos se procesan en paralelo sin que se note la costur
     python montaje.py analogo --cadenas                                     # las cadenas de la galería
     python montaje.py analogo <render de p> --cadena consola-al-pulso --golpes <p>   # lo que va al pulso de su canción
     python montaje.py analogo <video> --cadena vhs-de-la-casa --clavija "cinta.tracking = bajo*0.6"   # la mueve el bajo
+    python montaje.py analogo <video> --otra <otro video> --cadena otra-imagen-en-las-sombras   # dos videos (mezclador.py)
     python montaje.py analogo --sin-material 20 --audio cancion.mp3 --cadena tunel-de-rayos   # imagen sin video: sale de la onda
     python montaje.py analogo <video> --cadena mio.parche                   # la cadena escrita en líneas (parche.py)
 
@@ -1014,12 +1016,12 @@ def _imagen() -> dict:
     de mezcla: su `APARATOS`) y los de señal que no están aquí (la casetera: su `SENAL`)."""
     global _IMAGEN
     if _IMAGEN is None:
-        from . import (aire, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, imprenta, juguetes, mapas, optica,
+        from . import (aire, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, imprenta, juguetes, mapas, mezclador, optica,
                        osciladores, pelicula, proyeccion, radio, rollo)
 
         _IMAGEN = {}
         for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio,
-                  aire, digital, consola, casetera, osciladores, mapas):
+                  aire, digital, consola, casetera, osciladores, mapas, mezclador):
             _IMAGEN.update(getattr(m, "APARATOS", {}))
             APARATOS.update(getattr(m, "SENAL", {}))
             POR_DEFECTO.update(m.POR_DEFECTO)
@@ -2090,6 +2092,12 @@ def listar() -> None:
 def _con_lo_pedido(a) -> tuple[dict, str]:
     """La cadena de `--cadena` con los gestos, las clavijas y lo grabado que se pidan encima, y su nombre."""
     cadena, nombre = resolver_cadena(a.cadena, getattr(a, "gesto", None) or [])
+    if getattr(a, "otra", None):
+        from . import mezclador
+
+        if not any(x.get("aparato") == "otra" for x in cadena["aparatos"]):
+            salir(f"«{nombre}» no mezcla dos videos: --otra es para una cadena con el aparato `otra`")
+        cadena = mezclador.con_archivo(cadena, str(ruta_entrada(a.otra)))
     if getattr(a, "clavija", None):
         from . import parche
 

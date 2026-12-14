@@ -595,6 +595,7 @@ def main() -> None:
     s.add_argument("--recorrido", help="cadenas separadas por coma: un video con cada una sobre el mismo tramo "
                                        "(desde --desde, --segundos cada una), con su nombre; primero, tal cual")
     s.add_argument("--cadenas", action="store_true", help="lista las cadenas de la galería")
+    s.add_argument("--otra", metavar="VIDEO", help="el segundo video (o foto), para las cadenas que mezclan dos (el aparato `otra`)")
     s.add_argument("--sin-material", type=float, metavar="SEGUNDOS", help="sin video de entrada: la cadena dibuja sola (los osciladores), esos segundos")
     s.add_argument("--audio", help="con --sin-material: la canción que suena y mueve las clavijas (desde --desde)")
     s.add_argument("--tamano", default="1280x720", help="con --sin-material: ancho por alto")

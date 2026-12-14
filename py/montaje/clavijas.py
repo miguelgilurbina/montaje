@@ -22,6 +22,7 @@ va y viene la lleva media punta a cada lado. Con signo menos, al revés.
 | `vaiven(segundos, forma)` | el mismo, a medida; forma: `seno`, `triangulo`, `sierra` o `cuadrada` | −1 y 1 |
 | `azar(segundos)` | un valor nuevo cada tanto (2 s), al que llega sin saltar | −1 y 1 |
 | `golpe(cada)` | el golpe de la canción: sube de una vez y se apaga antes del siguiente; `cada` 2, 4… golpes | 0 y 1 |
+| `turno(cada)` | 0 y 1 por turnos, cambiando en el golpe (o cada 2, 4…): para cortar entre dos cosas al compás | 0 o 1 |
 | `compas` | lo mismo, en el primer tiempo de cada compás | 0 y 1 |
 | `bajo`, `medio`, `agudo`, `volumen` | cuánto suena el audio del video, por bandas | 0 y 1 |
 | `brillo` | cuánta luz tiene el cuadro que entra | 0 y 1 |
@@ -51,13 +52,13 @@ FORMAS = ("seno", "triangulo", "sierra", "cuadrada")
 BANDAS = {"bajo": (30, 160), "medio": (200, 2500), "agudo": (3500, 10000), "volumen": (30, 10000)}
 #: Lo que cada uno acepta entre paréntesis y lo que vale si no se dice nada.
 MUEVEN: dict[str, tuple] = {
-    "lento": (), "rapido": (), "vaiven": (8.0, "seno"), "azar": (2.0,), "golpe": (1.0,), "compas": (),
+    "lento": (), "rapido": (), "vaiven": (8.0, "seno"), "azar": (2.0,), "golpe": (1.0,), "turno": (1.0,), "compas": (),
     "bajo": (), "medio": (), "agudo": (), "volumen": (), "brillo": (), "tramo": (),
 }
 #: Los que van y vienen (−1 a 1): su número es de punta a punta, la mitad para cada lado.
 VAIVENES = ("lento", "rapido", "vaiven", "azar")
 CON_AUDIO = tuple(BANDAS)
-CON_GOLPES = ("golpe", "compas")
+CON_GOLPES = ("golpe", "turno", "compas")
 PASO_AUDIO = 0.01   # s: cada cuánto se sabe cuánto suena
 #: Las perillas con las que un aparato cuenta el tiempo (cada cuántos cuadros, cuánto dura, a qué velocidad): si se
 #: movieran solas, la cuenta daría saltos.
@@ -88,10 +89,10 @@ def leer_fuente(texto: str) -> tuple[str, tuple]:
                 valores[i] = float(x)
             except ValueError:
                 raise ValueError(f"`{nombre}({dentro})`: «{x}» no es un número") from None
-            if not valores[i] >= (1 if nombre == "golpe" else 0.1):
-                raise ValueError(f"`{nombre}({x})`: va desde {'1 golpe' if nombre == 'golpe' else '0,1 s'}")
-    if nombre == "golpe" and valores[0] != int(valores[0]):
-        raise ValueError("`golpe(cada)`: un número entero de golpes")
+            if not valores[i] >= (1 if nombre in ("golpe", "turno") else 0.1):
+                raise ValueError(f"`{nombre}({x})`: va desde {'1 golpe' if nombre in ('golpe', 'turno') else '0,1 s'}")
+    if nombre in ("golpe", "turno") and valores[0] != int(valores[0]):
+        raise ValueError(f"`{nombre}(cada)`: un número entero de golpes")
     return nombre, tuple(valores)
 
 
@@ -182,6 +183,11 @@ def valor(fuente: str, t: float, semilla: int, musica: dict | None = None, sonid
         if not musica or not len(musica["beats"]):
             return 0.0
         return _desde_el_golpe(musica["beats"][:: int(args[0])], t, int(args[0]) * 60 / musica["bpm"])
+    if nombre == "turno":
+        if not musica or not len(musica["beats"]):
+            return 0.0
+        n = int(np.searchsorted(musica["beats"], t + 1e-6, side="right")) - 1
+        return float(max(n, 0) // int(args[0]) % 2)
     if nombre == "compas":
         if not musica or not len(musica["primeros_tiempos"]):
             return 0.0

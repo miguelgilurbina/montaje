@@ -21,7 +21,7 @@ const DE: Record<string, Mundo> = {
   pelicula: 'pelicula', rollo: 'pelicula', tinte: 'pelicula', proyector: 'pelicula', juguete: 'pelicula',
   camara: 'camara', sensor: 'camara', compresion: 'camara',
   consola: 'consola', cruce: 'consola', iman: 'consola', realimentacion: 'consola', colorizador: 'consola', relieve: 'consola',
-  oscilador: 'consola', pliegue: 'consola', contorno: 'consola', tiempo: 'consola', desplazar: 'luz',
+  oscilador: 'consola', pliegue: 'consola', contorno: 'consola', tiempo: 'consola', otra: 'consola', desplazar: 'luz',
   lente: 'luz', color: 'luz', cinetico: 'luz',
   imprenta: 'papel', placa: 'papel', copia: 'papel',
   radiofoto: 'aire', dial: 'aire', osciloscopio: 'aire', satelite: 'aire', hell: 'aire', cascada: 'aire',

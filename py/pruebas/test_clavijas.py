@@ -62,6 +62,12 @@ def test_el_golpe_sube_en_el_golpe_y_se_apaga_antes_del_siguiente():
     assert C.valor("golpe", 0.2, 1, {**MUSICA, "beats": [1.0, 1.5]}) == 0   # antes del primero no hay nada
 
 
+def test_el_turno_cambia_en_el_golpe():
+    v = [C.valor("turno", t, 1, MUSICA) for t in (0.1, 0.49, 0.51, 0.99, 1.01)]
+    assert v == [0, 0, 1, 1, 0]
+    assert [C.valor("turno(2)", t, 1, MUSICA) for t in (0.6, 1.1, 1.6, 2.1)] == [0, 1, 1, 0]
+
+
 def test_el_azar_depende_de_la_semilla_y_es_el_mismo_siempre():
     uno = [C.valor("azar(1)", t, 1) for t in np.arange(0, 20, 0.5)]
     assert uno == [C.valor("azar(1)", t, 1) for t in np.arange(0, 20, 0.5)]
@@ -265,7 +271,7 @@ def test_la_consola_mueve_las_perillas_igual_que_el_motor(tmp_path):
     rampa = [round(0.5 + 0.5 * np.sin(k / 37), 4) for k in range(1000)]
     sonido = {"paso": 0.01, "bajo": rampa, "medio": rampa[::-1], "agudo": rampa, "volumen": rampa, **MUSICA}
     fuentes = ["lento", "rapido", "vaiven(3)", "vaiven(3, triangulo)", "vaiven(2.5, sierra)", "vaiven(1.7, cuadrada)", "azar(1)", "azar(0.7)",
-               "golpe", "golpe(2)", "compas", "bajo", "medio", "brillo", "tramo"]
+               "golpe", "golpe(2)", "turno", "turno(3)", "compas", "bajo", "medio", "brillo", "tramo"]
     tiempos = [round(0.137 * k, 4) for k in range(70)]
     guion = tmp_path / "compara.mts"
     guion.write_text(

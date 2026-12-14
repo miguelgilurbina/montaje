@@ -23,6 +23,7 @@ export const FUENTES: {nombre: string; que: string; valor?: number; minimo?: num
   {nombre: 'agudo', que: 'los platillos, las eses'},
   {nombre: 'volumen', que: 'cuánto suena todo'},
   {nombre: 'golpe', que: 'sube en el golpe y se apaga', valor: 1, minimo: 1, unidad: 'golpes'},
+  {nombre: 'turno', que: '0 y 1 por turnos, en el golpe', valor: 1, minimo: 1, unidad: 'golpes'},
   {nombre: 'compas', que: 'lo mismo, en el uno del compás'},
   {nombre: 'lento', que: 'un vaivén de 14 s'},
   {nombre: 'rapido', que: 'un vaivén de 2,2 s'},
@@ -32,7 +33,7 @@ export const FUENTES: {nombre: string; que: string; valor?: number; minimo?: num
   {nombre: 'tramo', que: 'de 0 al empezar a 1 al terminar'},
 ];
 const VAIVENES = new Set(['lento', 'rapido', 'vaiven', 'azar']);
-export const CON_SONIDO = new Set(['bajo', 'medio', 'agudo', 'volumen', 'golpe', 'compas']);
+export const CON_SONIDO = new Set(['bajo', 'medio', 'agudo', 'volumen', 'golpe', 'turno', 'compas']);
 
 /** «vaiven(8, triangulo)» → {nombre: 'vaiven', args: ['8', 'triangulo']}. */
 export function partes(fuente: string): {nombre: string; args: string[]} {
@@ -83,6 +84,11 @@ export function valorDe(fuente: string, {t, semilla, sonido, brillo, tramo}: Ins
     case 'golpe': {
       const cada = Number(args[0] ?? 1);
       return sonido?.bpm ? desdeElGolpe(sonido.beats, cada, t, (cada * 60) / sonido.bpm) : 0;
+    }
+    case 'turno': {
+      let n = -1;
+      for (const b of sonido?.beats ?? []) if (b <= t + 1e-6) n++;
+      return Math.floor(Math.max(n, 0) / Number(args[0] ?? 1)) % 2;
     }
     case 'compas':
       return sonido?.bpm ? desdeElGolpe(sonido.primeros_tiempos, 1, t, 240 / sonido.bpm) : 0;

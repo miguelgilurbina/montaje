@@ -1115,12 +1115,12 @@ export default function Consola() {
                             <input
                               type="number"
                               min={de.minimo}
-                              step={nombre === 'golpe' ? 1 : 0.1}
+                              step={de.unidad === 'golpes' ? 1 : 0.1}
                               defaultValue={Number(args[0] ?? de.valor)}
                               aria-label={`${de.unidad === 's' ? 'segundos' : 'golpes'} de ${nombre}`}
                               onBlur={(e) => {
                                 const n = Math.max(de.minimo ?? 0.1, Number(e.target.value) || (de.valor as number));
-                                const nueva = `${nombre}(${[nombre === 'golpe' ? Math.round(n) : n, ...args.slice(1)].join(', ')})`;
+                                const nueva = `${nombre}(${[de.unidad === 'golpes' ? Math.round(n) : n, ...args.slice(1)].join(', ')})`;
                                 if (nueva !== fuente) conectar(m.id, suya, (x) => Object.fromEntries(Object.entries(x).map(([f, c]) => [f === fuente ? nueva : f, c])));
                               }}
                               onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
