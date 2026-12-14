@@ -343,3 +343,15 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | anilina | aniline dye | el tinte transparente con que se pintaban las fotos en blanco y negro | `coloreada.anilina` |
 | autocromo | autochrome | la placa de color de 1907, de granos de almidón teñidos | `autocromo` |
 | fécula | starch grain | cada granito: naranja, verde o violeta; al azar se juntan en grumos | `autocromo.fecula` |
+
+## Los aparatos raros (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| televisión mecánica, disco de Nipkow | mechanical television, Nipkow disk | el disco con una espiral de agujeros que barre la imagen línea por línea delante de una lámpara de neón | `nipkow` |
+| la imagen que se pasea | hunting | el motor del que recibe no va al paso del que emite, y la imagen sube, baja y se inclina | `nipkow.pierde`, `nipkow.fase` |
+| arrastre | lag | lo que el sensor no alcanzó a borrar de la exposición anterior: el fantasma de lo claro | `camarita.arrastre` |
+| pantalla de vectores | vector display | la que no barre líneas: el haz va de punto a punto y dibuja | `vectores` |
+| salto | retrace | el viaje del haz apagado entre un trazo y el siguiente | `vectores.saltos` |
+| reacción y difusión | reaction-diffusion (Gray-Scott) | dos sustancias que se gastan y se esparcen a distinta velocidad: de ahí salen pintas, laberintos y ramas | `reaccion` |
+| turno | generation | lo que vive un dibujo de la reacción antes de que otro lo releve, para que no haya que recordar el video entero | `reaccion.ciclo` |

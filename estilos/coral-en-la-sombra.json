@@ -1,0 +1,39 @@
+{
+ "nombre": "Coral en la sombra",
+ "frase": "De lo más oscuro de la imagen brota un coral rojo con puntas de hueso, con relieve y su propia sombra. Se ramifica por la penumbra sin tocar lo claro y, a los siete segundos, se retira. El bajo lo hace crecer más rápido.",
+ "para": [
+  "destacar",
+  "respirar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "reaccion",
+    "modo": "coral",
+    "ciclo": 7.0,
+    "fuerza": 1.0,
+    "relieve": 0.6,
+    "rapidez": 1.0,
+    "clavijas": {
+     "rapidez": {
+      "bajo": 0.3
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "con un plano casi todo negro: el coral lo tapa entero",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}
