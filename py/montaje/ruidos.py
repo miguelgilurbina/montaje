@@ -21,6 +21,8 @@ perilla `sonido` de su aparato, así que viaja con la cadena y suena también en
 | `radiofoto` | `tonos` | (2026-11-22) los tonos que dibujan la foto que llega por radio: cada línea, la altura sigue el brillo (1 500 Hz el negro, 2 300 el blanco, 1 200 el sincronismo); el encabezado de la sstv, la franja de fase del fax; la canción baja mientras llega |
 | `dial` | `sintonia` | (2026-11-22) la canción que se va en la estática mientras la aguja busca, el silbido entre emisoras, y vuelve en sintonía |
 | `juguete` | `mecanismo` | (2026-11-23) el juguete óptico: el tambor del zoótropo con el aleteo de las ranuras, el disco que gira, las hojas del libro que pasan, el obturador de la cronofotografía en cada pose |
+| `nipkow` | `motor` | (2026-12-14) el disco que gira: el motor y el aire que cortan los agujeros, una vez por línea; cuando la imagen se escapa, baja de vueltas |
+| `camarita` | `motor` | (2026-12-14) la cámara de juguete: la canción en la banda angosta que le sobraba al cassette, y el mecanismo que corre a varias veces su velocidad; con las pilas gastadas, más lento y más grave |
 | `rollo` | `proyector` | (2026-11-22) el proyector cuando falla la película: la quema traba el mecanismo y crepita; el cuadro que se corre es la uña que salta las perforaciones; el empalme pasa con un chasquido; la cola es la punta suelta que golpea en el carrete |
 
 Los momentos caen donde caen en la imagen: la misma semilla y el mismo lugar en la cadena (`_paso`, que pasa
@@ -42,7 +44,7 @@ SONIDOS = {"casetera": ("ninguno", "mecanica"), "antena": ("ninguno", "aire"), "
            "camara": ("ninguno", "microfono"), "compresion": ("ninguno", "llamada"), "rollo": ("ninguno", "proyector"),
            "copia": ("ninguno", "camara"), "imprenta": ("ninguno", "maquina"),
            "radiofoto": ("ninguno", "tonos"), "dial": ("ninguno", "sintonia"),
-           "juguete": ("ninguno", "mecanismo")}
+           "juguete": ("ninguno", "mecanismo"), "nipkow": ("ninguno", "motor"), "camarita": ("ninguno", "motor")}
 
 #: De las capturas donde la llamada rompe la imagen, en cuántas se pierde también el audio.
 PAQUETES_DE_AUDIO = 0.4
@@ -591,10 +593,63 @@ def juguete(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: in
     return m.salida()
 
 
+# ── Los aparatos raros ────────────────────────────────────────────────────
+
+def nipkow(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """El disco girando debajo de la canción. Cada agujero corta el aire: a 30 líneas y 12,5 vueltas, 375 veces por
+    segundo. La fase del motor es la de la imagen (`rarezas.fase_del_motor`): donde la imagen se pasea, el tono se mueve."""
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    from .rarezas import VUELTAS, fase_del_motor
+
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("nipkow-sonido"), indice])
+    t = t0 + np.arange(m.n) / sr
+    rejilla = np.arange(t0, t0 + m.n / sr + 0.1, 0.02)
+    fase = fase_del_motor(rejilla, p, semilla * 100 + p.get("_paso", 0), 0)
+    giro = 2 * np.pi * (VUELTAS * p["lineas"] * t + 6 * np.interp(t, rejilla, fase))
+    aire = _filtrar(rng.standard_normal(m.n), "bandpass", (200, 2400), sr)
+    vuelta = 0.7 + 0.3 * np.sin(2 * np.pi * VUELTAS * t)
+    y = (0.5 * np.sin(giro) + 0.22 * np.sin(2 * giro) + 0.1 * np.sin(3 * giro)) * vuelta + 0.8 * aire / (_rms(aire) + 1e-9) * vuelta * 0.5
+    m.poner(y / (_rms(y) + 1e-9), t0, -27)
+    m.poner(motor(m.n, sr, rng, 25.0), t0, -33)
+    return m.salida()
+
+
+def camarita(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """La cámara de juguete: el video se llevaba casi toda la cinta, y al sonido le quedaba una banda angosta. El
+    mecanismo, pegado al micrófono, se oye siempre."""
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    from .rarezas import _escalon
+
+    n = len(x)
+    rng = np.random.default_rng([semilla, A._num("camarita-sonido"), indice])
+    t = t0 + np.arange(n) / sr
+    # Las pilas: lo fijo, o lo que les queda si es una clavija la que las gasta de punta a punta (`tramo`).
+    gastada = np.full(n, float(p["pilas"]))
+    cuanto = (p.get("_clavijas") or {}).get("pilas", {}).get("tramo", 0.0)
+    if cuanto and p.get("_fin") and p["_fin"] > t0:
+        gastada = np.clip(gastada + cuanto * (t - t0) / (p["_fin"] - t0), 0, 1)
+    floja = _escalon(gastada, 0.15, 1.0)
+    vel = 1 - 0.45 * floja
+    ref = _referencia(x)
+    mono = _filtrar(_filtrar(x.mean(axis=1), "highpass", 260, sr), "lowpass", 3600, sr)
+    mono = np.tanh(mono / (ref * 2.2)) * ref * 2.2
+    tiembla = 1 + 0.12 * np.sin(2 * np.pi * np.cumsum(7.5 * vel) / sr) * (0.4 + floja)
+    fase = 2 * np.pi * np.cumsum(vel) / sr
+    maquina = sum(a * np.sin(f * fase) for f, a in ((118, 1.0), (236, 0.6), (472, 0.4), (1890, 0.16)))
+    roce = _filtrar(rng.standard_normal(n), "bandpass", (700, 5000), sr)
+    maquina = maquina / (_rms(maquina) + 1e-9) + 0.7 * roce / (_rms(roce) + 1e-9)
+    queda = 1 - 0.75 * _escalon(gastada, 0.5, 1.0)
+    y = mono * tiembla * queda * 1.15 + maquina * ref * _db(-25) * (1 - 0.8 * _escalon(gastada, 0.95, 1.0))
+    return np.repeat(y[:, None], x.shape[1], axis=1).astype(np.float32)
+
+
 #: Para `analogo._audio_de_aparatos`: el ruido de cada aparato que lo tiene aquí.
 RUIDOS = {"casetera": casetera, "antena": antena, "pantalla": pantalla, "camara": camara, "compresion": llamada, "rollo": rollo,
           "copia": copia, "imprenta": imprenta, "radiofoto": radiofoto, "dial": dial,
-          "juguete": juguete}
+          "juguete": juguete, "nipkow": nipkow, "camarita": camarita}
 
 
 def sonido(nombre: str, x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
