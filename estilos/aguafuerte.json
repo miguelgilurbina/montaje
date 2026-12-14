@@ -22,7 +22,8 @@
     "tintas": [
      "#f3ead4",
      "#8f3b26"
-    ]
+    ],
+    "rasgos": 1.0
    }
   ]
  },
@@ -33,6 +34,7 @@
  ],
  "evitar": [
   "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
-  "con caras chicas o letras menudas: la línea es más gruesa que el rasgo y se pierde"
+  "con letras menudas: la línea es más gruesa que la letra y se pierde",
+  "con una cara de un quinto del alto o menos: se leen los ojos, la nariz y la sonrisa, pero con lo justo"
  ]
 }

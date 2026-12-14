@@ -18,6 +18,8 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - El aparato `grabado`: la imagen hecha de líneas o de puntos sobre una plancha, en cobre, en madera (a una o a dos
   planchas), al aguafuerte con aguatinta o picada a golpes. Las líneas siguen la forma y no tiemblan: cuelgan de una
   rejilla fija que la imagen sólo dobla.
+- `rasgos`: una cara en penumbra no se pierde debajo de las líneas. Los ojos, la nariz y la boca se dibujan enteros, y la
+  línea se aprieta donde hacen falta.
 - `tallar`: la imagen se graba sola sobre el papel en blanco, con el video andando y el buril sonando.
 - Ocho estilos en la galería, por juzgar (experimento 48).
 
