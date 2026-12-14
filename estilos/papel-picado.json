@@ -1,0 +1,36 @@
+{
+ "nombre": "Papel picado",
+ "frase": "Tres hojas de papel de seda colgadas de una cuerda, con la luz detrás: la imagen está en los agujeros, pétalos grandes donde es clara y chicos donde es oscura. El viento las mece, y con el bajo sopla más.",
+ "para": [
+  "abrir",
+  "destacar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "picado",
+    "viento": 0.35,
+    "clavijas": {
+     "viento": {
+      "bajo": 0.5
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "presentarlo como costumbre de un lugar que no sea México",
+  "cuando la cara es chica en el cuadro: cada pétalo es un punto, y hay pocos",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

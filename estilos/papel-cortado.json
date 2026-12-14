@@ -1,0 +1,35 @@
+{
+ "nombre": "Papel cortado",
+ "frase": "La imagen hecha de cartulinas cortadas y apiladas en las tintas de Curiana, cada una con su sombra. Con el bajo los papeles se levantan.",
+ "para": [
+  "abrir",
+  "destacar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "recorte",
+    "altura": 0.3,
+    "clavijas": {
+     "altura": {
+      "bajo": 0.6
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "cuando hace falta reconocer a alguien de lejos: una cara chica queda en dos o tres papeles",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

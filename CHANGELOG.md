@@ -30,6 +30,15 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - `--sin-material`: un video hecho de la nada, con `--audio` para que una canción lo mueva.
 - Nueve estilos, cuatro de ellos sin video de entrada.
 
+### La gráfica popular y el color a mano
+
+- Cinco aparatos de calle: `estencil` (planchas con sus puentes, aerosol y chorreo sobre bloque o cal, y la pared que se
+  pinta al empezar), `afiche` (la foto en negro sobre dos tintas mezcladas en el rodillo, con letras de madera),
+  `multigrafo` (la hoja violeta, una copia más pálida cada tanto), `recorte` (papeles apilados) y `picado` (la imagen
+  calada, con viento).
+- Dos del color hecho a mano: `coloreada` (la foto pintada con anilinas, en el álbum) y `autocromo` (la placa de 1907).
+- Ocho estilos, para juzgar. Suenan la lata y el tambor.
+
 ### La voz grabada en una sala
 
 - `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,
