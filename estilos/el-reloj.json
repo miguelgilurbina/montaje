@@ -1,0 +1,37 @@
+{
+ "nombre": "El reloj",
+ "frase": "El segundo video entra como una aguja que da la vuelta, se va por donde vino y vuelve.",
+ "para": [
+  "transición"
+ ],
+ "material": "clips",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "otra",
+    "entra": "cortina",
+    "forma": "reloj",
+    "posicion": 0.5,
+    "clavijas": {
+     "posicion": {
+      "vaiven(8, triangulo)": 1.1
+     }
+    },
+    "suave": 0.0,
+    "desde": 10.5
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "51-dos-fuentes"
+ ],
+ "evitar": [
+  "sin `--otra`: mezcla el video consigo mismo, 10,5 s más adelante (así sale su muestra)",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

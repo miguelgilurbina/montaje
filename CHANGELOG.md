@@ -38,6 +38,12 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
   corte sin tocarlo.
 - `desplazar`: el vidrio acanalado, el agua y la luz que se derrama.
 - Ocho estilos.
+
+### Dos fuentes
+
+- `--otra VIDEO`: un segundo video en la mesa, por el aparato `otra`: por llave, en cortinas, sumado, sin sincronía o por
+  turnos en el golpe (`turno`, una clavija nueva).
+- Siete estilos.
 - Arreglado: dos probadores a la vez ya no se borran el registro.
 
 ### La voz grabada en una sala

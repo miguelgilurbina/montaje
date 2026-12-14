@@ -1,0 +1,36 @@
+{
+ "nombre": "A y B por turnos",
+ "frase": "Dos videos que se turnan cada dos golpes, cortados justo en el golpe. Es editar a dos cámaras sin línea de tiempo.",
+ "para": [
+  "subir la energía",
+  "mostrar el archivo"
+ ],
+ "material": "clips",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "otra",
+    "entra": "sola",
+    "mezcla": 0.0,
+    "clavijas": {
+     "mezcla": {
+      "turno(2)": 1.0
+     }
+    },
+    "desde": 10.5
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "51-dos-fuentes"
+ ],
+ "evitar": [
+  "sin `--otra`: mezcla el video consigo mismo, 10,5 s más adelante (así sale su muestra)",
+  "con dos videos parecidos: el corte no se nota"
+ ]
+}

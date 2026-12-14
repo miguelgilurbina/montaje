@@ -374,6 +374,8 @@ a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual)
   al final de cualquier cadena la mete sólo en esa parte de la imagen. `tiempo` hace que cada punto sea de otro
   instante: sobre un video ya editado, vuelve transición a cada corte. Esos estilos se juzgan sobre algo con cortes o
   movimiento, no sobre el banco.
+- **Dos videos** (experimento 51; `py/montaje/mezclador.py`): `analogo a.mp4 --otra b.mp4 --cadena a-y-b-por-turnos`
+  corta entre los dos en el golpe; `otra-imagen-en-las-sombras` mete uno por lo oscuro del otro. El aparato es `otra`.
 - **El parche** (`py/montaje/parche.py`): `python montaje.py parche <estilo>` escribe una cadena en líneas
   (`tracking = 0.1 + bajo*0.6`); `--cadena mio.parche` la usa. Para proponerle una cadena a Miguel o comparar dos,
   escribirla así: se lee mejor que el JSON y la puede pegar en la consola.
