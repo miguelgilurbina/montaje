@@ -53,5 +53,6 @@ si la idea cambia, es otro número.
 | 44 | [Las fuentes](proyectos/44-las-fuentes/FICHA.md) | 2026-12-14 | el banco del probador (La Añoranza), y sin material | imagen que nace adentro: osciladores, el pliegue y el contorno, y el video hecho de la nada con una canción que lo mueve; nueve estilos | por juzgar |
 | 45 | [La imagen manda](proyectos/45-la-imagen-manda/FICHA.md) | 2026-12-14 | el banco del probador (La Añoranza) y un video de prueba con cortes | un mapa decide dónde entra la cadena, de qué instante es cada punto y hacia dónde se corre; los cortes se vuelven transiciones solos; ocho estilos | por juzgar |
 | 51 | [Dos fuentes](proyectos/51-dos-fuentes/FICHA.md) | 2026-12-14 | el banco del probador (La Añoranza) y dos videos de prueba | un segundo video en la mesa: por las sombras del primero, en cortinas, por turnos en el golpe, sumado sin reloj; siete estilos | por juzgar |
+| 52 | [La partitura de la mesa](proyectos/52-la-partitura/FICHA.md) | 2026-12-14 | sobre cualquier video ya hecho | qué cadena va en cada momento, escrito en líneas: en segundos, en compases, donde la canción va fuerte; todo de una pasada | por juzgar |
 
 La dirección que vale para todos los experimentos (tono, paleta, motivos, referencias, sonido y las palabras de Miguel) está en [`direccion/`](direccion/README.md).

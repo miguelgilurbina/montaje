@@ -130,6 +130,7 @@ controla. Si dices la palabra, ya sé qué perilla mover.
 | **Pliegue** | wavefolding, luma folding | La curva de tonos doblada: lo que pasa de blanco vuelve a bajar. | `pliegue` |
 | **Solarizado** | solarization, Sabattier effect | Los tonos dados vuelta a medias, como una copia que vio la luz a mitad del revelado. | `pliegue` con `por: canal` |
 | **Diferenciador** | differentiator | Deja sólo lo que cambia de un punto al de al lado: los bordes. | `contorno` |
+| **Partitura** (de la mesa) | cue sheet | Qué cadena va en cada momento del video, escrito en líneas. | `tocar`, `.mesa` |
 | **A y B** | A/B roll, two sources | Los dos videos que entran a una consola de mezcla. | `otra`, `--otra` |
 | **Llave** | keying | Un video que asoma sólo donde otro es oscuro, claro o de un color. | `otra` con `entra: llave` |
 | **Cortina** | wipe | Un video que tapa a otro con un borde que avanza. | `otra` con `entra: cortina` |

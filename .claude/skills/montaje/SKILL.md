@@ -376,6 +376,10 @@ a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual)
   movimiento, no sobre el banco.
 - **Dos videos** (experimento 51; `py/montaje/mezclador.py`): `analogo a.mp4 --otra b.mp4 --cadena a-y-b-por-turnos`
   corta entre los dos en el golpe; `otra-imagen-en-las-sombras` mete uno por lo oscuro del otro. El aparato es `otra`.
+- **La partitura** (experimento 52; `py/montaje/partitura.py`): `tocar video.mp4 mio.mesa`. Cada línea, cuándo y qué:
+  `compas 5 - 8  la-luz-llega-tarde fundido 0.5`, `fuerte  roto-en-el-golpe`, `cada 4 compases  limpio, vhs-de-la-casa`.
+  Es la manera de poner varias cadenas en un video: no encadenar renders. Antes de renderizar, `--ver`; para empezar,
+  `--proponer mio.mesa` y corregir con Miguel.
 - **El parche** (`py/montaje/parche.py`): `python montaje.py parche <estilo>` escribe una cadena en líneas
   (`tracking = 0.1 + bajo*0.6`); `--cadena mio.parche` la usa. Para proponerle una cadena a Miguel o comparar dos,
   escribirla así: se lee mejor que el JSON y la puede pegar en la consola.

@@ -1,0 +1,6 @@
+{
+ "titulo": "52 · La partitura de la mesa",
+ "idea": "Escribir en líneas qué cadena va en cada momento del video, en segundos, en compases o donde la canción va fuerte, y que salga de una pasada. Miguel: «sacar más filtros y formas de editar y modificar video».",
+ "fuentes": [],
+ "nota": "No trae estilos: es la manera de usar los que hay. `py/montaje/partitura.py`, `python montaje.py tocar`."
+}

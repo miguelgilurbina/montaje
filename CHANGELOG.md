@@ -44,6 +44,13 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - `--otra VIDEO`: un segundo video en la mesa, por el aparato `otra`: por llave, en cortinas, sumado, sin sincronía o por
   turnos en el golpe (`turno`, una clavija nueva).
 - Siete estilos.
+
+### La partitura de la mesa
+
+- `tocar`: un video por la mesa según un archivo `.mesa`, donde cada línea dice cuándo (segundos, compases, secciones,
+  `fuerte`, `cada 4 compases`) y qué cadena. Todo sale de una pasada. `--ver` la revisa sin renderizar y `--proponer`
+  escribe una para empezar.
+- `--ventana` con una cadena que recuerda es más rápido: ya no recorre el video entero.
 - Arreglado: dos probadores a la vez ya no se borran el registro.
 
 ### La voz grabada en una sala
