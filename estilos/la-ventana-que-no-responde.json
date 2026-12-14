@@ -1,0 +1,33 @@
+{
+ "nombre": "La ventana que no responde",
+ "frase": "La imagen se cuelga y encima alguien arrastra la ventana del video, que deja una copia de sí misma en cada lugar por donde pasa, hasta que el escritorio se vuelve a dibujar. La canción se queda pegada un instante.",
+ "para": [
+  "transición",
+  "destacar",
+  "abrir"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "unos segundos",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "ventana",
+    "movimiento": "arrastre",
+    "cada": 7.0,
+    "dura": 3.6,
+    "sonido": "cuelgue"
+   }
+  ],
+  "semilla": 4
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

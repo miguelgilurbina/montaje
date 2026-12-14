@@ -21,6 +21,8 @@ perilla `sonido` de su aparato, así que viaja con la cadena y suena también en
 | `radiofoto` | `tonos` | (2026-11-22) los tonos que dibujan la foto que llega por radio: cada línea, la altura sigue el brillo (1 500 Hz el negro, 2 300 el blanco, 1 200 el sincronismo); el encabezado de la sstv, la franja de fase del fax; la canción baja mientras llega |
 | `dial` | `sintonia` | (2026-11-22) la canción que se va en la estática mientras la aguja busca, el silbido entre emisoras, y vuelve en sintonía |
 | `juguete` | `mecanismo` | (2026-11-23) el juguete óptico: el tambor del zoótropo con el aleteo de las ranuras, el disco que gira, las hojas del libro que pasan, el obturador de la cronofotografía en cada pose |
+| `escaner` | `motor` | (2026-12-14) el escáner de mesa: el relé de la lámpara, el motor de pasos que canta parejo mientras baja la luz y el regreso, más rápido y más agudo |
+| `ventana` | `cuelgue` | (2026-12-14) el computador que se cuelga: la canción se queda pegada en su último pedacito, que se repite, y sigue como si nada |
 | `rollo` | `proyector` | (2026-11-22) el proyector cuando falla la película: la quema traba el mecanismo y crepita; el cuadro que se corre es la uña que salta las perforaciones; el empalme pasa con un chasquido; la cola es la punta suelta que golpea en el carrete |
 
 Los momentos caen donde caen en la imagen: la misma semilla y el mismo lugar en la cadena (`_paso`, que pasa
@@ -42,7 +44,7 @@ SONIDOS = {"casetera": ("ninguno", "mecanica"), "antena": ("ninguno", "aire"), "
            "camara": ("ninguno", "microfono"), "compresion": ("ninguno", "llamada"), "rollo": ("ninguno", "proyector"),
            "copia": ("ninguno", "camara"), "imprenta": ("ninguno", "maquina"),
            "radiofoto": ("ninguno", "tonos"), "dial": ("ninguno", "sintonia"),
-           "juguete": ("ninguno", "mecanismo")}
+           "juguete": ("ninguno", "mecanismo"), "escaner": ("ninguno", "motor"), "ventana": ("ninguno", "cuelgue")}
 
 #: De las capturas donde la llamada rompe la imagen, en cuántas se pierde también el audio.
 PAQUETES_DE_AUDIO = 0.4
@@ -591,10 +593,70 @@ def juguete(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: in
     return m.salida()
 
 
+# ── La avería: el escáner y el computador que se cuelga ────────────────────
+
+#: Cuánto dura pegado el audio al colgarse, y el pedazo que se repite (4 096 muestras a 44 100 Hz, un búfer común).
+CUELGUE, BUFER = 0.75, 4096 / 44100
+
+
+def motor_de_pasos(n: int, sr: int, rng: np.random.Generator, hz: float) -> np.ndarray:
+    """Un motor de pasos a velocidad fija: cada paso es un golpecito y seguidos cantan una nota con armónicos, que
+    arranca y frena en un instante; debajo, el roce de la correa. RMS 1 en el medio."""
+    t = np.arange(n) / sr
+    rampa = np.clip(np.minimum(t, t[-1] - t) / 0.07, 0, 1) if n else t
+    fase = 2 * np.pi * np.cumsum(hz * (0.55 + 0.45 * rampa) * (1 + 0.002 * np.sin(2 * np.pi * 5.3 * t))) / sr
+    y = sum(a * np.sin(k * fase + rng.uniform(0, 2 * np.pi)) for k, a in ((1, 1.0), (2, 0.55), (3, 0.5), (5, 0.22), (7, 0.1)))
+    y = y * (1 + 0.18 * np.sin(fase / 4))                     # el juego de los engranajes
+    roce = _filtrar(rng.standard_normal(n), "bandpass", (500, 4500), sr)
+    y = y / (_rms(y) + 1e-9) + 0.5 * roce / (_rms(roce) + 1e-9)
+    return y / (_rms(y) + 1e-9) * np.clip(np.minimum(t, t[-1] - t) / 0.015, 0, 1) if n else y
+
+
+def escaner(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """El motor suena mientras la luz se mueve: baja con una nota y vuelve con otra, más aguda y más corta."""
+    from . import averia
+
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("escaner-sonido"), indice])
+    s = semilla * 100 + p.get("_paso", 0)
+    for a, b in averia.momentos_en(s, "escaner", t0, t0 + m.n / sr, p["cada"], p["dura"]):
+        dura = b - a
+        m.poner(clac(sr, rng), a, -16)                        # el relé de la lámpara
+        n = int((averia.QUEDA - averia.BAJA) * dura * sr)
+        m.poner(motor_de_pasos(n, sr, rng, 311.0), a + averia.BAJA * dura, -19)
+        m.poner(motor_de_pasos(int((1 - averia.VUELVE) * dura * sr), sr, rng, 740.0), a + averia.VUELVE * dura, -19)
+        m.poner(golpecito(sr, rng, (300, 3000), 0.004, cuerpo=0.7), b, -17)      # y el carro que llega a su tope
+    return m.salida()
+
+
+def ventana(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """Cuando el computador se cuelga, la tarjeta de sonido sigue leyendo el último búfer: el mismo pedazo de canción,
+    una y otra vez. Después la canción sigue donde iba, no donde se quedó."""
+    from . import averia
+
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    y = x.astype(np.float64).copy()
+    s = semilla * 100 + p.get("_paso", 0)
+    bufer = int(BUFER * sr)
+    for a, _ in averia.momentos_en(s, "ventana", t0, t0 + len(x) / sr, p["cada"], p["dura"]):
+        i = int(round((a - t0) * sr))
+        j = min(len(x), i + int(CUELGUE * sr))
+        if i < bufer or j <= i:
+            continue
+        pegado = np.resize(x[i - bufer:i], (j - i, x.shape[1])).astype(np.float64)
+        suelta = int(0.02 * sr)                               # vuelve sin clic
+        peso = np.clip((j - i - np.arange(j - i)) / suelta, 0, 1)[:, None]
+        y[i:j] = 0.8 * pegado * peso + x[i:j] * (1 - peso)
+    return y.astype(np.float32)
+
+
 #: Para `analogo._audio_de_aparatos`: el ruido de cada aparato que lo tiene aquí.
 RUIDOS = {"casetera": casetera, "antena": antena, "pantalla": pantalla, "camara": camara, "compresion": llamada, "rollo": rollo,
           "copia": copia, "imprenta": imprenta, "radiofoto": radiofoto, "dial": dial,
-          "juguete": juguete}
+          "juguete": juguete, "escaner": escaner, "ventana": ventana}
 
 
 def sonido(nombre: str, x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:

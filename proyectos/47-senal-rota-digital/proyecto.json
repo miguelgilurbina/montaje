@@ -1,0 +1,16 @@
+{
+ "titulo": "47 · La señal rota digital: los pixeles ordenados, el JPEG gastado, el escáner, el archivo mal leído y la ventana colgada",
+ "idea": "Miguel, 2026-12-14: «sacar más filtros y formas de editar y modificar video». Era K4 y G9 en PROPUESTAS.md: lo que pasa cuando se rompe el archivo, no la cinta. Los aparatos: `orden`, `regrabado`, `escaner`, `lectura` y `ventana` en py/montaje/averia.py; lo que suena (el motor del escáner, la canción pegada), en py/montaje/ruidos.py.",
+ "biblioteca": "probador",
+ "nota": "No tiene montaje propio: los estilos se muestran sobre el banco del probador (sus muestras en /estilos y en la mesa).",
+ "cadenas": [
+  "pixeles-ordenados",
+  "pinceladas-de-pixeles",
+  "el-jpeg-gastado",
+  "el-escaner-que-se-mueve",
+  "el-ancho-equivocado",
+  "la-paleta-equivocada",
+  "la-memoria-repetida",
+  "la-ventana-que-no-responde"
+ ]
+}

@@ -71,6 +71,15 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - Los tableros de discos y de paletas suenan: un golpe por cada pieza que se mueve en la imagen.
 - Las cuadrículas no hierven: con una imagen quieta y ruidosa, casi ninguna celda cambia.
 
+### El archivo roto
+
+- Cinco aparatos nuevos en la mesa, en `averia.py`: `orden` (los pixeles ordenados por su luz, que viajan a su lugar y
+  vuelven), `regrabado` (el JPEG guardado cientos de veces), `escaner` (la foto que se mueve mientras baja la luz),
+  `lectura` (los bytes con otro ancho, otra paleta o repetidos) y `ventana` (la que se cuelga y deja su rastro).
+- Rompen en momentos, con un descanso entre uno y otro (`cada`, `dura`); fuera de ellos la imagen no se toca.
+- Suenan el motor del escáner y la canción que se queda pegada cuando el computador se cuelga.
+- Ocho estilos en la galería (experimento 47). En la consola de diales salen sólo en el render.
+
 ## 0.1.0-alfa · 2026-12-14
 
 La primera versión que se anuncia. Se probó en Windows 11 con Node 22, Python 3.13 y ffmpeg 8; macOS y Linux, sin

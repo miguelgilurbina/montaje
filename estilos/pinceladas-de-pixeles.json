@@ -1,0 +1,33 @@
+{
+ "nombre": "Pinceladas de pixeles",
+ "frase": "La imagen entera peinada hacia la izquierda en trazos cortos que no se mueven: de lejos, una pintura; de cerca, los mismos pixeles ordenados por su luz. El movimiento pasa por detrás de los trazos.",
+ "para": [
+  "respirar",
+  "presentar la marca"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "orden",
+    "sentido": "izquierda",
+    "zona": "todo",
+    "cuanto": 1.0,
+    "tramo": 0.055,
+    "cada": 0
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "las caras chicas: los trazos se las comen",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}
