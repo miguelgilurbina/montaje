@@ -45,8 +45,8 @@ def correr(cadena, desde: int, hasta: int, de=escena, h: int = H, w: int = W) ->
     [{"aparato": "nipkow", "zonas": 3, "pierde": 1.0, "por_minuto": 20.0}],
     [{"aparato": "camarita", "arrastre": 1.0}],
     [{"aparato": "camarita", "pilas": 0.7, "arrastre": 0.8, "clavijas": {"pilas": {"tramo": 0.3}}}],
-    [{"aparato": "haz", "persistencia": 0.8}],
-    [{"aparato": "haz", "tinta": "imagen", "puntos": 2.0}],
+    [{"aparato": "vectores", "persistencia": 0.8}],
+    [{"aparato": "vectores", "tinta": "imagen", "puntos": 2.0}],
     [{"aparato": "reaccion", "ciclo": 2.0, "escala": 3.0}],
     [{"aparato": "reaccion", "modo": "coral", "ciclo": 2.0, "escala": 3.0, "clavijas": {"rapidez": {"lento": 0.4}}}],
     [{"aparato": "camarita"}, {"aparato": "reaccion", "modo": "mascara", "ciclo": 2.0, "escala": 3.0}],
@@ -144,7 +144,7 @@ def test_las_pilas_saltan_cuadros_y_apagan():
 
 def test_el_haz_dibuja_los_bordes_y_nada_mas():
     quieto = escena(0)
-    sale = correr([{"aparato": "haz", "saltos": 0.0}], 0, 5, lambda k: quieto)[-1].astype(float).max(axis=2)
+    sale = correr([{"aparato": "vectores", "saltos": 0.0}], 0, 5, lambda k: quieto)[-1].astype(float).max(axis=2)
     assert sale[:, 127:133].max(axis=1).mean() > 150                        # el borde de la mitad clara, de arriba abajo
     assert sale[40:80, 165:190].max() < 25                                  # adentro de lo liso, nada
 
@@ -154,7 +154,7 @@ def test_el_recorrido_no_salta():
     def con_ruido(k):
         r = np.random.default_rng(k)
         return np.clip(escena(0) + r.normal(0, 5, (H, W, 1)), 0, 255).astype(np.uint8)
-    sale = correr([{"aparato": "haz", "saltos": 0.0, "persistencia": 0.0}], 0, 12, con_ruido)[4:]
+    sale = correr([{"aparato": "vectores", "saltos": 0.0, "persistencia": 0.0}], 0, 12, con_ruido)[4:]
     from scipy import ndimage
 
     for a, b in zip(sale, sale[1:]):
@@ -170,13 +170,13 @@ def test_una_cara_en_la_penumbra_tambien_se_dibuja():
         img[(xx - 70) ** 2 + (yy - 60) ** 2 < 24 ** 2] = 24
         img[:, 170:] = 220
         return img
-    sale = correr([{"aparato": "haz", "saltos": 0.0}], 0, 5, penumbra)[-1].max(axis=2)
+    sale = correr([{"aparato": "vectores", "saltos": 0.0}], 0, 5, penumbra)[-1].max(axis=2)
     assert sale[56:64, 42:50].max() > 120
 
 
 def test_sin_audio_la_onda_no_hace_nada():
-    a = correr([{"aparato": "haz", "onda": 1.0}], 0, 3)[-1]
-    assert np.array_equal(a, correr([{"aparato": "haz", "onda": 0.0}], 0, 3)[-1])
+    a = correr([{"aparato": "vectores", "onda": 1.0}], 0, 3)[-1]
+    assert np.array_equal(a, correr([{"aparato": "vectores", "onda": 0.0}], 0, 3)[-1])
 
 
 def test_el_orden_de_hilbert_no_salta():
@@ -237,7 +237,7 @@ def test_la_mascara_deja_lo_demas_como_entro():
 
 def test_no_parpadea():
     """Nada de esto prende y apaga el cuadro entero: la luz media cambia poco de un cuadro al siguiente."""
-    for cadena in ([{"aparato": "nipkow", "zonas": 4}], [{"aparato": "camarita"}], [{"aparato": "haz"}],
+    for cadena in ([{"aparato": "nipkow", "zonas": 4}], [{"aparato": "camarita"}], [{"aparato": "vectores"}],
                    [{"aparato": "reaccion", "ciclo": 2.0, "escala": 3.0}]):
         media = np.array([x.mean() for x in correr(cadena, 10, 40)])
         assert np.abs(np.diff(media)).max() < 0.1 * 255, cadena
@@ -247,7 +247,7 @@ def test_no_parpadea():
 
 @pytest.mark.parametrize("aparato", [
     {"aparato": "nipkow", "zonas": 2.5}, {"aparato": "nipkow", "lineas": 5}, {"aparato": "reaccion", "tintas": ["#ffffff"]},
-    {"aparato": "haz", "tinta": "rosa"}, {"aparato": "reaccion", "ciclo": 12.0}, {"aparato": "camarita", "clavijas": {"cuadros": {"bajo": 0.2}}},
+    {"aparato": "vectores", "tinta": "rosa"}, {"aparato": "reaccion", "ciclo": 12.0}, {"aparato": "camarita", "clavijas": {"cuadros": {"bajo": 0.2}}},
 ])
 def test_avisa_lo_que_esta_mal(aparato):
     assert A.errores([aparato])

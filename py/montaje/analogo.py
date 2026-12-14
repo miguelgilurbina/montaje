@@ -42,7 +42,7 @@ Y los que no trabajan en la señal sino en la imagen (2026-11-21), en sus módul
 | `consola` | la consola de mezcla de los 90: mosaico, estrobo, multi, pintura, negativo, llave (siempre, a ratos o al pulso) | `consola.py` |
 | `oscilador`, `pliegue`, `contorno` | el sintetizador: la imagen que sale de una onda, la curva de tonos doblada y los bordes (2026-12-14) | `osciladores.py` |
 | `tiempo`, `desplazar` | los mapas: cada punto muestra su instante, o se corre de su lugar, según una imagen (2026-12-14) | `mapas.py` |
-| `nipkow`, `camarita`, `haz`, `reaccion` | los aparatos raros: la televisión de disco, la cámara de juguete de cassette, el haz que dibuja contornos y la piel que crece (2026-12-14) | `rarezas.py` |
+| `nipkow`, `camarita`, `vectores`, `reaccion` | los aparatos raros: la televisión de disco, la cámara de juguete de cassette, el haz que dibuja contornos y la piel que crece (2026-12-14) | `rarezas.py` |
 | `proyector` | la película proyectada en la pared o en la sábana: la mancha de luz, el trapecio, el cuarto oscuro | `proyeccion.py` |
 
 Y uno de señal en su propio módulo: `casetera` (la pausa, rebobinar, el arranque en azul, el entrelazado), en

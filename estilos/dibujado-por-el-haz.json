@@ -13,7 +13,7 @@
   "comando": "analogo",
   "cadena": [
    {
-    "aparato": "haz",
+    "aparato": "vectores",
     "trazo": 1.4,
     "puntos": 0.9,
     "saltos": 0.4,

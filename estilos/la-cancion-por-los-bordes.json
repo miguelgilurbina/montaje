@@ -12,7 +12,7 @@
   "comando": "analogo",
   "cadena": [
    {
-    "aparato": "haz",
+    "aparato": "vectores",
     "tinta": "imagen",
     "detalle": 0.55,
     "umbral": 0.35,

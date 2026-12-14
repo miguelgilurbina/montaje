@@ -196,7 +196,7 @@ los 90 tocadas como instrumento.
 | K25 | ~~Tiempo por mapa.~~ **Hecho el 2026-12-14** (experimento 45): `tiempo` | el barrido generalizado: cada punto toma su instante según un mapa de luma, no según su fila | un búfer de N cuadros indexado por el mapa |
 | K26 | ~~Plegado de luma.~~ **Hecho el 2026-12-14** (experimento 44): `pliegue` | la curva tonal doblada en pliegues que dan contornos (pseudo Sabattier) | `abs(fract(y*k)*2-1)` o una tabla |
 | K27 | **Cruz de pulsos** | la imagen corrida media línea y medio cuadro: se ven el borrado, el sincronismo y la salva | `analogo.py` ya tiene `BORRADO` y el pulso vertical |
-| K28 | ~~Reescaneo vectorial.~~ **Hecho el 2026-12-14** (experimento 53): `haz` | el contorno del video dibujado por el haz del osciloscopio (hoy el XY sólo dibuja audio) | contornos de la imagen como recorrido XY |
+| K28 | ~~Reescaneo vectorial.~~ **Hecho el 2026-12-14** (experimento 53): `vectores` | el contorno del video dibujado por el haz del osciloscopio (hoy el XY sólo dibuja audio) | contornos de la imagen como recorrido XY |
 | K29 | ~~Reacción y difusión.~~ **Hecho el 2026-12-14** (experimento 53): `reaccion` | patrones que crecen desde la luma | Gray-Scott sembrado con la imagen |
 
 Licencias de lo consultado: Hydra AGPL y el SDK de Videomancer GPL, sólo se estudian; EYESY_OS es BSD-3 (se puede

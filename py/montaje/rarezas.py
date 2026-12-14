@@ -13,7 +13,7 @@ video». No se parecen entre sí: cada uno es una manera distinta de que una ima
   puntos, 15 cuadros por segundo, dentro de un marco negro grueso. El sensor arrastra lo claro, el contraste es duro y
   la cinta corre a varias veces su velocidad. `pilas` es cuánto se gastaron: con las pilas en las últimas se saltan
   cuadros, la imagen se comba y se apaga.
-- **`haz`**: la imagen dibujada por un haz que recorre sus contornos, como en una pantalla de vectores. Brilla más donde
+- **`vectores`**: la imagen dibujada por un haz que recorre sus contornos, como en una pantalla de vectores. Brilla más donde
   va lento (las esquinas), el fósforo se apaga de a poco y entre un trazo y otro se adivina el salto. Con `onda`, el
   audio del video corre por los trazos y los hace vibrar. Para que el recorrido no salte de un cuadro a otro, los
   contornos son los cruces por cero de una resta de desenfoques (se mueven de a poco, no aparecen de golpe), los flojos
@@ -52,7 +52,7 @@ POR_DEFECTO = {
                "brillo": 0.6, "ruido": 0.3, "sonido": "ninguno"},
     "camarita": {"cuadros": 15.0, "marco": 0.11, "arrastre": 0.5, "contraste": 0.5, "filo": 0.5, "cinta": 0.4, "pilas": 0.0,
                  "sonido": "ninguno"},
-    "haz": {"detalle": 0.5, "umbral": 0.35, "trazo": 1.0, "puntos": 0.6, "saltos": 0.25, "persistencia": 0.45, "onda": 0.0, "fondo": 0.0,
+    "vectores": {"detalle": 0.5, "umbral": 0.35, "trazo": 1.0, "puntos": 0.6, "saltos": 0.25, "persistencia": 0.45, "onda": 0.0, "fondo": 0.0,
             "tinta": "verde"},
     "reaccion": {"modo": "piel", "ciclo": 6.0, "escala": 1.0, "rapidez": 1.0, "imagen": 0.7, "fuerza": 0.85, "relieve": 0.4, "tintas": None},
 }
@@ -61,7 +61,7 @@ RANGOS = {
                "contraste": (0, 1), "brillo": (0, 1), "ruido": (0, 1), "sonido": ("ninguno", "motor")},
     "camarita": {"cuadros": (5, 30), "marco": (0, 0.3), "arrastre": (0, 1), "contraste": (0, 1), "filo": (0, 1), "cinta": (0, 1),
                  "pilas": (0, 1), "sonido": ("ninguno", "motor")},
-    "haz": {"detalle": (0, 1), "umbral": (0, 1), "trazo": (0.3, 3), "puntos": (0, 2), "saltos": (0, 1), "persistencia": (0, 0.9),
+    "vectores": {"detalle": (0, 1), "umbral": (0, 1), "trazo": (0.3, 3), "puntos": (0, 2), "saltos": (0, 1), "persistencia": (0, 0.9),
             "onda": (0, 1), "fondo": (0, 1), "tinta": TINTAS_HAZ},
     "reaccion": {"modo": MODOS, "ciclo": (2, 7.5), "escala": (0.5, 3), "rapidez": (0.2, 2), "imagen": (0, 1), "fuerza": (0, 1),
                  "relieve": (0, 1)},
@@ -70,7 +70,7 @@ CONSEJO = {"reaccion": "baja el `ciclo` de la reacción", "camarita": "sube los 
 DESCRIPCION = {
     "nipkow": "La televisión de disco de 1928: treinta líneas curvas, angosta y naranja, que se pasea cuando el motor pierde la velocidad.",
     "camarita": "La cámara de juguete que grababa video en un cassette de audio: gris, con pocos puntos, marco negro y arrastre.",
-    "haz": "La pantalla de vectores: un haz que recorre los contornos de la imagen y brilla donde va lento.",
+    "vectores": "La pantalla de vectores: un haz que recorre los contornos de la imagen y brilla donde va lento.",
     "reaccion": "La reacción y difusión: manchas, laberintos y corales que crecen desde la luz de la imagen.",
 }
 
@@ -101,7 +101,7 @@ def calentar(pasos: list[tuple[str, dict]], fps: float, solo: int | None = None)
             n = max(n, _vuelta(fps) + 1)
         elif nombre == "camarita":      # las exposiciones que arrastra, y las que las pilas se saltaron
             n = max(n, int(math.ceil((EXPOSICIONES + 1) * (SALTOS if p["pilas"] else 1) * fps / min(p["cuadros"], fps))) + 2)
-        elif nombre == "haz":           # el fósforo, hasta que no se ve
+        elif nombre == "vectores":           # el fósforo, hasta que no se ve
             n = max(n, 3 + _fosforo_dura(p["persistencia"], fps))
         elif nombre == "reaccion":      # un turno entero
             n = max(n, int(math.ceil(p["ciclo"] * fps)) + 2)
@@ -499,7 +499,7 @@ def recorrido(img: np.ndarray, p: dict, ctx) -> dict | None:
     gh = min(ALTO_CONTORNO, h)
     gw = max(8, int(round(gh * w / h)))
     chica = _pareja(_caja(img @ LUMA, gh, gw), 0.5)
-    clave = ("haz-luz", ctx.paso)
+    clave = ("vectores-luz", ctx.paso)
     filas = [*ctx.estado.get(clave, []), chica][-3:]
     filas = [f for f in filas if f.shape == chica.shape]
     ctx.estado[clave] = filas
@@ -597,7 +597,7 @@ def _vibrar(xy: np.ndarray, k: np.ndarray, cada: np.ndarray, normal: np.ndarray,
     return xy + normal[:, ::-1] * np.array([-1, 1]) * (onda * luz * p["onda"] * 0.045 * h)[:, None]
 
 
-def haz(img: np.ndarray, p: dict, ctx) -> np.ndarray:
+def vectores(img: np.ndarray, p: dict, ctx) -> np.ndarray:
     from scipy import ndimage
 
     h, w = img.shape[:2]
@@ -644,7 +644,7 @@ def haz(img: np.ndarray, p: dict, ctx) -> np.ndarray:
                 u = (np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n) + 0.5) / n[j]
                 salto = _pintar(a[j] + (b - a)[j] * u[:, None], np.full(len(j), 0.085 * p["saltos"]), h, w)
                 trazo += ndimage.gaussian_filter(salto, max(0.5, 0.7 * e), truncate=3)[..., None]
-    clave = ("haz", ctx.paso)
+    clave = ("vectores", ctx.paso)
     antes = ctx.estado.get(clave)
     if antes is not None and antes.shape == trazo.shape and p["persistencia"]:
         d = _apaga(p["persistencia"], ctx.fps)
@@ -860,4 +860,4 @@ def reaccion(img: np.ndarray, p: dict, ctx) -> np.ndarray:
     return np.clip(piel * (1 - c) + tinta * c, 0, 1).astype(np.float32)
 
 
-APARATOS = {"nipkow": nipkow, "camarita": camarita, "haz": haz, "reaccion": reaccion}
+APARATOS = {"nipkow": nipkow, "camarita": camarita, "vectores": vectores, "reaccion": reaccion}

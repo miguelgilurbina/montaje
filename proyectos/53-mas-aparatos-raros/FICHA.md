@@ -25,7 +25,7 @@ moviéndose.
 - **`camarita`**, la cámara de juguete de cassette.
   - Pocos puntos, pocas exposiciones, marco negro, contraste duro y lo claro que se queda.
   - `pilas`: cuánto se gastaron. Conectada a `tramo`, el video se muere solo al final.
-- **`haz`**, la pantalla de vectores.
+- **`vectores`**, la pantalla de vectores.
   - Los contornos son los cruces por cero de una resta de desenfoques, buscados en el logaritmo de la luz: un borde en la
     penumbra vale lo mismo que uno al sol.
   - Para que el recorrido no salte: los trazos flojos se apagan de a poco en vez de cortarse, y el orden depende sólo de
