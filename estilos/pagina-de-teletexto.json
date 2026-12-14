@@ -1,0 +1,35 @@
+{
+ "nombre": "Página de teletexto",
+ "frase": "La imagen como una página de teletexto en el televisor: bloques grandes en ocho colores puros, dos por cada lugar de letra; arriba el número de página, el título, la fecha y la hora que corre, y abajo las cuatro teclas de colores.",
+ "para": [
+  "abrir",
+  "transición",
+  "presentar la marca"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "teletexto",
+    "pagina": 888,
+    "titulo": "CURIANA",
+    "cuadros": 6
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "caras chicas: cada bloque mide como un ojo"
+ ]
+}

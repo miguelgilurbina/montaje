@@ -135,7 +135,7 @@ fotografía de antes (29), la imprenta (30) y la radio (31). Los otros siete sig
 | # | Territorio | Qué | Qué necesita |
 |---|---|---|---|
 | K1 | **Transiciones** (G1) | la cinta que pasa y agranda la imagen siguiente (idea de Miguel), el quemado de película, el fundido por luz, el desenfoque que cruza, las cortinillas de la consola; también en los modos de fotos | **Hecho: experimento 39** (por juzgar; falta en collage y cinta). |
-| K2 | **Pantallas** | la cámara de vigilancia, el cartel de luces, el teletexto, la pantalla de cuatro verdes, la imagen en letras, el muro de televisores de una tienda | Nada. |
+| K2 | **Pantallas** | la cámara de vigilancia, el cartel de luces, el teletexto, la pantalla de cuatro verdes, la imagen en letras, el muro de televisores de una tienda | **Hecho: experimento 46** (por juzgar). |
 | K3 | **Color** (G2, S3) | LUT escritas desde la paleta: noche americana, película infrarroja, blanqueo saltado, proceso cruzado; e igualar los clips entre sí | **Hecho: experimento 38** (por juzgar; falta igualar los clips). |
 | K4 | **Señal rota digital** (G9) | píxeles ordenados, el JPEG gastado, el escáner que se mueve, el archivo que se lee mal | Nada. |
 | K5 | **Óptica y aire** | miniatura, la luz del fondo del mar, la sombra de las hojas, la lluvia en el vidrio, la cámara en mano | Nada. |

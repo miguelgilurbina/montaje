@@ -46,7 +46,7 @@ cadena y 0 el cuadro como entró. Se pone donde termina lo que se mezcla (antes 
 se graba moviéndola, como cualquier perilla.
 
 Los demás (`placa`, `copia`, `juguete`, `osciloscopio`, `radiofoto`, `hell`, `satelite`, `cascada`, `relieve`,
-`proyector`, `tbc`, `osd` y los gestos) se pueden poner en la cadena y girar, pero en la vista previa pasan sin tocar
+las pantallas del 46, `proyector`, `tbc`, `osd` y los gestos) se pueden poner en la cadena y girar, pero en la vista previa pasan sin tocar
 la imagen y llevan la marca «sólo en el render».
 
 La vista previa **es una aproximación y lo dice**. El motor simula cada aparato en su señal con numpy, cuadro a

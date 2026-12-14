@@ -1,0 +1,16 @@
+{
+ "titulo": "46 · Pantallas: la vigilancia, los tableros, el teletexto, los cuatro verdes, la máquina de escribir y la vitrina",
+ "idea": "Miguel, 2026-12-14: «sacar más filtros y formas de editar y modificar video». Era K2 en PROPUESTAS.md. Los aparatos: `vigilancia`, `tablero`, `teletexto`, `cristal`, `letras` y `vitrina`, en py/montaje/pantallas.py; el repiqueteo de los tableros, en el mismo archivo.",
+ "biblioteca": "probador",
+ "nota": "No tiene montaje propio: los estilos se muestran sobre el banco del probador (sus muestras en /estilos y en la mesa).",
+ "cadenas": [
+  "cuatro-camaras",
+  "cartel-de-bombillas",
+  "tablero-de-discos",
+  "tablero-de-paletas",
+  "pagina-de-teletexto",
+  "cuatro-verdes",
+  "escrito-a-maquina",
+  "vitrina-de-televisores"
+ ]
+}

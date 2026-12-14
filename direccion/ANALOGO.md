@@ -353,6 +353,22 @@ código (experimento 38, `etalonaje.py`, aparato `color`):
 - `python montaje.py color --exportar <tabla> <salida.cube>` las lleva a otro editor; una tabla de otro editor entra
   con `tabla: archivo`. Sólo tablas 3D con dominio 0–1 (casi todas).
 
+## Las pantallas (2026-12-14)
+
+Miguel: «sacar más filtros y formas de editar y modificar video». Era K2 en `PROPUESTAS.md` (experimento 46,
+`pantallas.py`): la imagen en soportes de pocos puntos y pocos tonos, cada uno con su manera de cambiar.
+
+- **De norma, citado de memoria y sin abrir la fuente esa noche** [sin verificar]: la página de teletexto de nivel 1
+  (40 × 25 lugares de letra, mosaicos de 2 × 3, ocho colores; ETSI EN 300 706) y los 160 × 144 puntos en cuatro tonos
+  de la consola de bolsillo de 1989. Aquí el teletexto llena el cuadro: en 3:2 entran 45 columnas, y en vertical 40
+  columnas con más filas.
+- **Puntos de partida mirados en las hojas** [sin verificar]: lo que tarda el filamento de una bombilla (30 ms en
+  prender, 160 en apagarse), el giro de un disco (62 ms), las catorce paletas por segundo, los cuatro verdes, los
+  tiempos del cristal, la respuesta de la cámara infrarroja y los gabinetes de los televisores.
+- **La cuadrícula quieta.** Una celda cambia sólo si el tono nuevo le gana al de antes por un margen. Ese margen hace
+  que el resultado dependa de todo lo anterior, y los pedazos en paralelo dejarían costura: por eso cada celda decide
+  de cero una vez por segundo, en su propio turno. Con eso basta recordar segundo y medio.
+
 ## Lo que no se pudo verificar
 
 La amplitud de los fantasmas, el SNR del VHS en dB, el largo y la frecuencia reales de los dropouts, las barras
