@@ -258,3 +258,21 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | golpe congelado | freeze frame | la imagen quieta en el golpe | `pulso.congelar_golpe` |
 | tartamudeo | stutter edit | el pedacito del golpe repetido | `pulso.tartamudeo` |
 | paso de cuadro | step printing, frame step | cada cuadro dura dos: el movimiento a saltos | `pulso.paso_de_cuadro` |
+
+## Las pantallas (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| cámara de vigilancia, cuadrícula | CCTV, quad | cuatro cámaras en una pantalla, con su nombre y la hora | `vigilancia.camaras` |
+| multiplexor, lapso de tiempo | multiplexer, time-lapse recorder | el aparato que graba las cámaras de a una, por turnos: cada una salta | `vigilancia.cuadros` |
+| mancha del infrarrojo | IR hot spot | de noche, los LED de la cámara alumbran el centro y las esquinas quedan oscuras | `vigilancia.noche` |
+| cartel de bombillas, marquesina | bulb sign, marquee chase | la imagen en bombillas, con el marco de luces que corre | `tablero.tecnica` (`bombillas`), `tablero.marco` |
+| tablero de discos | flip-dot, flip-disc | discos de dos caras que se dan vuelta: sin luz propia y sin grises | `tablero.tecnica` (`discos`) |
+| tablero de paletas | split-flap board | el de salidas de los aeropuertos: cada módulo tiene un tambor de paletas que caen | `tablero.tecnica` (`paletas`) |
+| teletexto, mosaico | teletext, sixels, block mosaic | páginas de texto y bloques de 2 × 3 que viajaban escondidas en la señal de televisión | `teletexto` |
+| trama ordenada | ordered dither, Bayer matrix | un patrón fijo de umbrales que finge medios tonos con pocos tonos | `tablero.trama`, `cristal.trama` |
+| estela del cristal | LCD ghosting, response time | el cristal líquido tarda en cambiar y deja la sombra de lo que se movió | `cristal.estela` |
+| arte a máquina, tecla doble | typewriter art, overstrike | la imagen hecha de letras; para lo más negro se teclea dos veces en el mismo lugar | `letras.soporte` |
+| hervor | boiling | la cuadrícula que tiembla porque el ruido hace saltar cada celda de un tono al otro | `RELEVO` en `pantallas.py` |
+| histéresis | hysteresis | una celda se queda en su tono mientras el nuevo no le gane por un margen | `_escalon`, `_elegir` |
+| perder la vertical | vertical roll, loss of vertical hold | la imagen que sube o baja por el televisor sin engancharse | `vitrina`, `antena.rodar` |

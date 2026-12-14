@@ -1,0 +1,28 @@
+{
+ "nombre": "Cuatro verdes",
+ "frase": "La pantalla de una consola de bolsillo: cuatro verdes, los medios tonos hechos con una trama de puntos, y el cristal líquido lento, que deja la sombra de lo que se mueve.",
+ "para": [
+  "respirar",
+  "mostrar el archivo",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "cristal"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

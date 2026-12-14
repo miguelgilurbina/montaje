@@ -1,0 +1,34 @@
+{
+ "nombre": "Tablero de discos",
+ "frase": "La imagen en discos de dos caras, amarilla y negra, que se dan vuelta: no hay grises, sólo una trama que los finge, y cada cambio se ve girar. Suena el golpecito de cada disco que se mueve.",
+ "para": [
+  "transición",
+  "subir la energía",
+  "presentar la marca"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "tablero",
+    "tecnica": "discos",
+    "filas": 68,
+    "cuadros": 10,
+    "trama": 0.7,
+    "sonido": "mecanismo"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "planos oscuros y sin contraste: con dos caras no queda qué mostrar"
+ ]
+}

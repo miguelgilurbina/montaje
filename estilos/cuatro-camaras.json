@@ -1,0 +1,40 @@
+{
+ "nombre": "Cuatro cámaras",
+ "frase": "La cuadrícula de una cámara de vigilancia grabada en cinta: cuatro encuadres de la misma escena con el gran angular, dos en color y dos en infrarrojo, que se actualizan por turnos, cuatro veces por segundo cada uno; el nombre, la fecha y la hora, y a ratos una que se queda sin señal.",
+ "para": [
+  "mostrar el archivo",
+  "transición",
+  "abrir"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "vigilancia",
+    "camaras": 4,
+    "cuadros": 4,
+    "noche": "unas",
+    "ruido": 0.35,
+    "sin_senal": 1.5
+   },
+   {
+    "aparato": "cinta",
+    "formato": "LP",
+    "desgaste": 0.2
+   }
+  ],
+  "semilla": 35
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "cortes rápidos: a cuatro capturas por segundo, un plano de menos de un segundo casi no se ve"
+ ]
+}

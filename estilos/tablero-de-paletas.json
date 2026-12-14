@@ -1,0 +1,33 @@
+{
+ "nombre": "Tablero de paletas",
+ "frase": "La imagen en un tablero de paletas que caen, como el de salidas de un aeropuerto, en los colores del arte: cada 1,6 segundos llega la imagen nueva y cada módulo pasa por todos los colores que le faltan, de arriba abajo, hasta parar en el suyo. Suena el repiqueteo.",
+ "para": [
+  "transición",
+  "abrir",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "tablero",
+    "tecnica": "paletas",
+    "filas": 27,
+    "cada": 1.6,
+    "sonido": "mecanismo"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "donde hace falta ver el movimiento: entre una imagen y la otra no hay nada"
+ ]
+}

@@ -62,6 +62,15 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - `--eco`, optativo: baja la cola de la sala en grabaciones con dos micrófonos, sin modelo ni descarga.
 - `--lufs` en los dos perfiles. El perfil de siempre (`voz`) suena igual que antes.
 
+### Pantallas
+
+- Seis aparatos nuevos en la mesa, la imagen vista en otros soportes: `vigilancia` (una cámara o cuatro por turnos),
+  `tablero` (bombillas, discos que se dan vuelta, paletas que caen), `teletexto`, `cristal` (los cuatro verdes de una
+  consola de bolsillo), `letras` (la máquina de escribir, o un texto que se prende con la luz) y `vitrina` (la pared de
+  televisores de una tienda). Ocho estilos por juzgar (experimento 46).
+- Los tableros de discos y de paletas suenan: un golpe por cada pieza que se mueve en la imagen.
+- Las cuadrículas no hierven: con una imagen quieta y ruidosa, casi ninguna celda cambia.
+
 ## 0.1.0-alfa · 2026-12-14
 
 La primera versión que se anuncia. Se probó en Windows 11 con Node 22, Python 3.13 y ffmpeg 8; macOS y Linux, sin

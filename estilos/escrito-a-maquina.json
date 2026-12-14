@@ -1,0 +1,32 @@
+{
+ "nombre": "Escrito a máquina",
+ "frase": "La imagen escrita a máquina sobre papel, en cinta de dos colores: cada letra se elige por cuánta tinta deja y en qué parte; lo más negro va tecleado dos veces, y lo cálido, en rojo. Las letras cambian sólo donde la imagen cambia.",
+ "para": [
+  "mostrar el archivo",
+  "respirar",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "letras",
+    "soporte": "maquina",
+    "filas": 48,
+    "cuadros": 8
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "cortes rápidos: se lee como textura antes que como imagen; pide unos segundos"
+ ]
+}
