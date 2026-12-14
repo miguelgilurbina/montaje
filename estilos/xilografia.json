@@ -1,0 +1,33 @@
+{
+ "nombre": "Xilografía",
+ "frase": "Madera y cuchillo: blanco y negro, pocas líneas gruesas con las puntas en cuña, las sombras en masa y la veta de la tabla que raya lo negro. Seis planchas por segundo.",
+ "para": [
+  "presentar la marca",
+  "abrir",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "madera",
+    "lineas": 54,
+    "tono": 0.64,
+    "planchas": 6
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "con planos muy cargados de cosas chicas: el cuchillo las junta en una mancha"
+ ]
+}

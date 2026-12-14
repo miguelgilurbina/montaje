@@ -13,6 +13,14 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 
 ## Por publicar
 
+### El grabado
+
+- El aparato `grabado`: la imagen hecha de líneas o de puntos sobre una plancha, en cobre, en madera (a una o a dos
+  planchas), al aguafuerte con aguatinta o picada a golpes. Las líneas siguen la forma y no tiemblan: cuelgan de una
+  rejilla fija que la imagen sólo dobla.
+- `tallar`: la imagen se graba sola sobre el papel en blanco, con el video andando y el buril sonando.
+- Ocho estilos en la galería, por juzgar (experimento 48).
+
 ### La voz grabada en una sala
 
 - `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,

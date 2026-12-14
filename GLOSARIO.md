@@ -243,3 +243,21 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | golpe congelado | freeze frame | la imagen quieta en el golpe | `pulso.congelar_golpe` |
 | tartamudeo | stutter edit | el pedacito del golpe repetido | `pulso.tartamudeo` |
 | paso de cuadro | step printing, frame step | cada cuadro dura dos: el movimiento a saltos | `pulso.paso_de_cuadro` |
+
+## El grabado (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| plancha | plate, block | la superficie donde se graba y de donde sale la estampa; aquí, una imagen entera que se repite unos cuadros | `grabado.planchas` |
+| estampa | print, impression | lo que queda en el papel | `grabado` |
+| buril | burin, graver | la punta que saca un hilo de cobre: cuanto más honda, más gruesa la línea | `grabado.tecnica` (`cobre`) |
+| talla | hatching, engraved line | una familia de líneas paralelas; cruzada con otra, oscurece | `grabado.cruzado` |
+| xilografía | woodcut | grabado en madera: se imprime lo que el cuchillo dejó sin sacar | `grabado.tecnica` (`madera`) |
+| plancha del tono | tone block, chiaroscuro woodcut | una segunda madera con un solo color, con las luces sacadas | `grabado.tintas` (la tercera) |
+| aguafuerte | etching | la línea se dibuja en un barniz y la muerde el ácido | `grabado.tecnica` (`acido`) |
+| aguatinta | aquatint | manchas de tono en grano, mordidas alrededor de un polvo de resina | ídem |
+| punteado, puntillado | stipple | la imagen hecha de puntos | `grabado.tecnica` (`picado`) |
+| esgrafiado | scratchboard, sgraffito | rasgar un fondo oscuro para que salga lo claro | `grabado.dibuja` (`luz`) |
+| huella de la plancha | plate mark | el borde hundido que deja el metal en el papel al pasar por la prensa | `grabado.margen` |
+| tensor de estructura | structure tensor | la dirección que mandan los bordes alrededor de un punto | `grabado.guia` (`borde`) |
+| ancla | screening | lo que devuelve cada línea a su lugar para que un cambio lejos no la corra | `grabado._anclado` |
