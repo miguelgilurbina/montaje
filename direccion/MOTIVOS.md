@@ -4,6 +4,10 @@ Los recursos que vuelven de un video a otro y hacen que se reconozcan como de
 Curiana Radio. **Estado:** *aprobado* (Miguel lo dijo), *pedido* (Miguel lo pidió
 y está hecho, falta su veredicto), *propuesta* (de Claude).
 
+Aquí está la identidad. La receta de cada edición, para qué sirve, su muestra y
+el veredicto completo (también lo rechazado) están en el catálogo de
+[estilos](../estilos/README.md).
+
 | Motivo | Qué es | Estado | Dónde vive |
 |---|---|---|---|
 | **Collage infinito** | papeles nítidos al 100 % que caen al pulso y se quedan; la cámara se aleja | aprobado: «Excelente» (03) | `modo: collage` |
@@ -16,6 +20,9 @@ y está hecho, falta su veredicto), *propuesta* (de Claude).
 | **Loop sin costura** | el último cuadro empalma con el primero | pedido (06) | `modo: cinta` |
 | **Barrido** | la cámara salta de golpe a otra zona del collage | propuesta (04, 05) | `barrido` |
 | **La señal** | la transmisión se rompe en las transiciones (color separado, filas desgarradas, nieve, la imagen rueda) y vuelve limpia en el golpe; nunca sobre una imagen protagonista | propuesta (10), idea de Miguel («Video Glitch») | `senal` |
+| **La mesa analógica** | el archivo visto como lo vio la casa: una cinta VHS, una antena, un televisor de tubo; los defectos salen de la señal simulada (NTSC-M), no se pintan; en ventanas, nunca sobre una imagen protagonista | propuesta (24), desde la idea de Miguel («Video Glitch») | `analogo` |
+| **La película y lo digital temprano** | el archivo de antes y de después del VHS: el Super 8 de la familia, la película que se destiñe, el celular de 2006, la MiniDV; con el mismo criterio de la mesa (la emulsión y el códec simulados, no pintados) y la misma regla de las ventanas | propuesta (25) | `analogo` (`pelicula`, `sensor`, `compresion`) |
+| **La sala de la casa y la de edición** | lo que se hacía con la cinta: la pausa, el rebobinado, la casetera que arranca en azul; la película proyectada en la pared o en la sábana, con la luz apagada; y el video de boda de los 90, con la consola que el camarógrafo tocaba a mano (mosaico, estrobo, la pantalla en nueve) o con la música | propuesta (25) | `analogo` (`casetera`, `consola`, `proyector`) |
 | **La radio en el sonido** | estática AM y silbido de sintonía en el silencio; los rebotes del logo afinados a la canción | propuesta (09) | `sonorizar` |
 
 ## Por hacer (propuestas)

@@ -2,6 +2,7 @@ import type {CSSProperties} from 'react';
 import {
   AbsoluteFill,
   Easing,
+  Freeze,
   Html5Audio,
   Img,
   interpolate,
@@ -10,7 +11,9 @@ import {
   staticFile,
   useCurrentFrame,
 } from 'remotion';
-import type {Capa, ClaveCamara, Eco, Momento, Pieza, Timeline} from './tipos';
+import {Planos} from './Planos';
+import {CapaSintesis, escalaPelicula, filtroDe, golpeDeZoom, temblorDe} from './Sintesis';
+import type {Capa, CapaVideo, ClaveCamara, Eco, Momento, Pieza, Timeline} from './tipos';
 
 /** Cuadros antes de su entrada en que la imagen ya está montada (invisible), para que el Studio la tenga cargada. */
 const PRECARGA = 20;
@@ -36,34 +39,57 @@ export const Montaje: React.FC<Timeline> = (tl) => {
   const ecos = (tl.ecos ?? []).filter((e) => frame >= e.ini && frame < e.fin);
   const hayPared = Boolean(tl.mural && tl.camara?.length);
 
+  const sintesis = tl.sintesis ?? [];
+  const escala = sintesis.length ? escalaPelicula(tl, frame) * golpeDeZoom(tl, frame) : 1;
+  const temblor = sintesis.length ? [temblorDe(tl, frame), escala !== 1 ? `scale(${escala})` : ''].filter(Boolean).join(' ') || undefined : undefined;
+  const {filtro, defs} = sintesis.length ? filtroDe(tl, frame) : {filtro: undefined, defs: null};
+
   return (
     <AbsoluteFill style={{backgroundColor: tl.fondo, isolation: 'isolate', overflow: 'hidden'}}>
-      {tl.collage && tl.camara?.length ? <CollageInfinito tl={tl} frame={frame} /> : null}
-      {tl.cinta ? <CintaInfinita tl={tl} frame={frame} /> : null}
-      {(tl.momentos ?? []).map((mo) =>
-        mo.tipo === 'video' ? <MomentoVideo key={`v-${mo.ini}`} tl={tl} mo={mo} /> : null,
-      )}
-      {(tl.momentos ?? [])
-        .filter((mo) => frame >= mo.ini - PRECARGA && frame <= mo.fin)
-        .map((mo) =>
-          mo.tipo === 'destacado' ? (
-            <Destacado key={`d-${mo.ini}`} tl={tl} mo={mo} frame={frame} />
-          ) : mo.tipo === 'rafaga' ? (
-            <Rafaga key={`r-${mo.ini}`} tl={tl} mo={mo} frame={frame} />
-          ) : null,
+      {sintesis
+        .filter((s) => s.tipo === 'campo')
+        .map((s, i) => (
+          <CapaSintesis key={`campo-${i}`} tl={tl} s={s} frame={frame} />
+        ))}
+      {defs}
+      {/* Sin temblor ni filtro el contenido va suelto, como siempre: un div con transform o filter cambiaría cómo se mezclan las capas. */}
+      <Contenido temblor={temblor} filtro={filtro}>
+        {tl.planos?.length ? <Planos tl={tl} frame={frame} /> : null}
+        {tl.collage && tl.camara?.length ? <CollageInfinito tl={tl} frame={frame} /> : null}
+        {tl.cinta ? <CintaInfinita tl={tl} frame={frame} /> : null}
+        {(tl.momentos ?? []).map((mo) =>
+          mo.tipo === 'video' ? <MomentoVideo key={`v-${mo.ini}`} tl={tl} mo={mo} /> : null,
         )}
-      {hayPared ? <Pared tl={tl} g={frame} /> : null}
-      {ecos.map((e) => (
-        <CapaEco key={`eco-${e.ini}`} tl={tl} e={e} frame={frame} />
-      ))}
-      {visibles.map((c) => (
-        <CapaImagen key={c.id} c={c} frame={frame} tl={tl} />
-      ))}
+        {(tl.momentos ?? [])
+          .filter((mo) => frame >= mo.ini - PRECARGA && frame <= mo.fin)
+          .map((mo) =>
+            mo.tipo === 'destacado' ? (
+              <Destacado key={`d-${mo.ini}`} tl={tl} mo={mo} frame={frame} />
+            ) : mo.tipo === 'rafaga' ? (
+              <Rafaga key={`r-${mo.ini}`} tl={tl} mo={mo} frame={frame} />
+            ) : null,
+          )}
+        {hayPared ? <Pared tl={tl} g={frame} /> : null}
+        {ecos.map((e) => (
+          <CapaEco key={`eco-${e.ini}`} tl={tl} e={e} frame={frame} />
+        ))}
+        {visibles.map((c) => (
+          <CapaImagen key={c.id} c={c} frame={frame} tl={tl} />
+        ))}
+      </Contenido>
+      {sintesis
+        .filter((s) => s.tipo !== 'campo')
+        .map((s, i) => (
+          <CapaSintesis key={`sintesis-${i}`} tl={tl} s={s} frame={frame} />
+        ))}
       {tl.logo ? <LogoCuriana tl={tl} frame={frame} /> : null}
       <Audio tl={tl} />
     </AbsoluteFill>
   );
 };
+
+const Contenido: React.FC<{temblor?: string; filtro?: string; children: React.ReactNode}> = ({temblor, filtro, children}) =>
+  temblor || filtro ? <AbsoluteFill style={{transform: temblor, filter: filtro}}>{children}</AbsoluteFill> : <>{children}</>;
 
 /** El tramo de la canción, con fundidos opcionales al entrar y al salir. */
 const Audio: React.FC<{tl: Timeline}> = ({tl}) => {
@@ -86,6 +112,7 @@ const Audio: React.FC<{tl: Timeline}> = ({tl}) => {
 // ── Protagonistas ──────────────────────────────────────────────────────────
 
 const CapaImagen: React.FC<{c: Capa; frame: number; tl: Timeline}> = ({c, frame, tl}) => {
+  if (c.video) return <CapaClip c={c} frame={frame} tl={tl} />;
   if (c.vuelo && tl.mural && tl.camara && frame >= c.vuelo.desde) {
     return <ImagenEnVuelo c={c} frame={frame} tl={tl} />;
   }
@@ -93,9 +120,15 @@ const CapaImagen: React.FC<{c: Capa; frame: number; tl: Timeline}> = ({c, frame,
   const finMovimiento = c.vuelo ? c.vuelo.desde : c.fin;
   const t = avance(frame, c.ini, finMovimiento);
 
-  const alEntrar = interpolate(frame, [c.ini, c.ini + Math.max(1, c.entrada)], [0, 1], {...fijo, easing: suave});
+  // entrada 0 = corte seco: visible entera desde su primer cuadro.
+  const alEntrar = c.entrada > 0 ? interpolate(frame, [c.ini, c.ini + c.entrada], [0, 1], {...fijo, easing: suave}) : 1;
   const alSalir = c.salida > 0 ? interpolate(frame, [c.fin - c.salida, c.fin], [1, 0], {...fijo, easing: suave}) : 1;
-  const opacidad = frame < c.ini ? 0 : c.opacidad * Math.min(alEntrar, alSalir);
+  let opacidad = frame < c.ini ? 0 : c.opacidad * Math.min(alEntrar, alSalir);
+  // La transición (desde el 2026-11-23 también entre fotos): medida en la caja de la foto, no en el cuadro.
+  const paso = transicionDe(c, frame, alEntrar, tl, {ancho: c.ancho, alto: c.alto, x0: c.x - c.ancho / 2, y0: c.y - c.alto / 2});
+  if (paso) opacidad = frame < c.ini ? 0 : c.opacidad * paso.opacidad * alSalir * (paso.contenido ?? 1);
+  const empuje = empujeDe(c, frame, tl);
+  const base = `translate(${c.deriva[0] * t}px, ${c.deriva[1] * t}px) scale(${entre(c.zoom, t)})`;
 
   const estilo: CSSProperties = {
     position: 'absolute',
@@ -104,11 +137,458 @@ const CapaImagen: React.FC<{c: Capa; frame: number; tl: Timeline}> = ({c, frame,
     width: c.ancho,
     height: c.alto,
     opacity: opacidad,
-    transform: `translate(${c.deriva[0] * t}px, ${c.deriva[1] * t}px) scale(${entre(c.zoom, t)})`,
     mixBlendMode: c.mezcla as CSSProperties['mixBlendMode'],
     ...mascara((c.borde ?? 0) * Math.min(c.ancho, c.alto)),
+    ...paso?.estilo,
+    transform: [empuje.transform, paso?.estilo.transform, base].filter(Boolean).join(' '),
   };
-  return <Img src={archivo(tl, c.img)} style={estilo} />;
+  if (!paso?.encima) return <Img src={archivo(tl, c.img)} style={estilo} />;
+  return (
+    <>
+      <Img src={archivo(tl, c.img)} style={estilo} />
+      {paso.encima}
+    </>
+  );
+};
+
+/**
+ * Un clip como capa: los mismos fundidos, zoom, deriva y mezcla que una imagen, pero
+ * corre desde `video.desde` a `video.velocidad`. Con `relleno`, detrás va el mismo
+ * clip cubriendo el cuadro, desenfocado y oscuro (un vertical en un cuadro horizontal).
+ */
+const CapaClip: React.FC<{c: Capa; frame: number; tl: Timeline}> = ({c, frame, tl}) => {
+  const v = c.video!;
+  const t = avance(frame, c.ini, c.fin);
+  const alEntrar = c.entrada > 0 ? interpolate(frame, [c.ini, c.ini + c.entrada], [0, 1], {...fijo, easing: suave}) : 1;
+  const alSalir = c.salida > 0 ? interpolate(frame, [c.fin - c.salida, c.fin], [1, 0], {...fijo, easing: suave}) : 1;
+  let opacidad = frame < c.ini ? 0 : c.opacidad * Math.min(alEntrar, alSalir);
+  // La transición: cómo entra sobre el clip que se va (que sigue entero debajo hasta que ésta termina).
+  const paso = transicionDe(c, frame, alEntrar, tl);
+  if (paso) opacidad = frame < c.ini ? 0 : c.opacidad * paso.opacidad * alSalir;
+  // En una toma corta puede estar entrando todavía cuando ya la empujan: los dos movimientos se suman, no se pisan.
+  const empuje = empujeDe(c, frame, tl);
+  const sale: CSSProperties = empuje.transform && paso?.estilo.transform ? {transform: `${empuje.transform} ${paso.estilo.transform}`} : empuje;
+  const src = archivo(tl, c.img);
+  // La foto que despierta: quieta en `desde` durante `congelar` cuadros; para que después
+  // corra desde ahí sin saltar, el clip arranca `congelar` cuadros antes.
+  const congelar = v.congelar ?? 0;
+  const local = frame - c.ini;
+  const despierta = congelar ? interpolate(local, [congelar - 2, congelar + 12], [0, 1], fijo) : 1;
+  // El cuadro de la toma que se ve: quieto mientras la foto despierta, o el que dicen los gestos de tiempo.
+  const visto = congelar > 0 && local < congelar ? congelar : cuadroVisto(local, v.tiempo, congelar);
+  const reproducir = {
+    src,
+    trimBefore: Math.max(0, Math.round(v.desde * tl.fps - congelar * v.velocidad)),
+    playbackRate: v.velocidad,
+    muted: !v.volumen,
+    volume: v.volumen ?? 0,
+  };
+  const m = c.marco;
+  const caja = (
+    <div
+      style={{
+        position: 'absolute',
+        left: c.x - c.ancho / 2 - (m ? m.x - m.ancho / 2 : 0),
+        top: c.y - c.alto / 2 - (m ? m.y - m.alto / 2 : 0),
+        width: c.ancho,
+        height: c.alto,
+        overflow: 'hidden',
+        transform: `translate(${c.deriva[0] * t}px, ${c.deriva[1] * t}px) scale(${entre(c.zoom, t)})`,
+        filter: despierta < 1 ? `sepia(${(0.6 * (1 - despierta)).toFixed(3)}) saturate(${(0.35 + 0.65 * despierta).toFixed(3)})` : undefined,
+        boxShadow: c.sombra ? `0 ${c.alto * 0.02}px ${c.alto * 0.07}px rgba(0,0,0,${c.sombra})` : undefined,
+        ...mascara((c.borde ?? 0) * Math.min(c.ancho, c.alto)),
+      }}
+    >
+      <Freeze frame={visto} active={visto !== local}>
+        <DibujoClip v={v} reproducir={reproducir} ancho={c.ancho} alto={c.alto} fps={tl.fps} fondo={tl.fondo} />
+      </Freeze>
+    </div>
+  );
+  return (
+    <Sequence
+      from={c.ini}
+      durationInFrames={Math.max(1, c.fin - c.ini)}
+      premountFor={PRECARGA}
+      style={{opacity: opacidad, mixBlendMode: c.mezcla as CSSProperties['mixBlendMode'], ...paso?.estilo, ...sale}}
+    >
+      <AbsoluteFill style={paso?.contenido !== undefined ? {opacity: paso.contenido} : undefined}>
+        {v.relleno ? (
+          // Con la foto que despierta, el fondo desenfocado se queda quieto con ella (antes seguía corriendo detrás).
+          <Freeze frame={visto} active={visto !== local}>
+            <Relleno tl={tl} fuente={v.fuente} reproducir={reproducir} foto={v.foto} />
+          </Freeze>
+        ) : null}
+        {m ? (
+          <div style={{position: 'absolute', left: m.x - m.ancho / 2, top: m.y - m.alto / 2, width: m.ancho, height: m.alto, overflow: 'hidden'}}>
+            {caja}
+          </div>
+        ) : (
+          caja
+        )}
+      </AbsoluteFill>
+      {/* El fogonazo va después del clip (encima de él) y sin z-index: con uno se pintaba también sobre títulos y rótulos. */}
+      {paso?.encima}
+    </Sequence>
+  );
+};
+
+/**
+ * Qué cuadro de la toma se ve en el cuadro `local` con los gestos de tiempo: quieto en el golpe, el pedacito
+ * del golpe repetido, o a saltos (paso de cuadro). Nunca uno posterior a `local`: no gasta material. Ni anterior
+ * a `minimo`: con la foto que despierta, lo de antes de `congelar` es el clip antes de su `desde`.
+ */
+export function cuadroVisto(local: number, t?: CapaVideo['tiempo'], minimo = 0): number {
+  if (!t) return local;
+  const paso = (f: number) => Math.max(minimo, t.paso && t.paso > 1 ? Math.floor(f / t.paso) * t.paso : f);
+  for (const [ini, cuantos] of t.congelados ?? []) {
+    if (local >= ini && local < ini + cuantos) return paso(ini);
+  }
+  for (const [ini, largo, veces] of t.tartamudeos ?? []) {
+    if (local >= ini && local < ini + largo * veces) return paso(ini + ((local - ini) % largo));
+  }
+  return paso(local);
+}
+
+/**
+ * La entrada de un clip con `transicion`: en vez de aparecer de a poco, se abre paso
+ * sobre el que se va. `u` es el avance de su entrada (0 → 1, ya suavizado). Devuelve
+ * la opacidad y el estilo de la capa entera en este cuadro, y lo que va encima (el fogonazo).
+ */
+function transicionDe(
+  c: Capa,
+  frame: number,
+  u: number,
+  tl: Timeline,
+  caja?: {ancho: number; alto: number; x0: number; y0: number},
+): {opacidad: number; estilo: CSSProperties; encima?: React.ReactNode; contenido?: number} | null {
+  const tr = c.transicion;
+  if (!tr || c.entrada <= 0 || frame >= c.ini + c.entrada) return null;
+  // Las medidas: las del cuadro (un clip ocupa el cuadro entero) o las de la caja de la foto.
+  const W = caja ? caja.ancho : tl.ancho;
+  const H = caja ? caja.alto : tl.alto;
+  const nuevas = transicionNueva(c, frame, u, tl, W, H, caja);
+  if (nuevas) return nuevas;
+  const [dx, dy] = tr.dir;
+  const mascara_ = (m: string): CSSProperties => ({maskImage: m, WebkitMaskImage: m});
+  // Hacia dónde avanza el borde: 90deg = de izquierda a derecha.
+  const angulo = dx > 0 ? 90 : dx < 0 ? 270 : dy > 0 ? 180 : 0;
+  if (tr.tipo === 'cortina') {
+    const borde = 7; // % del cuadro que ocupa el borde blando
+    const p = u * (100 + borde);
+    return {opacidad: 1, estilo: mascara_(`linear-gradient(${angulo}deg, #000 ${(p - borde).toFixed(2)}%, transparent ${p.toFixed(2)}%)`)};
+  }
+  if (tr.tipo === 'iris') {
+    const [cx, cy] = tr.centro ? [tr.centro[0] - (caja?.x0 ?? 0), tr.centro[1] - (caja?.y0 ?? 0)] : [W / 2, H / 2];
+    const lejos = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
+    const borde = H * 0.05;
+    const r = u * (lejos + borde);
+    return {opacidad: 1, estilo: mascara_(`radial-gradient(circle at ${cx}px ${cy}px, #000 ${Math.max(0, r - borde).toFixed(1)}px, transparent ${r.toFixed(1)}px)`)};
+  }
+  if (tr.tipo === 'persiana') {
+    const horizontal = dx !== 0;
+    const ancho = (horizontal ? W : H) / (horizontal ? 14 : 9);
+    const lleno = (u * ancho).toFixed(1);
+    return {
+      opacidad: 1,
+      estilo: mascara_(`repeating-linear-gradient(${angulo}deg, #000 0, #000 ${lleno}px, transparent ${lleno}px, transparent ${ancho.toFixed(1)}px)`),
+    };
+  }
+  if (tr.tipo === 'empuje') {
+    return {opacidad: 1, estilo: {transform: `translate(${(-dx * (1 - u) * W).toFixed(1)}px, ${(-dy * (1 - u) * H).toFixed(1)}px)`}};
+  }
+  if (tr.tipo === 'zoom') {
+    return {opacidad: u, estilo: {transform: `scale(${(1 + 0.28 * (1 - u)).toFixed(4)})`, filter: `blur(${((1 - u) * H * 0.012).toFixed(1)}px)`}};
+  }
+  // destello: un fogonazo cálido sube sobre el clip que se va y lo tapa; el nuevo aparece
+  // debajo justo en el tope de la luz, y se descubre cuando baja.
+  const luz = u < 0.45 ? u / 0.45 : 1 - (u - 0.45) / 0.55;
+  return {
+    opacidad: 1,
+    estilo: {},
+    contenido: u < 0.45 ? 0 : 1,
+    encima: (
+      <AbsoluteFill style={{backgroundColor: '#fff1d0', opacity: Math.pow(Math.max(0, luz), 0.8), mixBlendMode: 'screen', pointerEvents: 'none'}} />
+    ),
+  };
+}
+
+/** Un número de 0 a 1 que depende sólo de `n` (y de `s`): el mismo en cada render. */
+function azar(n: number, s = 0): number {
+  const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+/** Un nombre de filtro SVG que se pueda usar en `url(#…)`. */
+function idFiltro(c: Capa, tipo: string): string {
+  return `tr-${tipo}-${c.id.replace(/[^A-Za-z0-9_-]/g, '-')}-${c.ini}`;
+}
+
+/**
+ * Las transiciones del 2026-11-23 (G1/K1 de PROPUESTAS.md; la idea de verlas juntas vino de mirar OpenMontage, y
+ * están hechas desde cero): `u` es el avance de la entrada, `W` y `H` las medidas de lo que entra.
+ */
+function transicionNueva(
+  c: Capa,
+  frame: number,
+  u: number,
+  tl: Timeline,
+  W: number,
+  H: number,
+  caja?: {ancho: number; alto: number; x0: number; y0: number},
+): {opacidad: number; estilo: CSSProperties; encima?: React.ReactNode; contenido?: number} | null {
+  const tr = c.transicion!;
+  const [dx, dy] = tr.dir;
+  const local = frame - c.ini;
+  switch (tr.tipo) {
+    case 'luz':
+      // Lo claro de la nueva aparece primero (aclarar: sólo gana donde es más clara que la que se va); la que se va
+      // se apaga al final (su `salida`), así al terminar no hay salto.
+      return {
+        opacidad: Math.min(1, u * 1.6),
+        estilo: {
+          mixBlendMode: 'lighten',
+          filter: `brightness(${(0.45 + 0.55 * u).toFixed(3)}) contrast(${(1 + 1.6 * (1 - u)).toFixed(3)})`,
+        },
+      };
+    case 'desenfoque':
+      return {opacidad: u, estilo: {filter: `blur(${((1 - u) * H * 0.03).toFixed(1)}px)`}};
+    case 'doble': {
+      // Un rato las dos a la vez (sumadas, como dos exposiciones en el mismo negativo); la que se va se apaga al final.
+      const a = u < 0.25 ? u / 0.25 : 1;
+      return {opacidad: 0.75 * a + 0.25 * u, estilo: {mixBlendMode: 'screen'}};
+    }
+    case 'quemado': {
+      // La película se quema desde un borde: la mancha crece blanca y naranja, y cuando tapa todo, ya es la nueva.
+      const cx = dx > 0 ? 0 : dx < 0 ? W : W * 0.5;
+      const cy = dy > 0 ? 0 : dy < 0 ? H : H * 0.65;
+      const r = Math.pow(u, 0.8) * Math.hypot(W, H) * 1.1;
+      const fuego = u < 0.55 ? u / 0.55 : 1 - (u - 0.55) / 0.45;
+      return {
+        opacidad: 1,
+        estilo: {},
+        contenido: u < 0.5 ? 0 : 1,
+        encima: (
+          <AbsoluteFill
+            style={{
+              left: caja?.x0,
+              top: caja?.y0,
+              width: caja?.ancho,
+              height: caja?.alto,
+              background: `radial-gradient(circle at ${cx.toFixed(0)}px ${cy.toFixed(0)}px, #fffbe8 0, #ffd27a ${(r * 0.35).toFixed(0)}px, #e0701c ${(r * 0.7).toFixed(0)}px, #5a1d06 ${(r * 0.92).toFixed(0)}px, transparent ${r.toFixed(0)}px)`,
+              opacity: Math.pow(Math.max(0, fuego), 0.7),
+              mixBlendMode: 'screen',
+              pointerEvents: 'none',
+            }}
+          />
+        ),
+      };
+    }
+    case 'sacudon': {
+      // Entra de golpe y la imagen tiembla, cada vez menos.
+      const fuerza = Math.pow(1 - u, 2);
+      const x = (azar(local, 1) - 0.5) * W * 0.06 * fuerza;
+      const y = (azar(local, 2) - 0.5) * H * 0.06 * fuerza;
+      return {opacidad: Math.min(1, u / 0.12), estilo: {transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(1 + 0.08 * fuerza).toFixed(4)})`}};
+    }
+    case 'separacion': {
+      // Los tres colores llegan corridos y se juntan.
+      const d = (1 - u) * W * 0.025;
+      const id = idFiltro(c, 'separacion');
+      const canal = (r: number, g: number, b: number) => `${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0`;
+      return {
+        opacidad: Math.min(1, u / 0.2),
+        estilo: {filter: `url(#${id})`},
+        encima: (
+          <svg width={0} height={0} style={{position: 'absolute'}} aria-hidden>
+            <filter id={id} x="-10%" y="0" width="120%" height="100%" colorInterpolationFilters="sRGB">
+              <feColorMatrix in="SourceGraphic" type="matrix" values={canal(1, 0, 0)} result="r" />
+              <feOffset in="r" dx={(d * (dx || 1)).toFixed(1)} dy={0} result="r2" />
+              <feColorMatrix in="SourceGraphic" type="matrix" values={canal(0, 1, 0)} result="g" />
+              <feColorMatrix in="SourceGraphic" type="matrix" values={canal(0, 0, 1)} result="b" />
+              <feOffset in="b" dx={(-d * (dx || 1)).toFixed(1)} dy={(d * 0.3).toFixed(1)} result="b2" />
+              <feBlend in="r2" in2="g" mode="screen" result="rg" />
+              <feBlend in="rg" in2="b2" mode="screen" />
+            </filter>
+          </svg>
+        ),
+      };
+    }
+    case 'pixeles': {
+      // Se arma por bloques, en un orden que parece al azar (el mismo en cada render).
+      const cols = 24;
+      const filas = Math.max(1, Math.round((cols * H) / W));
+      let celdas = '';
+      for (let j = 0; j < filas; j++) {
+        for (let i = 0; i < cols; i++) {
+          if (azar(i + j * cols, 7) < u) celdas += `<rect x="${i}" y="${j}" width="1.02" height="1.02"/>`;
+        }
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cols} ${filas}" preserveAspectRatio="none" shape-rendering="crispEdges">${celdas}</svg>`;
+      const m = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+      return {opacidad: 1, estilo: {maskImage: m, WebkitMaskImage: m, maskSize: '100% 100%', WebkitMaskSize: '100% 100%'}};
+    }
+    case 'latigazo': {
+      // El paneo rápido: llega corrida desde un costado y borroneada en esa dirección; la que se va sale empujada.
+      const desplazo = Math.pow(1 - u, 1.6);
+      const id = idFiltro(c, 'latigazo');
+      const sigma = desplazo * W * 0.04;
+      return {
+        opacidad: 1,
+        estilo: {transform: `translate(${(-(dx || 1) * desplazo * W).toFixed(1)}px, ${(-dy * desplazo * H).toFixed(1)}px)`, filter: `url(#${id})`},
+        encima: (
+          <svg width={0} height={0} style={{position: 'absolute'}} aria-hidden>
+            <filter id={id} x="-20%" y="-5%" width="140%" height="110%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation={`${(dy ? 0 : sigma).toFixed(1)} ${(dy ? sigma : 0).toFixed(1)}`} />
+            </filter>
+          </svg>
+        ),
+      };
+    }
+    case 'cinta': {
+      // La idea de Miguel (2026-11-09): la imagen siguiente llega chica, desde el costado, como en una tira, y se
+      // agranda hasta ocupar el cuadro.
+      const e = Math.pow(u, 0.85);
+      const escala = 0.3 + 0.7 * e;
+      const lado = dx || 1;
+      const x = lado * (1 - e) * W * 0.34;
+      const y = (1 - e) * H * 0.26;
+      return {
+        opacidad: Math.min(1, u / 0.1),
+        estilo: {
+          transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${escala.toFixed(4)})`,
+          boxShadow: `0 ${(H * 0.02).toFixed(0)}px ${(H * 0.06).toFixed(0)}px rgba(0,0,0,${(0.55 * (1 - e)).toFixed(3)})`,
+          borderRadius: `${((1 - e) * H * 0.02).toFixed(1)}px`,
+        },
+      };
+    }
+    default:
+      return null;
+  }
+}
+
+/** El clip que se va cuando el siguiente entra con empuje: sale por el otro lado en los mismos cuadros. */
+function empujeDe(c: Capa, frame: number, tl: Timeline): CSSProperties {
+  const e = c.empujada;
+  if (!e || e.cuadros <= 0 || frame < c.fin - e.cuadros) return {};
+  const u = interpolate(frame, [c.fin - e.cuadros, c.fin], [0, 1], {...fijo, easing: suave});
+  return {transform: `translate(${(e.dir[0] * u * tl.ancho).toFixed(1)}px, ${(e.dir[1] * u * tl.alto).toFixed(1)}px)`};
+}
+
+type Reproducir = {src: string; trimBefore: number; playbackRate: number; muted: boolean; volume: number};
+
+/** Lo que se ve en la caja de una capa: el clip corriendo o, si la capa es una foto, la imagen. */
+const Fuente: React.FC<{foto?: boolean; src: string; trimBefore: number; playbackRate: number; muted?: boolean; volume?: number; style?: CSSProperties}> = ({
+  foto,
+  style,
+  ...reproducir
+}) => (foto ? <Img src={reproducir.src} style={style} /> : <OffthreadVideo {...reproducir} style={style} />);
+
+/**
+ * El clip dentro de su caja: entero, en caleidoscopio (`espejo`: el centro del clip
+ * repetido en espejo, en dos mitades o cuatro cuartos que empalman en las costuras)
+ * o en mosaico de tiempo (`rejilla`: el clip en cada celda, cada una `desfase` s más
+ * atrás, en diagonal, así el movimiento recorre la cuadrícula como una ola).
+ */
+const DibujoClip: React.FC<{v: CapaVideo; reproducir: Reproducir; ancho: number; alto: number; fps: number; fondo: string}> = ({
+  v,
+  reproducir,
+  ancho,
+  alto,
+  fps,
+  fondo,
+}) => {
+  const lleno: CSSProperties = {width: '100%', height: '100%', objectFit: 'fill', display: 'block'};
+  if (v.espejo) {
+    const cols = 2;
+    const filas = v.espejo === 4 ? 2 : 1;
+    const w = ancho / cols;
+    const h = alto / filas;
+    const celdas = [];
+    for (let j = 0; j < filas; j++) {
+      for (let i = 0; i < cols; i++) {
+        celdas.push(
+          <div
+            key={`${i}-${j}`}
+            style={{
+              position: 'absolute',
+              left: i * w,
+              top: j * h,
+              width: w,
+              height: h,
+              overflow: 'hidden',
+              transform: `scale(${i ? -1 : 1}, ${j ? -1 : 1})`,
+            }}
+          >
+            {/* El centro del clip: la caja entera corrida medio tramo. */}
+            <Fuente
+              foto={v.foto}
+              {...reproducir}
+              muted={i + j > 0 || reproducir.muted}
+              style={{position: 'absolute', left: -(ancho - w) / 2, top: -(alto - h) / 2, width: ancho, height: alto, maxWidth: 'none'}}
+            />
+          </div>,
+        );
+      }
+    }
+    return <>{celdas}</>;
+  }
+  if (v.rejilla) {
+    const {columnas, filas, desfase} = v.rejilla;
+    const hueco = Math.max(2, Math.round(Math.min(ancho, alto) * 0.006));
+    const w = (ancho - hueco * (columnas - 1)) / columnas;
+    const h = (alto - hueco * (filas - 1)) / filas;
+    const celdas = [];
+    for (let j = 0; j < filas; j++) {
+      for (let i = 0; i < columnas; i++) {
+        const atras = Math.round((i + j) * desfase * fps);
+        celdas.push(
+          <div key={`${i}-${j}`} style={{position: 'absolute', left: i * (w + hueco), top: j * (h + hueco), width: w, height: h, overflow: 'hidden'}}>
+            <Fuente
+              foto={v.foto}
+              {...reproducir}
+              trimBefore={Math.max(0, reproducir.trimBefore - atras)}
+              muted={i + j > 0 || reproducir.muted}
+              style={{...lleno, objectFit: 'cover'}}
+            />
+          </div>,
+        );
+      }
+    }
+    return <div style={{position: 'absolute', inset: 0, backgroundColor: fondo}}>{celdas}</div>;
+  }
+  return <Fuente foto={v.foto} {...reproducir} style={lleno} />;
+};
+
+/** El clip cubriendo el cuadro, desenfocado y oscuro. Se dibuja a un cuarto y se agranda: el desenfoque cuesta mucho menos. */
+const Relleno: React.FC<{
+  tl: Timeline;
+  fuente: [number, number];
+  reproducir: {src: string; trimBefore: number; playbackRate: number};
+  foto?: boolean;
+}> = ({tl, fuente, reproducir, foto}) => {
+  const k = 4;
+  const W = tl.ancho / k;
+  const H = tl.alto / k;
+  const s = Math.max(W / fuente[0], H / fuente[1]) * 1.12;
+  const w = fuente[0] * s;
+  const h = fuente[1] * s;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        width: W,
+        height: H,
+        overflow: 'hidden',
+        transformOrigin: '0 0',
+        transform: `scale(${k})`,
+        filter: 'blur(5px) brightness(0.4) saturate(0.8)',
+      }}
+    >
+      <Fuente foto={foto} {...reproducir} muted style={{position: 'absolute', left: (W - w) / 2, top: (H - h) / 2, width: w, height: h, maxWidth: 'none'}} />
+    </div>
+  );
 };
 
 /** De su lugar como protagonista a su pieza en la pared, siguiendo a la cámara mientras vuela. */

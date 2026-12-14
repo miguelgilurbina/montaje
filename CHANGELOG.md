@@ -1,0 +1,70 @@
+# Versiones
+
+Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English: release notes, newest first.*
+
+## Cómo se versiona
+
+- La versión vive en un solo lugar, `package.json`; `python montaje.py --version` y la portada del panel la leen de ahí.
+- Se numera con [versionado semántico](https://semver.org/lang/es/): mientras empiece en `0.`, cualquier versión puede
+  cambiar cómo se escribe un `proyecto.json`, un estilo o un timeline, y lo dice aquí.
+- Las de prueba llevan su etapa: `0.1.0-alfa`, después `-beta`. Cada versión publicada tiene su etiqueta en git
+  (`v0.1.0-alfa`) y su entrada en esta página.
+- Lo que entra a `main` y todavía no tiene versión se anota en «Por publicar», arriba de todo.
+
+## 0.1.0-alfa · por publicar
+
+La primera versión que se anuncia. Se probó en Windows 11 con Node 22, Python 3.13 y ffmpeg 8; macOS y Linux, sin
+probar.
+
+### La identidad
+
+- La marca: MONTAJE cortado y empalmado, con la franja de la carta corriendo por el corte (`python montaje.py
+  identidad`, `MARCA.md`).
+- El panel en la sala: gris neutro para juzgar el color, tres tipografías libres guardadas en el repo, siete mundos de
+  aparatos con su color y el veredicto con forma y palabra (● sí, ◐ a medias, ○ no).
+
+### El montaje al pulso
+
+- La canción leída como números (golpes, compases, energía, secciones, tonalidad) y los cortes que la siguen.
+- Modos para fotos (`collage`, `cinta`, `actos`, `superposicion`, `secuencia`), para clips (`pulso`) y para un guion
+  con voz (`planos`).
+- Momentos por compás, transiciones, síntesis en código (grano, fugas de luz, tintas, rótulos), gestos de tiempo.
+- El guion en palabras: `guion` lo parte en tramos y propone estilos; `tomas` hace la lista de tomas.
+
+### La mesa analógica
+
+- Aparatos simulados en su señal: la cinta, la antena, el tubo, la cámara de video, el corrector de base de tiempo,
+  la casetera, el video arte, la película (Super 8, 16 mm, 35 mm, proyector), lo digital temprano, la lente, el
+  etalonaje con tablas de color, la imprenta, la fotografía de antes, la radio, el cine mudo y los juguetes ópticos.
+- Cada aparato con sus referencias (`direccion/ANALOGO.md`) y, cuando tiene un momento audible, su sonido.
+
+### La consola de diales
+
+- `/consola` en el panel: el video pasa en vivo por la cadena de aparatos y cada perilla se gira con el mouse, el
+  teclado o un controlador MIDI. Lo que se gira con el video corriendo queda grabado y el motor lo renderiza igual.
+- Una sesión guardada se abre desde la dirección: `/consola?sesion=<nombre>`.
+
+### La galería
+
+- Cada estilo con su receta, su muestra en el mismo banco (el probador) y el veredicto de quien dirige; elegir entre
+  dos; la galería de textos con tipografías libres.
+
+### La música
+
+- `componer` escribe una canción en código, sin derechos de nadie, y ahora por secciones (`forma`: qué suena en cada
+  una y si entra con un golpe); sin `forma`, escribe lo mismo que antes.
+
+### La presentación
+
+- El video que presenta montaje (experimento 41) está hecho con montaje mismo: la composición `Presentacion` dibuja
+  la interfaz con los componentes del panel, y `proyectos/41-presentacion-de-montaje/armar.py` lo arma de punta a punta.
+
+### Para probar
+
+- `python montaje.py demo`: material de prueba hecho con código, CC0.
+- `python montaje.py --version`.
+
+### Lo que todavía no
+
+- El manual de usuario y una prueba desde cero en otra máquina.
+- La consola como página para probar en el navegador sin instalar nada.
