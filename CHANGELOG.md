@@ -22,7 +22,7 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - `--eco`, optativo: baja la cola de la sala en grabaciones con dos micrófonos, sin modelo ni descarga.
 - `--lufs` en los dos perfiles. El perfil de siempre (`voz`) suena igual que antes.
 
-## 0.1.0-alfa · por publicar
+## 0.1.0-alfa · 2026-12-14
 
 La primera versión que se anuncia. Se probó en Windows 11 con Node 22, Python 3.13 y ffmpeg 8; macOS y Linux, sin
 probar.
