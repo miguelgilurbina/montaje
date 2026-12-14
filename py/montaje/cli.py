@@ -539,14 +539,29 @@ def main() -> None:
     sub.add_parser("aprender", help="lo aprendido de las notas de Miguel: lecciones y veredictos como datos → direccion/APRENDIDO.md",
                    description="lo aprendido de las notas de Miguel: lecciones y veredictos como datos → direccion/APRENDIDO.md")
 
-    s = sub.add_parser("limpiar-voz", help="la voz en off sin ruidos de boca entre palabras y con nivel parejo (usa la transcripción) → <archivo>-limpia.wav",
-                       description="la voz en off sin ruidos de boca entre palabras y con nivel parejo: chasquidos fuera, lo que no es palabra más bajo, "
-                                   "normalizada (ver py/montaje/voz.py). Antes: transcribir el mismo archivo")
-    s.add_argument("archivo", help="la grabación (absoluta o relativa a los medios)")
-    s.add_argument("--salida", help="dónde dejarla (por defecto, <archivo>-limpia.wav al lado)")
-    s.add_argument("--transcripcion", help="el .json de transcribir (por defecto, transcripciones/<nombre>.json)")
-    s.add_argument("--atenuar", type=float, default=30.0, help="dB que baja lo que no es palabra")
-    s.add_argument("--hueco", type=float, default=0.09, help="segundos: huecos más cortos dentro de una frase no se tocan")
+    s = sub.add_parser("limpiar-voz", help="la voz limpia y con nivel parejo: una voz en off (sin ruidos de boca entre palabras) o, con --perfil sala, "
+                                           "una charla grabada de lejos (sin el ruido de la sala) → <archivo>-limpia.wav o <archivo>-sala.wav",
+                       description="la voz limpia y con nivel parejo. Perfil `voz` (una voz en off, grabada de cerca): chasquidos fuera y lo que no es palabra "
+                                   "más bajo; usa la transcripción, así que antes va `transcribir` (ver py/montaje/voz.py). Perfil `sala` (una charla o una "
+                                   "entrevista, con el celular lejos): el ruido fuera también debajo de la voz y las pausas bajas pero no mudas; acepta un "
+                                   "video o tramos, no usa transcripción y deja también la versión sin limpiar para comparar (ver py/montaje/sala.py)")
+    s.add_argument("archivo", help="la grabación, audio o video (absoluta o relativa a los medios)")
+    s.add_argument("--perfil", choices=["voz", "sala"], default="voz", help="voz: en off, de cerca (por defecto) · sala: una charla, de lejos")
+    s.add_argument("--salida", help="dónde dejarla (por defecto, al lado del original)")
+    s.add_argument("--atenuar", type=float, help="dB que baja lo que no es palabra (por defecto, 30 en voz y 12 en sala)")
+    s.add_argument("--lufs", type=float, default=-16.0, help="la sonoridad final (−16; para redes, −14)")
+    g = s.add_argument_group("perfil voz")
+    g.add_argument("--transcripcion", help="el .json de transcribir (por defecto, transcripciones/<nombre>.json)")
+    g.add_argument("--hueco", type=float, help="segundos: huecos más cortos dentro de una frase no se tocan (0.09)")
+    g = s.add_argument_group("perfil sala")
+    g.add_argument("--tramos", help="sólo estos pedazos, uno detrás de otro: desde-hasta separados por coma, en segundos o m:s (516.8-535.75,9:32.3-9:37.3)")
+    g.add_argument("--pausa", help="dónde se oye la sala sin nadie hablando: desde-hasta (por defecto, la pausa más quieta cerca de los tramos)")
+    g.add_argument("--reducir", type=float, help="dB que baja el ruido como mucho, también debajo de la voz (10)")
+    g.add_argument("--canal", choices=["auto", "1", "2", "mezcla"], help="qué micrófono de una grabación estéreo (auto: el que más separa la voz del ruido; "
+                                                                        "mezcla, si cada canal es una persona)")
+    g.add_argument("--eco", action="store_true", help="además, quita cola de la sala (sin modelo; pide dos micrófonos y tarda más)")
+    g.add_argument("--video", nargs="?", const="", metavar="CLIP", help="también el video con el sonido nuevo y la imagen sin recodificar: el mismo de la entrada o, "
+                                                                        "con --tramos, el clip ya cortado")
 
     s = sub.add_parser("comparar", help="anota cuál de dos estilos eligió Miguel al verlos lado a lado (lo usa la galería del panel)",
                        description="anota cuál de dos estilos eligió Miguel al verlos lado a lado en el probador → direccion/COMPARACIONES.json")
@@ -614,9 +629,20 @@ def main() -> None:
 
     a = ap.parse_args()
     if a.comando == "limpiar-voz":
-        from . import voz
+        de_voz = {"--transcripcion": a.transcripcion, "--hueco": a.hueco}
+        de_sala = {"--tramos": a.tramos, "--pausa": a.pausa, "--reducir": a.reducir, "--canal": a.canal, "--eco": a.eco or None, "--video": a.video}
+        sobran = [k for k, v in (de_voz if a.perfil == "sala" else de_sala).items() if v is not None]
+        if sobran:
+            salir(f"{', '.join(sobran)} es del perfil {'voz' if a.perfil == 'sala' else 'sala'} (--perfil {'voz' if a.perfil == 'sala' else 'sala'})")
+        if a.perfil == "sala":
+            from . import sala
 
-        voz.limpiar(a.archivo, a.salida, a.transcripcion, a.atenuar, a.hueco)
+            sala.limpiar(a.archivo, a.salida, a.tramos, a.pausa, 10.0 if a.reducir is None else a.reducir, 12.0 if a.atenuar is None else a.atenuar,
+                         a.canal or "auto", a.eco, a.video, a.lufs)
+        else:
+            from . import voz
+
+            voz.limpiar(a.archivo, a.salida, a.transcripcion, 30.0 if a.atenuar is None else a.atenuar, 0.09 if a.hueco is None else a.hueco, a.lufs)
         return
     if a.comando == "analogo":
         from . import analogo
