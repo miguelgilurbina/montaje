@@ -1,0 +1,37 @@
+{
+ "nombre": "La plancha que se talla",
+ "frase": "El papel está en blanco y la imagen se graba sola, con el video andando debajo: primero el contorno, después las líneas una por una, después las que las cruzan. Suena el buril que rasga el cobre y, al quedar entera, la prensa. Cada cinco segundos empieza otra.",
+ "para": [
+  "abrir",
+  "transición",
+  "presentar la marca"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "cobre",
+    "lineas": 116,
+    "relieve": 1.4,
+    "tono": 0.62,
+    "planchas": 12,
+    "tallar": 3.0,
+    "cada": 5.22,
+    "sonido": "buril"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "con un plano que dura menos que `tallar`: se va antes de quedar entero"
+ ]
+}

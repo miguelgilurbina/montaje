@@ -25,7 +25,7 @@ const DE: Record<string, Mundo> = {
   oscilador: 'consola', pliegue: 'consola', contorno: 'consola', tiempo: 'consola', otra: 'consola', orden: 'consola',
   ventana: 'consola',
   desplazar: 'luz', lente: 'luz', color: 'luz', cinetico: 'luz', tablero: 'luz', cristal: 'luz',
-  imprenta: 'papel', placa: 'papel', copia: 'papel', letras: 'papel', escaner: 'papel',
+  imprenta: 'papel', placa: 'papel', copia: 'papel', letras: 'papel', escaner: 'papel', grabado: 'papel',
   radiofoto: 'aire', dial: 'aire', osciloscopio: 'aire', satelite: 'aire', hell: 'aire', cascada: 'aire',
 };
 

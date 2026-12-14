@@ -1,0 +1,39 @@
+{
+ "nombre": "Esgrafiado en oro",
+ "frase": "Al revés del grabado: un fondo de noche y una punta que raspa la luz. Las líneas de oro dibujan sólo lo claro, más gruesas donde más brilla, y la sombra queda sin tocar.",
+ "para": [
+  "presentar la marca",
+  "abrir",
+  "cerrar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "cobre",
+    "lineas": 104,
+    "dibuja": "luz",
+    "tono": 0.08,
+    "relieve": 1.4,
+    "planchas": 8,
+    "tintas": [
+     "#07090d",
+     "#e6b43c"
+    ]
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "con imágenes lavadas, sin sombra de verdad: el oro llena el cuadro y se pierde el dibujo"
+ ]
+}

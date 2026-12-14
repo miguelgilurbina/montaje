@@ -1,0 +1,35 @@
+{
+ "nombre": "Lámina de viaje",
+ "frase": "La imagen grabada en cobre, como las láminas de los libros de viajes del siglo XVI: líneas finas que suben y bajan con la forma, engordan con la sombra y se cruzan en lo oscuro, con el contorno dibujado. Está en su hoja, con el margen limpio y la huella de la plancha en el papel.",
+ "para": [
+  "mostrar el archivo",
+  "abrir",
+  "respirar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "cobre",
+    "lineas": 116,
+    "relieve": 1.4,
+    "tono": 0.62,
+    "margen": 0.055,
+    "planchas": 8
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "con caras chicas o letras menudas: la línea es más gruesa que el rasgo y se pierde"
+ ]
+}

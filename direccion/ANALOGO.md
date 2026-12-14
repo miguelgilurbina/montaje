@@ -336,6 +336,14 @@ cuatro (experimentos 32 a 35):
   verificar].
 - **Antes del cine** (`juguetes.py`): las proporciones y velocidades son [sin verificar].
 
+## El grabado (2026-12-14)
+
+El experimento 48 (`grabado.py`) simula la técnica, no copia láminas de nadie. Lo que la imagen le debe a cada oficio,
+[sin verificar] con una fuente: el buril engorda la línea con la hondura y el ácido la deja de un mismo grueso; la
+xilografía imprime lo que no se sacó; la aguatinta da tonos planos en grano, uno por baño; la plancha de metal deja su
+huella en el papel y la de madera no. Los ángulos de las tallas, los pasos y los umbrales son puntos de partida mirados
+en las hojas. Lo que sí está medido es el temblor: los caminos que se probaron y sus números, en la ficha.
+
 ## Las tablas de color (2026-11-23)
 
 Miguel, después de mirar lo que trae OpenMontage: «y podríamos sacar nosotros algo de ahí pero hacerlo nosotros

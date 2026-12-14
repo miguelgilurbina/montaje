@@ -1,0 +1,36 @@
+{
+ "nombre": "Puntillado",
+ "frase": "La imagen hecha sólo de puntos de tinta índigo, como las láminas de plantas y animales: sueltos en lo claro, apretados en la sombra. Los puntos no se mueven de su lugar: crecen y se achican cuando la imagen pasa por ellos.",
+ "para": [
+  "mostrar el archivo",
+  "respirar",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "picado",
+    "lineas": 150,
+    "tono": 0.62,
+    "planchas": 12,
+    "tintas": [
+     "#f3ead4",
+     "#26396a"
+    ]
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

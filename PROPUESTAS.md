@@ -139,7 +139,7 @@ fotografía de antes (29), la imprenta (30) y la radio (31). Los otros siete sig
 | K3 | **Color** (G2, S3) | LUT escritas desde la paleta: noche americana, película infrarroja, blanqueo saltado, proceso cruzado; e igualar los clips entre sí | **Hecho: experimento 38** (por juzgar; falta igualar los clips). |
 | K4 | **Señal rota digital** (G9) | píxeles ordenados, el JPEG gastado, el escáner que se mueve, el archivo que se lee mal; y la ventana que deja su rastro | **Hecho: experimento 47** (por juzgar). |
 | K5 | **Óptica y aire** | miniatura, la luz del fondo del mar, la sombra de las hojas, la lluvia en el vidrio, la cámara en mano | Nada. |
-| K6 | **Grabado** | el grabado en cobre (como el mapa a lo De Bry de Kaketiana), la xilografía, el aguafuerte, el picado | Nada; el más difícil: que las líneas no tiemblen. |
+| K6 | **Grabado** | el grabado en cobre (como el mapa a lo De Bry de Kaketiana), la xilografía, el aguafuerte, el picado | **Hecho: experimento 48** (por juzgar). |
 | K7 | **Con un modelo** (G10, G11, S5) | el recorte de la persona, la foto en capas con profundidad, las caras | **Descarga con ok** de cada modelo. |
 
 Miguel, el 2026-11-23: «Tu busca más por favor». Lo que se encontró buscando (las fuentes, en el mapa):

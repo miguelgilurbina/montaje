@@ -1,0 +1,38 @@
+{
+ "nombre": "Aguafuerte",
+ "frase": "La punta suelta sobre el barniz: trazos de un mismo grueso que tiemblan como una mano, se juntan en lo oscuro y dejan el blanco abierto, y debajo las manchas de aguatinta en grano. Todo en tinta rúbrica, con el margen de la hoja.",
+ "para": [
+  "mostrar el archivo",
+  "respirar",
+  "cerrar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "acido",
+    "lineas": 104,
+    "tono": 0.6,
+    "margen": 0.05,
+    "planchas": 6,
+    "tintas": [
+     "#f3ead4",
+     "#8f3b26"
+    ]
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "con caras chicas o letras menudas: la línea es más gruesa que el rasgo y se pierde"
+ ]
+}
