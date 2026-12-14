@@ -40,6 +40,7 @@ Y los que no trabajan en la señal sino en la imagen (2026-11-21), en sus módul
 | `sensor` | la cámara digital temprana: el celular, la webcam, la de bolsillo, la MiniDV | `digital.py` |
 | `compresion` | el códec: bloques, lo que no se actualiza, el cuadro clave, los errores que se arrastran | `digital.py` |
 | `consola` | la consola de mezcla de los 90: mosaico, estrobo, multi, pintura, negativo, llave (siempre, a ratos o al pulso) | `consola.py` |
+| `oscilador`, `pliegue`, `contorno` | el sintetizador: la imagen que sale de una onda, la curva de tonos doblada y los bordes (2026-12-14) | `osciladores.py` |
 | `proyector` | la película proyectada en la pared o en la sábana: la mancha de luz, el trapecio, el cuarto oscuro | `proyeccion.py` |
 
 Y uno de señal en su propio módulo: `casetera` (la pausa, rebobinar, el arranque en azul, el entrelazado), en
@@ -83,6 +84,7 @@ mismo resultado, y los pedazos se procesan en paralelo sin que se note la costur
     python montaje.py analogo --cadenas                                     # las cadenas de la galería
     python montaje.py analogo <render de p> --cadena consola-al-pulso --golpes <p>   # lo que va al pulso de su canción
     python montaje.py analogo <video> --cadena vhs-de-la-casa --clavija "cinta.tracking = bajo*0.6"   # la mueve el bajo
+    python montaje.py analogo --sin-material 20 --audio cancion.mp3 --cadena tunel-de-rayos   # imagen sin video: sale de la onda
     python montaje.py analogo <video> --cadena mio.parche                   # la cadena escrita en líneas (parche.py)
 
 La entrada es una ruta (absoluta o dentro de los medios). Sale `<nombre>-<cadena>.mp4` al lado, con el
@@ -96,8 +98,10 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
+import tempfile
 import time
 import zlib
 from collections import deque
@@ -1010,11 +1014,11 @@ def _imagen() -> dict:
     global _IMAGEN
     if _IMAGEN is None:
         from . import (aire, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, imprenta, juguetes, optica,
-                       pelicula, proyeccion, radio, rollo)
+                       osciladores, pelicula, proyeccion, radio, rollo)
 
         _IMAGEN = {}
         for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio,
-                  aire, digital, consola, casetera):
+                  aire, digital, consola, casetera, osciladores):
             _IMAGEN.update(getattr(m, "APARATOS", {}))
             APARATOS.update(getattr(m, "SENAL", {}))
             POR_DEFECTO.update(m.POR_DEFECTO)
@@ -1756,6 +1760,23 @@ def al_pulso(ctx: Contexto, cada: str, dura_golpes: float) -> float | None:
     return u if u < 1 else None
 
 
+def sin_material(carpeta: Path, segundos: float, tamano: str = "1280x720", fps: int = 30, audio: Path | None = None,
+                 desde: float = 0.0) -> Path:
+    """Un video negro que hace de entrada, para una cadena que dibuja sola (los osciladores). Con `audio`, lleva ese
+    tramo de la canción: es lo que suena en la salida y lo que mueve las clavijas."""
+    m = re.fullmatch(r"(\d+)x(\d+)", tamano.strip().lower())
+    if not m or not all(64 <= int(x) <= 3840 for x in m.groups()):
+        salir(f"«{tamano}» no es un tamaño: va ancho por alto, 1280x720")
+    destino = carpeta / "sin-material.mp4"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s={int(m[1]) // 2 * 2}x{int(m[2]) // 2 * 2}:r={fps}:d={segundos:.3f}"]
+    if audio is not None:
+        cmd += ["-ss", f"{desde:.3f}", "-t", f"{segundos:.3f}", "-i", str(audio), "-map", "0:v", "-map", "1:a:0", "-c:a", "aac", "-b:a", "256k"]
+    r = subprocess.run([*cmd, "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(destino)], capture_output=True, text=True)
+    if r.returncode:
+        salir(f"no pude armar la entrada: {r.stderr.strip()[-300:]}")
+    return destino
+
+
 def ruta_entrada(texto: str) -> Path:
     r = Path(texto)
     for candidato in (r, MEDIOS / r):
@@ -2065,6 +2086,23 @@ def listar() -> None:
     print(f"{len(cadenas)} cadenas · aparatos: {', '.join(APARATOS)}")
 
 
+def _con_lo_pedido(a) -> tuple[dict, str]:
+    """La cadena de `--cadena` con los gestos, las clavijas y lo grabado que se pidan encima, y su nombre."""
+    cadena, nombre = resolver_cadena(a.cadena, getattr(a, "gesto", None) or [])
+    if getattr(a, "clavija", None):
+        from . import parche
+
+        for x in a.clavija:
+            cadena = parche.conectar(cadena, x)
+        nombre += "-con-clavijas"
+    if getattr(a, "automatizacion", None):   # los movimientos de las perillas, grabados en la consola
+        datos = json.loads(Path(a.automatizacion).read_text(encoding="utf-8"))
+        pistas = datos.get("automatizacion", []) if isinstance(datos, dict) else datos
+        cadena = {**cadena, "automatizacion": [*cadena.get("automatizacion", []), *pistas]}
+        nombre += "-a-mano"
+    return cadena, nombre
+
+
 def cmd(a) -> None:
     """`python montaje.py analogo …` (ver el encabezado de este archivo)."""
     if a.cadenas:
@@ -2072,6 +2110,16 @@ def cmd(a) -> None:
         return
     if getattr(a, "aparatos", False):   # para la consola del panel: los aparatos con sus perillas
         print(json.dumps({"aparatos": aparatos_json(), "cadenas": cadenas_json()}, ensure_ascii=False))
+        return
+    if getattr(a, "sin_material", None):
+        if not a.cadena:
+            salir("falta --cadena: la que dibuja (barras-que-respiran, tunel-de-rayos, un .parche…)")
+        cadena, nombre = _con_lo_pedido(a)
+        with tempfile.TemporaryDirectory() as tmp:
+            negro = sin_material(Path(tmp), a.sin_material, a.tamano, a.fps, ruta_entrada(a.audio) if a.audio else None, a.desde or 0.0)
+            destino = Path(a.salida) if a.salida else MEDIOS / "sintetizador" / f"{nombre}.mp4"
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            procesar(negro, destino, cadena, hilos=a.hilos, musica=musica_de(a.golpes) if a.golpes else None)
         return
     if not a.entrada:
         salir("falta la entrada: un video o una foto (o --cadenas para ver las cadenas de la galería)")
@@ -2092,18 +2140,7 @@ def cmd(a) -> None:
         return
     if not a.cadena:
         salir("falta --cadena (un estilo de la galería, o la cadena en JSON) o --comparar")
-    cadena, nombre = resolver_cadena(a.cadena, getattr(a, "gesto", None) or [])
-    if getattr(a, "clavija", None):
-        from . import parche
-
-        for x in a.clavija:
-            cadena = parche.conectar(cadena, x)
-        nombre += "-con-clavijas"
-    if getattr(a, "automatizacion", None):   # los movimientos de las perillas, grabados en la consola
-        datos = json.loads(Path(a.automatizacion).read_text(encoding="utf-8"))
-        pistas = datos.get("automatizacion", []) if isinstance(datos, dict) else datos
-        cadena = {**cadena, "automatizacion": [*cadena.get("automatizacion", []), *pistas]}
-        nombre += "-a-mano"
+    cadena, nombre = _con_lo_pedido(a)
     destino = Path(a.salida) if a.salida else entrada.with_name(f"{entrada.stem}-{nombre}.mp4")
     if destino.resolve() == entrada:
         salir("la salida no puede pisar la entrada")

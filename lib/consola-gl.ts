@@ -34,6 +34,18 @@ float ruidoSuave(float t, float s) { float a = floor(t), f = fract(t); return mi
 `;
 
 // Cada aparato: su fragment shader (sin cabecera) y qué perillas son números (el resto se pasa como índice de opción).
+// Lo que entra sin su detalle fino (`suave` en py/montaje/osciladores.py): un disco de muestras, más abierto cuanto más suave.
+const SUAVIZAR = `
+vec3 suavizada(vec2 uv, float suave) {
+  vec3 s = texture(uImg, uv).rgb;
+  float r = suave / 22.0;
+  for (int k = 1; k < 28; k++) {
+    float a = float(k) * 2.39996, d = r * sqrt(float(k) / 27.0);
+    s += texture(uImg, uv + d * vec2(cos(a) * uRes.y / uRes.x, sin(a))).rgb;
+  }
+  return s / 28.0;
+}`;
+
 type Def = {frag: string; opciones?: Record<string, string[]>; memoria?: boolean};
 
 export const VIVOS: Record<string, Def> = {
@@ -443,6 +455,83 @@ void main() {
     frag: `
 uniform float u_cantidad;
 void main() { color = vec4(mix(texture(uOrig, vUv).rgb, texture(uImg, vUv).rgb, u_cantidad), 1.0); }`,
+  },
+  // Los osciladores (py/montaje/osciladores.py): una onda dibujada en el cuadro, que lo que entra puede torcer. Las
+  // mismas fórmulas que el motor, menos las nubes (allá los ángulos salen de la semilla).
+  oscilador: {
+    opciones: {forma: ['lineas', 'circulos', 'rombos', 'rayos', 'nubes'], entra: ['sola', 'suma', 'producto', 'diferencia', 'corte', 'llave']},
+    frag: `
+uniform float u_forma, u_cantidad, u_giro, u_avance, u_fase, u_mueve, u_suave, u_x, u_y, u_entra, u_umbral, u_mezcla;
+const float VUELTA = 6.2831853;
+${SUAVIZAR}
+float nubes(vec2 p, float t) {
+  float s = 0.0;
+  for (int capa = 0; capa < 3; capa++) {
+    float f = u_cantidad * 0.5 * exp2(float(capa)), g = exp2(-float(capa));
+    for (int k = 0; k < 5; k++) {
+      float a = VUELTA * hash(vec2(float(capa) * 7.0 + 1.0, float(k))), fase = VUELTA * hash(vec2(float(k) + 3.0, float(capa) * 5.0));
+      float u = cos(a) * p.x + sin(a) * p.y, v = -sin(a) * p.x + cos(a) * p.y;
+      s += g / 5.0 * sin(VUELTA * (f * u + 0.4 * sin(VUELTA * 0.6 * f * v + fase) + t * (0.3 + 0.15 * float(k))) + fase);
+    }
+  }
+  return (s + 1.2) * 0.9;
+}
+void main() {
+  vec3 img = texture(uImg, vUv).rgb;
+  float asp = uRes.x / uRes.y, luz = luma(img), camina = u_avance * uT + u_fase;
+  vec2 p = vec2((vUv.x - u_x) * asp, 1.0 - vUv.y - u_y);
+  float u;
+  if (u_forma > 3.5) u = nubes(p, camina);
+  else {
+    float a = radians(u_giro);
+    p = vec2(cos(a) * p.x + sin(a) * p.y, -sin(a) * p.x + cos(a) * p.y);
+    if (u_forma < 0.5) u = p.y * u_cantidad;
+    else if (u_forma < 1.5) u = length(p) * u_cantidad;
+    else if (u_forma < 2.5) u = (abs(p.x) + abs(p.y)) * u_cantidad;
+    else u = atan(p.y, p.x) / VUELTA * max(1.0, floor(u_cantidad + 0.5));
+    u -= camina;
+  }
+  float mueve = abs(u_mueve) < 0.001 ? 0.0 : u_mueve * 4.0 * (u_suave > 0.02 ? luma(suavizada(vUv, u_suave)) : luz);
+  float onda = 0.5 + 0.5 * sin(VUELTA * (u + mueve));
+  vec3 sale;
+  if (u_entra < 0.5) sale = vec3(onda);
+  else if (u_entra < 1.5) sale = 1.0 - (1.0 - img) * (1.0 - onda * 0.8);
+  else if (u_entra < 2.5) sale = img * onda;
+  else if (u_entra < 3.5) sale = abs(img - onda);
+  else if (u_entra < 4.5) sale = vec3(clamp((luz - onda * 0.92 - 0.04) * 10.0 + 0.5, 0.0, 1.0));
+  else sale = mix(img, vec3(onda), clamp((u_umbral - luz) * 12.0 + 0.5, 0.0, 1.0));
+  color = vec4(mix(img, sale, u_mezcla), 1.0);
+}`,
+  },
+  // El pliegue: la curva de tonos doblada, por la luz o canal por canal.
+  pliegue: {
+    opciones: {por: ['luz', 'canal']},
+    frag: `
+uniform float u_dobleces, u_corrimiento, u_por, u_suave, u_mezcla;
+${SUAVIZAR}
+void main() {
+  vec3 img = texture(uImg, vUv).rgb;
+  vec3 b = u_suave > 0.02 ? suavizada(vUv, u_suave) : img;
+  vec3 x = (u_por < 0.5 ? vec3(luma(b)) : b) * 0.999;
+  color = vec4(mix(img, 1.0 - abs(fract((x * (1.0 + u_dobleces) + 2.0 * u_corrimiento) * 0.5) * 2.0 - 1.0), u_mezcla), 1.0);
+}`,
+  },
+  // El contorno: lo que cambia de un punto al de al lado, con el color de donde está.
+  contorno: {
+    frag: `
+uniform float u_fuerza, u_grosor, u_fondo, u_mezcla;
+void main() {
+  vec3 img = texture(uImg, vUv).rgb;
+  vec2 d = vec2(u_grosor * 1.4 / 720.0) * vec2(uRes.y / uRes.x, 1.0);
+  vec3 gx = texture(uImg, vUv + vec2(d.x, 0.0)).rgb - texture(uImg, vUv - vec2(d.x, 0.0)).rgb;
+  vec3 gy = texture(uImg, vUv + vec2(0.0, d.y)).rgb - texture(uImg, vUv - vec2(0.0, d.y)).rgb;
+  vec3 g = gx * gx + gy * gy;
+  float borde = sqrt(max(g.r, max(g.g, g.b))) * 2.5 * u_fuerza;
+  float m = max(img.r, max(img.g, img.b));
+  vec3 tinte = m > 0.02 ? img / m : vec3(1.0);
+  vec3 sale = clamp(borde, 0.0, 1.0) * (0.45 + 0.55 * tinte) + u_fondo * img;
+  color = vec4(clamp(mix(img, sale, u_mezcla), 0.0, 1.0), 1.0);
+}`,
   },
   // El imán junto al tubo: la imagen se tuerce alrededor de un punto que se pasea.
   iman: {
