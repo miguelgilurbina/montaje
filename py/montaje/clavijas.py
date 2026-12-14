@@ -60,11 +60,12 @@ CON_AUDIO = tuple(BANDAS)
 CON_GOLPES = ("golpe", "compas")
 PASO_AUDIO = 0.01   # s: cada cuánto se sabe cuánto suena
 #: Las perillas con las que un aparato cuenta el tiempo (cada cuántos cuadros, cuánto dura, a qué velocidad): si se
-#: movieran solas, la cuenta daría saltos.
+#: movieran solas, la cuenta daría saltos. (Las últimas tres no son de tiempo: son la grilla de un calado o el tamaño de
+#: un grano, y moverlas redibuja la hoja entera.)
 DE_RITMO = {"cuadros", "gop", "busqueda", "cada", "celdas", "memoria", "por_minuto", "dura", "dura_golpes", "pausa", "pausa_dura",
             "rebobinar", "rebobinar_dura", "inicio", "quema", "quema_dura", "corrido", "corrido_dura", "cambio", "empalme", "cola",
             "ciclo", "intervalo", "poses", "revelado", "historia", "retardo_ms", "irregular", "velocidad", "rodar", "deriva",
-            "sintonizar", "frecuencia", "quemado", "avance"}
+            "sintonizar", "frecuencia", "quemado", "avance", "hoja", "pinta", "fecula", "calado", "banderas"}
 
 
 def leer_fuente(texto: str) -> tuple[str, tuple]:
