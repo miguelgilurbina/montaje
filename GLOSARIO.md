@@ -126,6 +126,10 @@ controla. Si dices la palabra, ya sé qué perilla mover.
 | **Perfil de ruido** | noise print, noise profile | Cómo suena el lugar cuando nadie habla. Se aprende de una pausa y se resta de toda la grabación. | `limpiar-voz --perfil sala`, `--pausa` |
 | **Ruido musical** | musical noise | Las campanitas que deja una reducción de ruido torpe: puntos sueltos que sobrevivieron. | `sala.reducir_ruido` |
 | **Cola de la sala** | reverb tail | Lo que el lugar sigue sonando cuando la voz ya se calló. Con mucha, la voz suena lejos. | `--eco` |
+| **Clavija** | patch, modulation | Lo que conecta una señal con una perilla para que la mueva: el bajo con el tracking. | `clavijas`, `--clavija` |
+| **Parche** | patch | La cadena entera escrita: los aparatos, sus perillas y lo que las mueve. | `montaje.py parche`, `.parche` |
+| **Vaivén** | LFO | Una onda lenta que va y viene y no se oye: sólo mueve. | `lento`, `vaiven(8)` |
+| **Envolvente** | envelope follower | Cuánto suena algo en cada momento, como la aguja de un medidor. | `bajo`, `volumen` |
 | **Firma sonora** | sonic logo, mnemonic | Un motivo corto que identifica a la marca. | por hacer |
 
 **Harness** (arnés) es el nombre que Miguel le dio al conjunto: el repo `montaje`

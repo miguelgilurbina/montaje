@@ -1,0 +1,54 @@
+{
+ "nombre": "El relieve que canta",
+ "frase": "La imagen hecha de líneas que se levantan con el bajo, en las tintas de Curiana: el barrido de Rutt y Etra, tocado por la canción.",
+ "para": [
+  "presentar la marca",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "relieve",
+    "lineas": 72,
+    "altura": 12.0,
+    "clavijas": {
+     "altura": {
+      "bajo": 0.75
+     },
+     "brillo": {
+      "golpe": 0.4
+     }
+    },
+    "brillo": 1.2
+   },
+   {
+    "aparato": "colorizador",
+    "tintas": [
+     "#07090d",
+     "#26396a",
+     "#c36712",
+     "#e6b43c",
+     "#f3ead4"
+    ],
+    "mezcla": 1.0
+   },
+   {
+    "aparato": "pantalla",
+    "lineas": 0.4
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "43-las-clavijas"
+ ],
+ "evitar": [
+  "sin música de fondo o con el video mudo: lo mueve la canción",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

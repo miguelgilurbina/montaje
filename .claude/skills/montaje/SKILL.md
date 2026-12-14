@@ -362,6 +362,14 @@ a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual)
   **Una canción va con `--cancion`**: sin eso, el filtro de voz toma el canto con instrumentos
   por ruido (en la Añoranza dejaba 4 palabras de 136). El `.srt` sale en líneas cortas, las de
   los rótulos, y es el que se corrige a mano.
+- **Las clavijas** (experimento 43; `py/montaje/clavijas.py`): cualquier perilla de número de la mesa se puede mover
+  sola. `--clavija "cinta.tracking = bajo*0.6"` la conecta encima de cualquier `--cadena`; también `golpe`, `golpe(2)`,
+  `compas`, `medio`, `agudo`, `volumen`, `lento`, `rapido`, `vaiven(8, triangulo)`, `azar(2)`, `brillo`, `tramo`. El
+  número es cuánto de su recorrido. Con `cruce.cantidad = golpe(2)*1.2` al final, la cadena entera entra y sale en el
+  golpe. Los golpes salen de `--golpes <p>` o del audio del video.
+- **El parche** (`py/montaje/parche.py`): `python montaje.py parche <estilo>` escribe una cadena en líneas
+  (`tracking = 0.1 + bajo*0.6`); `--cadena mio.parche` la usa. Para proponerle una cadena a Miguel o comparar dos,
+  escribirla así: se lee mejor que el JSON y la puede pegar en la consola.
 - **`limpiar-voz <archivo>`** tiene dos perfiles. **`voz`** (el de siempre): una voz en off grabada de cerca; pide la
   transcripción. **`--perfil sala`**: una charla o una entrevista grabada de lejos, con ruido y gente alrededor
   (`py/montaje/sala.py`; ficha 42). Acepta un video y `--tramos` (`8:36.8-8:55.7,9:32.3-9:37.3`), no pide transcripción,

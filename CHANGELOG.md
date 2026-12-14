@@ -13,6 +13,16 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 
 ## Por publicar
 
+### Las clavijas y el parche
+
+- Cualquier perilla de número de la mesa se puede mover sola: con el bajo, el golpe, las voces, un vaivén, el azar o la
+  luz del cuadro (`--clavija "cinta.tracking = bajo*0.6"`, o `clavijas` dentro de cada aparato). En la consola, un
+  agujero debajo de cada perilla, con la vista previa al compás de la fuente.
+- `parche`: una cadena escrita en líneas que se leen, de ida y de vuelta (`python montaje.py parche <estilo>`,
+  `--cadena mio.parche`, y un panel en la consola).
+- Siete estilos que se mueven con la canción, para juzgar.
+- Arreglado: lo grabado a mano en la consola que subía una realimentación podía dejar una costura entre pedazos.
+
 ### La voz grabada en una sala
 
 - `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,

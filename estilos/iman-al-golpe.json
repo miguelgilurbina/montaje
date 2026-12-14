@@ -1,0 +1,48 @@
+{
+ "nombre": "El imán al golpe",
+ "frase": "Cada dos golpes alguien acerca un imán al televisor: la imagen se tuerce y se tiñe, y vuelve a su lugar antes del siguiente.",
+ "para": [
+  "presentar la marca",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "iman",
+    "fuerza": 0.1,
+    "clavijas": {
+     "fuerza": {
+      "golpe(2)": 0.6
+     },
+     "ondas": {
+      "bajo": 0.35
+     }
+    },
+    "radio": 0.4,
+    "ondas": 0.0
+   },
+   {
+    "aparato": "pantalla",
+    "convergencia": 0.6,
+    "clavijas": {
+     "convergencia": {
+      "golpe(2)": 0.5
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "43-las-clavijas"
+ ],
+ "evitar": [
+  "sin música de fondo o con el video mudo: lo mueve la canción",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}
