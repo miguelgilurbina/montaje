@@ -71,6 +71,17 @@ def test_lo_que_no_se_entiende_se_dice_con_su_linea(linea, dice):
         P.leer("# título\n" + linea, MUSICA, 8.0)
 
 
+@pytest.mark.parametrize("estilo, aparato", [("la-ventana-que-no-responde", "ventana"), ("el-escaner-que-se-mueve", "escaner"), ("pixeles-ordenados", "orden")])
+def test_un_efecto_por_momentos_tiene_el_suyo_al_empezar(estilo, aparato):
+    from montaje import averia
+
+    c = P.leer(f"31 - 35 {estilo}", None, 60.0)[0]["cadena"]
+    pasos, _, semilla = A.preparar(c)
+    n = next(k for k, (nombre, _) in enumerate(pasos) if nombre == aparato)
+    momentos = averia.momentos_en(semilla * 100 + n, aparato, 31.0, 35.0, pasos[n][1]["cada"], pasos[n][1]["dura"])
+    assert any(31.0 - 0.06 <= a < 31.3 for a, _ in momentos), momentos
+
+
 def test_sin_cancion_lo_dice():
     with pytest.raises(ValueError, match="golpes de la canción"):
         P.leer(f"fuerte {VHS}", None, 8.0)

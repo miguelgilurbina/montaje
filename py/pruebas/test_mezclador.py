@@ -106,3 +106,6 @@ def test_lo_que_falta_se_dice(tmp_path):
     assert "no encuentro" in A.errores([{"aparato": "otra", "archivo": "no-existe.mp4"}])[0]
     c = Z.con_archivo({"aparatos": [{"aparato": "cinta"}, {"aparato": "otra"}, {"aparato": "otra", "archivo": "x.mp4"}]}, "b.mp4")
     assert [a.get("archivo") for a in c["aparatos"]] == [None, "b.mp4", "x.mp4"]
+    # El `desde` de un estilo es para mezclarse consigo mismo: con otro video, se empieza por su principio.
+    c = Z.con_archivo({"aparatos": [{"aparato": "otra", "desde": 10.5}]}, "b.mp4")
+    assert c["aparatos"][0]["desde"] == 0.0

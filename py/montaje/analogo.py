@@ -2136,7 +2136,7 @@ def _con_lo_pedido(a) -> tuple[dict, str]:
 
         if not any(x.get("aparato") == "otra" for x in cadena["aparatos"]):
             salir(f"«{nombre}» no mezcla dos videos: --otra es para una cadena con el aparato `otra`")
-        cadena = mezclador.con_archivo(cadena, str(ruta_entrada(a.otra)))
+        cadena = mezclador.con_archivo(cadena, str(ruta_entrada(a.otra)), getattr(a, "otra_desde", 0.0))
     if getattr(a, "clavija", None):
         from . import parche
 

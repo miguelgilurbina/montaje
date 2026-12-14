@@ -227,7 +227,8 @@ def otra(img: np.ndarray, p: dict, ctx) -> np.ndarray:
 APARATOS = {"otra": otra}
 
 
-def con_archivo(cadena: dict, archivo: str) -> dict:
-    """La cadena con ese video en cada `otra` que no diga el suyo (`--otra`)."""
-    aparatos = [{**a, "archivo": archivo} if a.get("aparato") == "otra" and not a.get("archivo") else a for a in cadena["aparatos"]]
+def con_archivo(cadena: dict, archivo: str, desde: float = 0.0) -> dict:
+    """La cadena con ese video en cada `otra` que no diga el suyo (`--otra`), desde su segundo `desde`. El `desde` de la
+    cadena no cuenta aquí: decía cuánto más adelante iba el mismo video consigo mismo."""
+    aparatos = [{**a, "archivo": archivo, "desde": desde} if a.get("aparato") == "otra" and not a.get("archivo") else a for a in cadena["aparatos"]]
     return {**cadena, "aparatos": aparatos}

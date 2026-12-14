@@ -33,6 +33,9 @@ por coma se turnan.
 `fundido X` al final de una línea es cuánto tarda en entrar y salir, en segundos; `fundido = X`, el de todas las que no lo
 dicen (0: corte). Entra antes de su comienzo y sale después de su fin, así dos seguidas se cruzan.
 
+Una cadena que actúa por momentos (los pixeles que se ordenan, el escáner, la ventana que se cuelga) tiene el suyo justo al
+empezar su tramo: se le busca la semilla que lo hace caer ahí.
+
 Todo se procesa de una sola pasada desde el video original: ninguna cadena pasa por encima de otra ni se recomprime.
 """
 
@@ -183,7 +186,7 @@ def leer(texto: str, musica: dict | None, fin: float, carpeta: Path | None = Non
             if not suyos:
                 continue
             try:
-                capas.append({"nombre": nombre, "cadena": None if nombre == LIMPIO else _cadena(nombre, carpeta), "ventanas": suyos,
+                capas.append({"nombre": nombre, "cadena": None if nombre == LIMPIO else al_empezar(_cadena(nombre, carpeta), suyos), "ventanas": suyos,
                               "fundido": propio, "linea": n})
             except SystemExit as err:
                 mal.append(f"línea {n}: {str(err).removeprefix('montaje: ')}")
@@ -203,6 +206,29 @@ def _cadena(nombre: str, carpeta: Path | None) -> dict:
     cadena, _ = A.resolver_cadena(nombre)
     A.preparar(cadena)
     return cadena
+
+
+def al_empezar(cadena: dict, ventanas: list[tuple[float, float]]) -> dict:
+    """La misma cadena con la semilla que pone su momento al comienzo de cada tramo (o lo más cerca que se pueda, si son
+    varios). Los momentos salen de la semilla y del segundo: en un tramo de tres segundos podía tocar sólo descanso."""
+    from . import averia
+
+    pasos, _, propia = A.preparar(cadena)
+    suyos = [(n, nombre, p) for n, (nombre, p) in enumerate(pasos) if nombre in averia.APARATOS and "cada" in p and "dura" in p]
+    if not suyos:
+        return cadena
+    n, nombre, p = suyos[0]
+
+    def espera(semilla: int) -> float:
+        """Cuánto tarda en empezar el momento desde que se abre cada tramo (el tramo entero, si no hay ninguno)."""
+        total = 0.0
+        for a, b in ventanas:
+            inicios = [i for i, _ in averia.momentos_en(semilla * 100 + n, nombre, a, b, p["cada"], p["dura"]) if i >= a - 0.05]
+            total += min(min(inicios) - a, b - a) if inicios else b - a
+        return total
+
+    mejor = min([propia, *range(1, 400)], key=lambda s: (round(espera(s), 2), s != propia))
+    return {**cadena, "semilla": mejor}
 
 
 def arriba_en(capas: list[dict], t: float) -> str:
@@ -313,7 +339,7 @@ def cmd(a) -> None:
         from . import mezclador
 
         otra = str(A.ruta_entrada(a.otra))
-        capas = [{**c, "cadena": mezclador.con_archivo(c["cadena"], otra) if c["cadena"] else None} for c in capas]
+        capas = [{**c, "cadena": mezclador.con_archivo(c["cadena"], otra, a.otra_desde) if c["cadena"] else None} for c in capas]
     tramos = resumen(capas, fin)
     limpio = sum(b - x for x, b, que in tramos if que == LIMPIO)
     for x, b, que in tramos:
