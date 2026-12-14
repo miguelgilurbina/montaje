@@ -575,7 +575,10 @@ def main() -> None:
                                    "(cámara, cinta VHS, antena, TBC, colorizador, imán, relieve Rutt/Etra, realimentación, televisor de tubo). "
                                    "Ver py/montaje/analogo.py y direccion/ANALOGO.md")
     s.add_argument("entrada", nargs="?", help="el video o la foto (ruta absoluta o dentro de los medios)")
-    s.add_argument("--cadena", help="un estilo de la galería con `comando: analogo`, o la cadena en JSON")
+    s.add_argument("--cadena", help="un estilo de la galería con `comando: analogo`, una receta, un archivo .parche, o la cadena en JSON")
+    s.add_argument("--clavija", action="append", metavar="TEXTO",
+                   help="lo que mueve una perilla por su cuenta, encima de la cadena: \"cinta.tracking = bajo*0.6\"; se repite "
+                        "(qué puede mover: py/montaje/clavijas.py)")
     s.add_argument("--gesto", action="append", metavar="ID",
                    help="un gesto de la galería encima de la cadena (la pausa del VHS, el estrobo de la consola…); se repite")
     s.add_argument("--salida", help="dónde dejarla (por defecto, <entrada>-<cadena>.mp4 al lado)")
@@ -592,12 +595,22 @@ def main() -> None:
     s.add_argument("--recorrido", help="cadenas separadas por coma: un video con cada una sobre el mismo tramo "
                                        "(desde --desde, --segundos cada una), con su nombre; primero, tal cual")
     s.add_argument("--cadenas", action="store_true", help="lista las cadenas de la galería")
+    s.add_argument("--oir", action="store_true", help="lo que suena en la entrada (las bandas y los golpes), en JSON (lo lee la consola)")
     s.add_argument("--aparatos", action="store_true", help="los aparatos de la mesa con sus perillas, en JSON (lo lee la consola)")
     s.add_argument("--automatizacion", metavar="ARCHIVO",
                    help="los movimientos de las perillas (JSON: una lista de pistas {paso, perilla, puntos}, o un objeto con "
                         "`automatizacion`), grabados en la consola del panel")
     s.add_argument("--golpes", default=None, metavar="PROYECTO",
                    help="los golpes de la canción de ese proyecto, para lo que va al pulso (la consola `al pulso`)")
+
+    s = sub.add_parser("parche", help="una cadena de la mesa escrita en líneas que se leen (aparato, perilla = valor + bajo*0.6), y de vuelta",
+                       description="una cadena de la mesa escrita como parche: un aparato, y debajo sus perillas con lo que las mueve. Lee un estilo, "
+                                   "una receta, un archivo .parche o una cadena JSON (ver py/montaje/parche.py)")
+    s.add_argument("cadena", help="un estilo, una receta, un archivo .parche, la cadena en JSON, o - para leerla de la entrada estándar")
+    s.add_argument("--gesto", action="append", metavar="ID", help="un gesto de la galería encima; se repite")
+    s.add_argument("--clavija", action="append", metavar="TEXTO", help="una clavija más: \"cinta.tracking = bajo*0.6\"; se repite")
+    s.add_argument("--json", action="store_true", help="la cadena en JSON, en vez del parche")
+    s.add_argument("--salida", help="escribirlo a un archivo")
 
     s = sub.add_parser("color", help="las tablas de color (LUT) de la mesa: listarlas o escribirlas a .cube para otro editor",
                        description="las tablas de color (LUT 3D) del aparato `color` de la mesa (ver py/montaje/etalonaje.py)")
@@ -643,6 +656,11 @@ def main() -> None:
             from . import voz
 
             voz.limpiar(a.archivo, a.salida, a.transcripcion, 30.0 if a.atenuar is None else a.atenuar, 0.09 if a.hueco is None else a.hueco, a.lufs)
+        return
+    if a.comando == "parche":
+        from . import parche
+
+        parche.cmd(a)
         return
     if a.comando == "analogo":
         from . import analogo

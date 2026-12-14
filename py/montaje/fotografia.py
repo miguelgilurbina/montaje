@@ -143,6 +143,10 @@ def _borde_irregular(h: int, w: int, semilla: int, nombre: str, ancho: float, ta
     """1 adentro y 0 afuera de un rectángulo de bordes irregulares (`ancho`: el margen, en fracción del alto)."""
     clave = ("borde", h, w, semilla, nombre, round(ancho, 3), round(tam, 2), irregular)
     if clave not in _CACHE:
+        # Una clavija puede mover el margen en cada cuadro: que no se junten los bordes de todo el video.
+        viejos = [k for k in _CACHE if k[0] == "borde"]
+        for k in viejos[: max(0, len(viejos) - 7)]:
+            del _CACHE[k]
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         hasta_borde = np.minimum(np.minimum(yy, h - 1 - yy), np.minimum(xx, w - 1 - xx)) / h
         ruido = _lento(h, w, semilla, nombre + "-r", tam)
