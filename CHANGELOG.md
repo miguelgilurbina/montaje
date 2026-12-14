@@ -30,6 +30,15 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - `--sin-material`: un video hecho de la nada, con `--audio` para que una canción lo mueva.
 - Nueve estilos, cuatro de ellos sin video de entrada.
 
+### Óptica y aire
+
+- Seis aparatos que no cambian con qué se filmó, sino dónde y cuándo pasa lo que se ve: `lluvia` (gotas que son lentes,
+  que corren y dejan su camino en el vaho), `sombra` (hojas, palma, persiana o ventana, y los faros de un carro que pasa),
+  `buceo` (el fondo del mar), `haz` (la luz con polvo), `maqueta` (el foco de miniatura) y `mano` (la cámara llevada por
+  una persona, que también le da vida a una foto).
+- Con su sonido: la lluvia, el follaje con la misma ráfaga, el carro que pasa y la canción oída desde abajo del agua.
+- Ocho estilos, para juzgar.
+
 ### La voz grabada en una sala
 
 - `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,

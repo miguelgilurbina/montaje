@@ -251,3 +251,18 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | golpe congelado | freeze frame | la imagen quieta en el golpe | `pulso.congelar_golpe` |
 | tartamudeo | stutter edit | el pedacito del golpe repetido | `pulso.tartamudeo` |
 | paso de cuadro | step printing, frame step | cada cuadro dura dos: el movimiento a saltos | `pulso.paso_de_cuadro` |
+
+## Óptica y aire (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| redondeles de sol | sun dapples, pinhole images | bajo un árbol cada hueco entre las hojas proyecta la imagen del sol: un círculo, aunque el hueco no lo sea | `sombra.de` (`hojas`) |
+| sombra recortada | gobo, cucoloris | algo puesto delante de una luz para que su sombra caiga en la escena: una persiana, una rama | `sombra.de` |
+| penumbra | penumbra | el borde blando de una sombra; más blando cuanto más lejos está lo que la hace | `sombra`, `haz` |
+| redes de luz | caustics | los hilos claros que bailan en el fondo del agua: las olas juntan la luz como lentes | `buceo.redes` |
+| haz con polvo | volumetric light, light shaft | la luz que se ve en el aire porque hay polvo o humo que la atrapa | `haz` |
+| vaho | condensation | el vidrio empañado; la gota que corre lo limpia | `lluvia.vaho` |
+| foco de maqueta | tilt-shift, miniature faking | una franja nítida y el resto borroso: el ojo entiende que está mirando algo chico y de cerca | `maqueta` |
+| desenfoque de lente | bokeh | fuera de foco, cada punto de luz se abre en un redondel, no en una mancha | `maqueta.foco`, `lluvia.foco` |
+| cámara en mano | handheld | la cámara sin trípode: el pulso, la respiración y el paso de quien la lleva | `mano` |
+| barrido de movimiento | motion blur, shutter angle | lo que se corre mientras el obturador está abierto sale estirado | `mano.obturador` |

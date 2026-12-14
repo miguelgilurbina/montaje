@@ -1,0 +1,38 @@
+{
+ "nombre": "La cámara en mano",
+ "frase": "Alguien lleva la cámara y camina: el pulso, el paso y el barrido de cada movimiento. A ratos se afirma y a ratos le tiembla. Una foto fija deja de parecer foto.",
+ "para": [
+  "mostrar el archivo",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "mano",
+    "pulso": 1.5,
+    "paso": 0.7,
+    "cadencia": 1.7,
+    "clavijas": {
+     "pulso": {
+      "vaiven(9)": 0.2
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "un clip que ya tiembla: se suman los dos",
+  "debajo de un texto fijo: el texto parece flotar",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "para que sacuda con la canción, `--clavija \"mano.sacudida = compas*0.14\"`: sin música no hay con qué"
+ ]
+}
