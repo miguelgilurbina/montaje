@@ -11,6 +11,17 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
   (`v0.1.0-alfa`) y su entrada en esta página.
 - Lo que entra a `main` y todavía no tiene versión se anota en «Por publicar», arriba de todo.
 
+## Por publicar
+
+### La voz grabada en una sala
+
+- `limpiar-voz --perfil sala`: para una charla o una entrevista grabada de lejos. Elige el mejor micrófono del celular,
+  quita el ruido también debajo de la voz (lo aprende de una pausa de la misma grabación) y baja las pausas sin dejarlas
+  mudas. Acepta un video o una lista de tramos, devuelve el video con la imagen sin recodificar, informa qué cambió y
+  deja la versión sin limpiar a la misma sonoridad, para comparar.
+- `--eco`, optativo: baja la cola de la sala en grabaciones con dos micrófonos, sin modelo ni descarga.
+- `--lufs` en los dos perfiles. El perfil de siempre (`voz`) suena igual que antes.
+
 ## 0.1.0-alfa · por publicar
 
 La primera versión que se anuncia. Se probó en Windows 11 con Node 22, Python 3.13 y ffmpeg 8; macOS y Linux, sin

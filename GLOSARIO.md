@@ -123,6 +123,9 @@ controla. Si dices la palabra, ya sé qué perilla mover.
 | **Masterización** | mastering | El último ajuste de volumen para entregar: cuánto suena en total y hasta dónde llegan los picos. | `paquete` |
 | **LUFS** | loudness units | Cómo de fuerte se percibe un audio entero. Las redes nivelan alrededor de −14. | `lufs` en publicacion.json |
 | **Pico real** | true peak (dBTP) | El punto más alto de la onda; sobre 0 se rompe. Se deja en −1 por seguridad. | `pico` en publicacion.json |
+| **Perfil de ruido** | noise print, noise profile | Cómo suena el lugar cuando nadie habla. Se aprende de una pausa y se resta de toda la grabación. | `limpiar-voz --perfil sala`, `--pausa` |
+| **Ruido musical** | musical noise | Las campanitas que deja una reducción de ruido torpe: puntos sueltos que sobrevivieron. | `sala.reducir_ruido` |
+| **Cola de la sala** | reverb tail | Lo que el lugar sigue sonando cuando la voz ya se calló. Con mucha, la voz suena lejos. | `--eco` |
 | **Firma sonora** | sonic logo, mnemonic | Un motivo corto que identifica a la marca. | por hacer |
 
 **Harness** (arnés) es el nombre que Miguel le dio al conjunto: el repo `montaje`

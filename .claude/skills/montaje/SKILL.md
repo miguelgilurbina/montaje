@@ -362,6 +362,17 @@ a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual)
   **Una canción va con `--cancion`**: sin eso, el filtro de voz toma el canto con instrumentos
   por ruido (en la Añoranza dejaba 4 palabras de 136). El `.srt` sale en líneas cortas, las de
   los rótulos, y es el que se corrige a mano.
+- **`limpiar-voz <archivo>`** tiene dos perfiles. **`voz`** (el de siempre): una voz en off grabada de cerca; pide la
+  transcripción. **`--perfil sala`**: una charla o una entrevista grabada de lejos, con ruido y gente alrededor
+  (`py/montaje/sala.py`; ficha 42). Acepta un video y `--tramos` (`8:36.8-8:55.7,9:32.3-9:37.3`), no pide transcripción,
+  deja `-sala.wav` y `-sala-antes.wav` a la misma sonoridad, y con `--video` devuelve el video con la imagen sin
+  recodificar (con tramos, `--video clip.mp4`: el clip ya cortado). Para redes, `--lufs -14`.
+  - Leer el informe: **«sonidos suaves que bajaron más de 3 dB»** es la medida que importa; el cambio por bandas es un
+    promedio que mandan las vocales y no ve una consonante comida.
+  - Si cada canal es una persona (dos micrófonos de solapa), `--canal mezcla`: por defecto se queda con uno.
+  - Una tos, un aplauso o alguien que habla al lado no son ruido parejo: no los quita.
+  - `--eco` sólo sirve donde la cola de la sala es larga y hay dos micrófonos. Claude no oye: las dos versiones van a
+    quien dirige.
 - **La letra en pantalla:** `{"tipo": "rotulos", "transcripcion": "transcripciones/<nombre>.srt"}`
   lee las líneas del `.srt` (corregido o no) y el segundo de cada palabra del `.json` hermano. El
   texto no se copia al proyecto ni lo escribe Claude: va del archivo al video. Sí queda dentro del

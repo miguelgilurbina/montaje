@@ -54,6 +54,7 @@ haría distinto, como propuestas:
 | D3 | **Las mezclas viejas se borran.** Cada mezcla lleva su huella y ninguna se borraba: en una semana se juntaron 19 de cinco minutos (1,8 GB). `planificar` debería dejar sólo la mezcla y los derivados que el timeline usa; Remotion, además, deja una carpeta de temporales por render en `%TEMP%`. | El disco no se llena con versiones que nadie va a abrir. | Nada. |
 | D4 | **El final, probado el primer día.** El render final se cayó dos veces al terminar: buscaba un catálogo de clips que el modo no tiene, y dos planos del mismo video 4K que se cruzaban pasaron la espera del compositor. Ya arreglado (los planos de video usan sólo su tramo, del tamaño que pide su encuadre); la lección es renderizar en calidad final el tramo más pesado apenas esté armado. | Las sorpresas salen al principio y no la noche de la entrega. | Nada. |
 | D5 | **Los subtítulos a quien habla, antes del render.** `planificar` ya escribe el `.srt`: mandarlo a revisar apenas está la voz, porque una palabra dudosa termina incrustada. | Los subtítulos los corrige quien sabe qué dijo. | Que el autor lea el `.srt`. |
+| D6 | **El eco, con un modelo.** `limpiar-voz --perfil sala --eco` baja la cola de la sala sin modelo, si hay dos micrófonos. Para una sala de verdad resonante haría falta uno: DeepFilterNet, ClearerVoice o SGMSE+, comparados en la ficha 42. | Rescatar una grabación que hoy no se salva. | Una grabación con mucha cola para probar; **descarga con ok:** de 35 MB a unos GB, según cuál. |
 
 ## La galería de textos (2026-11-17)
 
