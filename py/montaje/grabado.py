@@ -26,6 +26,12 @@ también cuelga de lugares fijos. Encima van dos cosas:
 - `memoria`: el tono sale también de los cuadros de antes, pero sólo donde la imagen no cambió (lo que se mueve no deja estela);
 - `planchas` por segundo: cada plancha se graba una vez y se repite, como una animación impresa. Con 0, una por cuadro.
 
+## Que la cara no se pierda
+
+Una cara en penumbra vive en muy pocos tonos, y la línea es más gruesa que un ojo: todo se vuelve «sombra». `rasgos` (0 a
+1) mira la luz dividida por su entorno y, sólo donde el tono solo no alcanza, hace tres cosas: abre el tono, llena o
+limpia los rasgos enteros (no con líneas) y aprieta la línea en la sombra.
+
 `tallar` hace de la plancha un momento: la imagen se graba sola (el contorno, la primera talla, la segunda) en esos
 segundos, cada `cada`; con `sonido: buril`, se oye (`ruidos.py`).
 
@@ -38,6 +44,7 @@ from __future__ import annotations
 
 import math
 from collections import deque
+from typing import NamedTuple
 
 import numpy as np
 
@@ -50,12 +57,12 @@ GUIAS = ("forma", "borde", "recta")
 
 POR_DEFECTO = {
     "grabado": {"tecnica": "cobre", "lineas": 120, "guia": "forma", "relieve": 1.0, "cruzado": 0.6, "contorno": 1.0,
-                "angulo": -8.0, "dibuja": "sombra", "tono": 0.5, "tintas": None, "planchas": 8, "memoria": 0.25,
+                "rasgos": 0.85, "angulo": -8.0, "dibuja": "sombra", "tono": 0.5, "tintas": None, "planchas": 8, "memoria": 0.25,
                 "margen": 0.0, "papel": 0.6, "tallar": 0.0, "cada": 6.0, "sonido": "ninguno"},
 }
 RANGOS = {
     "grabado": {"tecnica": TECNICAS, "lineas": (20, 200), "guia": GUIAS, "relieve": (0, 2), "cruzado": (0, 1),
-                "contorno": (0, 2), "angulo": (-90, 90), "dibuja": ("sombra", "luz"), "tono": (0, 1),
+                "contorno": (0, 2), "rasgos": (0, 1), "angulo": (-90, 90), "dibuja": ("sombra", "luz"), "tono": (0, 1),
                 "planchas": (0, 30), "memoria": (0, 1), "margen": (0, 0.15), "papel": (0, 1), "tallar": (0, 8),
                 "cada": (1, 60), "sonido": ("ninguno", "buril")},
 }
@@ -173,9 +180,82 @@ def _promediar(luces: list[np.ndarray]) -> np.ndarray:
     return suma / pesos
 
 
-def _tono(t: np.ndarray, p: dict, exposicion: tuple[float, float]) -> np.ndarray:
+class Dibujo(NamedTuple):
+    """Lo que el grabador ve antes de tocar la plancha."""
+
+    tono: np.ndarray                    # 0 negro, 1 papel
+    rasgo: np.ndarray | None = None     # los rasgos: negativo lo más oscuro que su entorno, positivo lo más claro
+    fino: np.ndarray | None = None      # dónde hay detalle chico y la línea va más apretada (0 a 1)
+
+
+def _suave(x: np.ndarray, a: float, b: float) -> np.ndarray:
+    u = np.clip((x - a) / (b - a), 0, 1)
+    return u * u * (3 - 2 * u)
+
+
+def _mirar(t: np.ndarray, p: dict, exposicion: tuple[float, float]) -> Dibujo:
+    """El tono, y encima lo que pide la perilla `rasgos`. Una cara en penumbra vive en muy pocos tonos: la curva los manda
+    todos a «sombra» y la línea, más gruesa que un ojo, los tapa. Aquí se mira la luz dividida por su entorno (la resta de
+    dos logaritmos), así un ojo en la penumbra pesa lo mismo que uno al sol, y se lleva a una misma fuerza por zonas, con
+    un tope: donde no hay nada (un cielo, una pared) no se sube el grano."""
+    tono, curva = _tono(t, p, exposicion)
+    fuerza = p["rasgos"]
+    if fuerza <= 0:
+        return Dibujo(tono)
+    h, w = t.shape
+    s = h / 540
+    logo = _desenfocar(np.log(np.maximum(t, 0) + 0.03), 0.9 * s)
+    d = logo - _entorno(logo, RASGO * s)
+    zona = np.sqrt(_desenfocar(_reducir(d * d), ZONA * s / CHICA))          # cuánto rasgo hay alrededor
+    # Donde el tono ya tiene contraste (una reja, la orilla, un retrato con luz) la línea lo dice sola, y ayudarla es
+    # ensuciarla: ahí no se toca nada.
+    c = _reducir(curva)
+    media = _desenfocar(c, FORMA * s / CHICA)
+    dice = np.sqrt(np.maximum(_desenfocar(c * c, FORMA * s / CHICA) - media * media, 0))
+    hay = _suave(zona, 0.03, 0.085) * (1 - _suave(dice, *BASTA))
+    rasgo = d * _ampliar(hay / (zona + 0.04), h, w)                          # parejo: cerca de 1 es un rasgo marcado
+    hay = fuerza * _ampliar(hay, h, w)
+    # Donde hay rasgos el tono no se dispara a los extremos: sin eso la frente y los pómulos quedan en blanco, y la línea
+    # necesita lugar para engordar y adelgazar.
+    ancho = _ampliar(_desenfocar(_reducir(curva), h / 14 / CHICA), h, w)
+    abierto = 0.5 + (1 - ABRE) * (curva + 0.4 * (curva - ancho) - 0.5) + SUBE * np.tanh(rasgo)
+    # La línea se aprieta sólo en la sombra (en lo claro casi no hay línea que tape nada) y donde los rasgos son varios
+    # juntos, como en una cara: alrededor de uno solo quedaría un parche. Con el borde más bien neto, como quien cambia de
+    # buril: mezcladas, las dos tallas se enredan.
+    junto = _desenfocar(_reducir(hay) / fuerza * _suave(1 - _reducir(ancho), 0.25, 0.45), JUNTO * s / CHICA)
+    fino = _suave(_ampliar(junto, h, w), 0.42, 0.58) * min(1.0, 2 * fuerza)
+    return Dibujo(np.clip(tono + hay * (abierto - tono), 0, 1).astype(np.float32), fuerza * rasgo, fino)
+
+
+def _entorno(x: np.ndarray, radio: float) -> np.ndarray:
+    """La luz de alrededor, que respeta los bordes grandes (un filtro guiado por la misma imagen): junto a un cuello blanco
+    o una ventana un desenfoque común inventa un rasgo, una franja negra del lado oscuro."""
+    h, w = x.shape
+    c, r = _reducir(x), radio / CHICA
+    media = _desenfocar(c, r)
+    varia = np.maximum(_desenfocar(c * c, r) - media * media, 0)
+    a = varia / (varia + BORDE)
+    b = media * (1 - a)
+    return x * _ampliar(_desenfocar(a, r), h, w) + _ampliar(_desenfocar(b, r), h, w)
+
+
+#: Desde qué salto de luz (la varianza del logaritmo) un borde es de la forma y no de un rasgo.
+BORDE = 0.12
+#: El tamaño de un rasgo (un ojo, la boca) y el de su zona, en pixeles a 540 de alto; cuánto se recoge el tono donde los
+#: hay y cuánto los sube.
+RASGO, ZONA, ABRE, SUBE = 7.0, 10.0, 0.15, 0.36
+#: En qué tamaño se mira si el tono ya dice la forma (pixeles a 540), y entre qué contrastes se deja de ayudar.
+FORMA, BASTA = 16.0, (0.10, 0.18)
+#: Hasta dónde se miran los vecinos para apretar la línea, en pixeles a 540 de alto.
+JUNTO = 18.0
+#: Cuánto más juntas van las líneas donde hay rasgos en la sombra (fracción del paso), por técnica.
+APRIETA = {"cobre": 0.45, "madera": 0.36, "acido": 0.45, "picado": 0.6}
+
+
+def _tono(t: np.ndarray, p: dict, exposicion: tuple[float, float]) -> tuple[np.ndarray, np.ndarray]:
     """El tono que se va a grabar (0 negro, 1 papel): estirado entre lo más oscuro y lo más claro, con el medio en su
-    lugar (el grabador abre las sombras: una noche entera de negro no se puede grabar) y el detalle subido."""
+    lugar (el grabador abre las sombras: una noche entera de negro no se puede grabar) y el detalle subido. Y la curva
+    sola, sin el detalle."""
     h = t.shape[0]
     a, b = exposicion
     t = np.clip((t - a) / max(b - a, 0.08), 0, 1)
@@ -186,7 +266,7 @@ def _tono(t: np.ndarray, p: dict, exposicion: tuple[float, float]) -> np.ndarray
     c = _reducir(t)
     forma = t - _ampliar(_desenfocar(c, h / 14 / CHICA), *t.shape)
     rasgo = t - _ampliar(_desenfocar(c, h / 48 / CHICA), *t.shape)
-    return np.clip(t + 0.5 * forma + 1.6 * rasgo, 0, 1).astype(np.float32)
+    return np.clip(t + 0.5 * forma + 1.6 * rasgo, 0, 1).astype(np.float32), t.astype(np.float32)
 
 
 # ── La talla: una rejilla fija que la imagen dobla ────────────────────────────────────────────────────────
@@ -301,6 +381,25 @@ def _talla(cubre: np.ndarray, r: dict, doblez, paso: float, trazo: float, cuna: 
     return np.where(ancho <= 0.002, 0, np.clip((ancho / 2 - dist) / densidad + 0.5, 0, 1)).astype(np.float32)
 
 
+def _apretada(cubre: np.ndarray, fino: np.ndarray | None, aprieta: float, paso: float, angulo: float, mano: float,
+              semilla: int, doblez, trazo: float, cuna: float = 0.0, minimo: float = 1.0, avance: float | None = None,
+              grueso: float | None = None) -> np.ndarray:
+    """Una talla que se aprieta donde hay rasgos en la sombra: ahí la reemplaza otra de líneas más juntas, casi paralela,
+    y entre las dos se reparten la tinta. `grueso`: en pixeles (el ácido)."""
+    h, w = cubre.shape
+    chico = max(aprieta * paso, 2.6)                       # más juntas que eso, en la pantalla son un gris
+
+    def una(parte, suyo, ang):
+        g = None if grueso is None else grueso / suyo
+        return _talla(parte if g is None else parte * g, _rejilla(h, w, suyo, ang, mano, semilla), doblez(ang, suyo), suyo, trazo,
+                      cuna, minimo, avance, g)
+
+    if fino is None or chico > 0.8 * paso or float(fino.max()) < 0.02:
+        return una(cubre, paso, angulo)
+    gruesa = una(cubre * (1 - fino), paso, angulo)
+    return 1 - (1 - gruesa) * (1 - una(cubre * fino * (1.0 if grueso is None else chico / paso), chico, angulo + 9))
+
+
 def _repartir(t: np.ndarray, cruzado: float) -> list[np.ndarray]:
     """Cuánto pone cada talla para que, cruzadas, cubran `t`: hasta `desde` trabaja una sola; después la segunda, y en lo
     más oscuro la tercera. Donde dos líneas se cruzan la tinta no suma, así que se reparte lo que falta de papel."""
@@ -345,7 +444,23 @@ def _barrido(h: int, w: int, avance: float | None, semilla: int, modo: str = "pa
     return np.clip((avance * 1.1 - _guardar(("barrido", modo, h, w, semilla), hacer)) * 45, 0, 1)
 
 
-def _cobre(tono: np.ndarray, p: dict, semilla: int, q: float | None) -> np.ndarray:
+#: Desde qué fuerza se llena un rasgo oscuro y se limpia uno claro, por técnica.
+RASGOS = {"cobre": (0.5, 0.9), "madera": (0.35, 0.5), "acido": (0.5, 0.9), "picado": (0.5, 0.9)}
+
+
+def _rasgos(tinta: np.ndarray, dibujo: Dibujo, tecnica: str, h: int, w: int, avance: float | None, semilla: int) -> np.ndarray:
+    """Los rasgos, dibujados enteros y no con líneas: lo oscuro se llena de tinta y lo claro se limpia. Mientras la plancha
+    se talla, salen con el contorno."""
+    if dibujo.rasgo is None:
+        return tinta
+    oscuro, claro = RASGOS[tecnica]
+    rasgo = dibujo.rasgo * _barrido(h, w, avance, semilla)
+    tinta = np.maximum(tinta, np.clip((-rasgo - oscuro) * 3, 0, 1))
+    return tinta * (1 - np.clip((rasgo - claro) * 3, 0, 1))
+
+
+def _cobre(dibujo: Dibujo, p: dict, semilla: int, q: float | None) -> np.ndarray:
+    tono = dibujo.tono
     h, w = tono.shape
     paso = h / p["lineas"]
     t = 0.94 * np.clip((0.95 - tono) / 0.95, 0, 1) ** 1.15
@@ -357,10 +472,10 @@ def _cobre(tono: np.ndarray, p: dict, semilla: int, q: float | None) -> np.ndarr
         if av[i + 1] == 0:
             continue
         ang = p["angulo"] + giro
-        r = _rejilla(h, w, paso, ang, 1.0, semilla)
-        papel *= 1 - _talla(parte, r, doblez(ang, paso), paso, 6.0, 0.12, max(0.8, h / 760), av[i + 1])
+        papel *= 1 - _apretada(parte, dibujo.fino, APRIETA["cobre"], paso, ang, 1.0, semilla, doblez, 6.0, 0.12,
+                               max(0.8, h / 760), av[i + 1])
     borde = np.clip((-_contorno(tono, h) * p["contorno"] - 0.018) * 20, 0, 1) * _barrido(h, w, av[0], semilla)
-    return 1 - papel * (1 - borde)
+    return _rasgos(1 - papel * (1 - borde), dibujo, "cobre", h, w, av[0], semilla)
 
 
 def _veta(h: int, w: int, semilla: int) -> np.ndarray:
@@ -378,8 +493,9 @@ def _veta(h: int, w: int, semilla: int) -> np.ndarray:
     return _guardar(("veta", h, w, semilla), hacer)
 
 
-def _madera(tono: np.ndarray, p: dict, semilla: int, q: float | None) -> tuple[np.ndarray, np.ndarray | None]:
+def _madera(dibujo: Dibujo, p: dict, semilla: int, q: float | None) -> tuple[np.ndarray, np.ndarray | None]:
     """La plancha negra y, si hay una tercera tinta, la del tono."""
+    tono = dibujo.tono
     h, w = tono.shape
     paso = h / p["lineas"]
     simple = _desenfocar(tono, h / 260)                   # el cuchillo no sigue el detalle fino
@@ -391,45 +507,50 @@ def _madera(tono: np.ndarray, p: dict, semilla: int, q: float | None) -> tuple[n
     cubre = np.where(oscuro < a, 0, 0.16 + 0.80 * x**1.1)
     cubre = np.where(oscuro > b, 1.3, cubre).astype(np.float32)
     av = _avances(q, 3)
-    r = _rejilla(h, w, paso, p["angulo"], 1.6, semilla)
-    doblez = _doblez(simple, p, paso, p["angulo"])
-    tinta = _talla(cubre, r, doblez, paso, 5.0, 0.55, max(1.2, h / 420), av[1])
+    doblez = _doblador(simple, p, paso)
+    tinta = _apretada(cubre, dibujo.fino, APRIETA["madera"], paso, p["angulo"], 1.6, semilla, doblez, 5.0, 0.55,
+                      max(1.2, h / 420), av[1])
     c = _contorno(simple, h, 1.7) * p["contorno"]
     tinta = np.maximum(tinta, np.clip((-c - 0.030) * 22, 0, 1) * _barrido(h, w, av[0], semilla))
     tinta = tinta * (1 - np.clip((c - 0.045) * 20, 0, 1))  # y la luz que separa una masa de otra, sacada con la gubia
+    tinta = _rasgos(tinta, dibujo, "madera", h, w, av[0], semilla)
     tinta = tinta * (1 - np.clip((_veta(h, w, semilla) - 0.60) * 3.2, 0, 0.9) * np.clip((oscuro - 0.35) * 3, 0, 1))
     if not dos:
         return tinta, None
     luz = np.clip((simple - 0.60) / 0.30, 0, 1)            # en la plancha del tono se sacan sólo las luces
-    r2 = _rejilla(h, w, paso * 0.9, p["angulo"] + 12, 1.6, semilla + 1)
-    sacado = _talla(np.where(luz > 0.97, 1.3, 0.95 * luz).astype(np.float32), r2, doblez, paso * 0.9, 4.0, 0.55, max(1.2, h / 420))
+    luz = np.where(luz > 0.97, 1.3, 0.95 * luz).astype(np.float32)
+    sacado = _apretada(luz, dibujo.fino, APRIETA["madera"], paso * 0.9, p["angulo"] + 12, 1.6, semilla + 1, doblez, 4.0, 0.55,
+                       max(1.2, h / 420))
+    if dibujo.rasgo is not None:                           # el brillo de un rasgo se saca entero en las dos planchas
+        sacado = np.maximum(sacado, np.clip((dibujo.rasgo - RASGOS["madera"][1]) * 3, 0, 1))
     tonal = (1 - sacado) * (1 - 0.5 * np.clip((_veta(h, w, semilla + 1) - 0.45) * 2, 0, 1))
     return tinta, tonal * _barrido(h, w, av[2], semilla + 1, "rodillo")
 
 
-def _acido(tono: np.ndarray, p: dict, semilla: int, q: float | None) -> np.ndarray:
+def _acido(dibujo: Dibujo, p: dict, semilla: int, q: float | None) -> np.ndarray:
+    tono = dibujo.tono
     h, w = tono.shape
     paso = h / p["lineas"] * 1.15
     oscuro = 1 - tono
     av = _avances(q, 5)
     papel = np.ones_like(tono)
     doblez = _doblador(tono, p, paso)
-    grueso = max(0.9, h / 560) / paso                     # el ácido muerde parejo: una sola línea
+    grueso = max(0.9, h / 560)                            # el ácido muerde parejo: una sola línea
     for i, (giro, desde) in enumerate(((0, 0.08), (20, 0.48), (-38, 0.62), (74, 0.76))):
         if av[i + 1] == 0 or (i and p["cruzado"] <= 0):
             continue
         ang = p["angulo"] + giro
         suyo = paso * (1 + 0.13 * i)
-        r = _rejilla(h, w, suyo, ang, 3.2, semilla)
-        cubre = np.clip((oscuro - desde - 0.12 * (i > 0) * (0.6 - p["cruzado"])) / 0.3, 0, 1) * grueso * 1.15
-        papel *= 1 - _talla(cubre, r, doblez(ang, suyo), suyo, 8.0, avance=av[i + 1], grueso=grueso)
+        cubre = 1.15 * np.clip((oscuro - desde - 0.12 * (i > 0) * (0.6 - p["cruzado"])) / 0.3, 0, 1)
+        papel *= 1 - _apretada(cubre, dibujo.fino, APRIETA["acido"], suyo, ang, 3.2, semilla, doblez, 8.0, avance=av[i + 1],
+                               grueso=grueso * suyo / paso)
     # La aguatinta: pocos tonos planos (los baños de ácido), cada uno un grano de resina que deja puntitos de papel.
     suave = _desenfocar(oscuro, h / 130)
     banos = sum(np.clip((suave - u) * 22, 0, 1) * k for u, k in ((0.30, 0.20), (0.50, 0.24), (0.72, 0.28)))
     mancha = (np.clip((banos - _resina(h, w, semilla)) * 5 + 0.5, 0, 1) * np.clip(banos * 8, 0, 1)
               * _barrido(h, w, av[4], semilla, "rodillo"))
     borde = np.clip((-_contorno(tono, h) * p["contorno"] - 0.018) * 18, 0, 1) * _barrido(h, w, av[0], semilla)
-    return 1 - papel * (1 - 0.82 * mancha) * (1 - borde)
+    return _rasgos(1 - papel * (1 - 0.82 * mancha) * (1 - borde), dibujo, "acido", h, w, av[0], semilla)
 
 
 def _resina(h: int, w: int, semilla: int) -> np.ndarray:
@@ -532,17 +653,27 @@ def _escala_de_puntos(g: dict, paso: float, semilla: int) -> tuple[np.ndarray, n
     return _guardar(("escala", g["d"].shape, round(paso, 4), semilla), hacer)
 
 
-def _picado(tono: np.ndarray, p: dict, semilla: int, q: float | None) -> np.ndarray:
+def _picado(dibujo: Dibujo, p: dict, semilla: int, q: float | None) -> np.ndarray:
+    tono = dibujo.tono
     h, w = tono.shape
     paso = h / p["lineas"]
     c = _contorno(tono, h, 1.5) * p["contorno"]           # el contorno se pica más apretado
     t = np.clip(0.94 * np.clip((0.96 - tono) / 0.96, 0, 1) ** 1.25 + np.clip(-c * 5, 0, 0.5), 0, 0.96)
-    g = _golpes(h, w, paso, semilla)
-    cubre, cantidad = _escala_de_puntos(g, paso, semilla)
-    x = np.interp(t, cubre, cantidad).astype(np.float32)[g["cy"], g["cx"]]
-    if q is not None and q < 1:
-        x = x * _barrido(h, w, q, semilla)[g["cy"], g["cx"]]
-    return _puntos(x, g, paso)
+    if dibujo.rasgo is not None:                           # un rasgo no se llena: se pica apretado, o no se pica
+        oscuro, claro = RASGOS["picado"]
+        t = t + (0.96 - t) * np.clip((-dibujo.rasgo - oscuro) * 2, 0, 1)
+        t = t * (1 - np.clip((dibujo.rasgo - claro) * 2, 0, 1))
+    ya = 1.0 if q is None or q >= 1 else _barrido(h, w, q, semilla)
+
+    def picar(t, paso, semilla):
+        g = _golpes(h, w, paso, semilla)
+        cubre, cantidad = _escala_de_puntos(g, paso, semilla)
+        return _puntos((np.interp(t, cubre, cantidad).astype(np.float32) * ya)[g["cy"], g["cx"]], g, paso)
+
+    chico = max(APRIETA["picado"] * paso, 2.3)             # donde hay rasgos, otro cincel más fino se lleva los golpes
+    if dibujo.fino is None or chico > 0.85 * paso or float(dibujo.fino.max()) < 0.02:
+        return picar(t, paso, semilla)
+    return np.maximum(picar(t * (1 - dibujo.fino), paso, semilla), picar(t * dibujo.fino, chico, semilla + 1))
 
 
 # ── La estampa: la tinta en el papel ──────────────────────────────────────────────────────────────────────
@@ -633,19 +764,19 @@ def grabado(img: np.ndarray, p: dict, ctx) -> np.ndarray:
     luces = _recordar(_desenfocar(img @ LUMA, max(0.5, ih / 900)), _ventana(p["memoria"], ctx.fps), e, ctx.k)
     if seguido and por_segundo and e.get("plancha") == n:
         return e["estampa"].copy()                         # la plancha se repite; la memoria sigue andando
-    tono = _tono(_promediar(luces), p, e["exposicion"])
-    if p["dibuja"] == "luz":
-        tono = 1 - tono
+    dibujo = _mirar(_promediar(luces), p, e["exposicion"])
+    if p["dibuja"] == "luz":                               # la tinta es la luz: todo al revés
+        dibujo = Dibujo(1 - dibujo.tono, None if dibujo.rasgo is None else -dibujo.rasgo, dibujo.fino)
     q = avance(ctx.t, p)
     tonal = None
     if p["tecnica"] == "cobre":
-        tinta = _cobre(tono, p, semilla, q)
+        tinta = _cobre(dibujo, p, semilla, q)
     elif p["tecnica"] == "madera":
-        tinta, tonal = _madera(tono, p, semilla, q)
+        tinta, tonal = _madera(dibujo, p, semilla, q)
     elif p["tecnica"] == "acido":
-        tinta = _acido(tono, p, semilla, q)
+        tinta = _acido(dibujo, p, semilla, q)
     else:
-        tinta = _picado(tono, p, semilla, q)
+        tinta = _picado(dibujo, p, semilla, q)
     sale = _estampar(tinta, tonal, p, semilla)
     if p["tecnica"] in ("cobre", "acido") and p["dibuja"] == "sombra":
         v = _velo(ih, iw, semilla)[..., None]
