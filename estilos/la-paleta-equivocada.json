@@ -1,0 +1,33 @@
+{
+ "nombre": "La paleta equivocada",
+ "frase": "La imagen en pocos colores y con la paleta de otra: cada número de la lista encuentra un color de la misma luz y otro tono. Las formas se reconocen enteras; los colores, ninguno. Cada momento prueba tres paletas.",
+ "para": [
+  "destacar",
+  "transición",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "unos segundos",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "lectura",
+    "error": "paleta",
+    "fuerza": 0.5,
+    "lineas": 270,
+    "cada": 4.5,
+    "dura": 2.4
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

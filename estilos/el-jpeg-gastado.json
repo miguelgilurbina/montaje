@@ -1,0 +1,32 @@
+{
+ "nombre": "El JPEG gastado",
+ "frase": "La imagen se queda quieta y se guarda doscientas veces, una encima de otra: el nombre del archivo lleva la cuenta, aparecen manchas, los bordes se queman y el color se va. Después vuelve el video, limpio.",
+ "para": [
+  "mostrar el archivo",
+  "respirar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "unos segundos",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "regrabado",
+    "veces": 200,
+    "cada": 7.0,
+    "dura": 3.6
+   }
+  ],
+  "semilla": 8
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

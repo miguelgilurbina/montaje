@@ -1,0 +1,33 @@
+{
+ "nombre": "El ancho equivocado",
+ "frase": "El archivo crudo leído con un ancho de fila que no es: la imagen se deshace en franjas, se tumba hacia un lado y hacia el otro, pierde el color y lo recupera, y de intento en intento se endereza.",
+ "para": [
+  "transición",
+  "subir la energía",
+  "abrir"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "unos segundos",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "lectura",
+    "error": "ancho",
+    "fuerza": 0.5,
+    "cada": 5.0,
+    "dura": 2.4
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "más de unos segundos seguidos: la mitad de los intentos no se reconoce",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

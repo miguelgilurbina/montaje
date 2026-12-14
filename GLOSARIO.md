@@ -243,3 +243,19 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | golpe congelado | freeze frame | la imagen quieta en el golpe | `pulso.congelar_golpe` |
 | tartamudeo | stutter edit | el pedacito del golpe repetido | `pulso.tartamudeo` |
 | paso de cuadro | step printing, frame step | cada cuadro dura dos: el movimiento a saltos | `pulso.paso_de_cuadro` |
+
+## El archivo roto (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| pixeles ordenados | pixel sorting | los pixeles de una fila o una columna puestos en orden (por luz, tono o saturación) dentro de un tramo: la imagen se derrite en hilos | `orden` |
+| tramo, umbral | interval, threshold | el pedazo de fila que se ordena y lo que decide dónde empieza y dónde termina | `orden.zona`, `cuanto`, `tramo` |
+| pérdida por generación | generation loss | lo que se pierde cada vez que se vuelve a guardar una copia de una copia; en JPEG, si la cuadrícula se corre | `regrabado.veces` |
+| cuadrícula de bloques | block grid | los cuadros de 8×8 en que el JPEG parte la imagen | `regrabado` |
+| escáner movido | scanography, scanner drag | mover el original sobre el vidrio mientras pasa la luz: se estira, se aprieta, ondula | `escaner.arrastre`, `onda` |
+| ancho de fila, paso | stride, pitch | cuántos bytes ocupa una fila en la memoria: si se lee con otro, la imagen se tumba | `lectura.error` (`ancho`) |
+| paleta, color indexado | palette, indexed color | la lista de colores de una imagen de pocos colores: cada pixel guarda un número | `lectura.error` (`paleta`) |
+| trama ordenada | ordered dithering, Bayer matrix | puntos en un dibujo fijo que imitan los colores que faltan | `lectura.error` (`paleta`) |
+| página de memoria | memory page | el pedazo en que se reparte la memoria; leído dos veces, la imagen se repite en tiras | `lectura.error` (`memoria`) |
+| rastro de ventana | window trail | lo que deja una ventana al moverse si nadie vuelve a dibujar lo que tapó | `ventana` |
+| búfer de audio | audio buffer | el pedacito de sonido que la tarjeta lee por adelantado: si el computador se cuelga, se repite | `ventana.sonido` |

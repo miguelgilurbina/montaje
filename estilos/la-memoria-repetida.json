@@ -1,0 +1,32 @@
+{
+ "nombre": "La memoria repetida",
+ "frase": "Una tira de la imagen se repite hacia abajo como un disco rayado, cada vuelta corrida un poco y con los colores cambiados; otras tiras caen donde no van. El resto del cuadro sigue intacto.",
+ "para": [
+  "transición",
+  "subir la energía",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "unos segundos",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "lectura",
+    "error": "memoria",
+    "fuerza": 0.8,
+    "cada": 4.0,
+    "dura": 1.6
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}
