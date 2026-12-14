@@ -16,6 +16,8 @@ type Props = {
   tocada: boolean;
   aprendiendo: boolean;
   atada: boolean;
+  /** Dónde está ahora, si una clavija la mueve (de 0 a 1): un punto que corre por el anillo. */
+  movida?: number | null;
   onTocar: () => void;
   onCambio: (v: Valor) => void;
   onSoltar: () => void;
@@ -47,7 +49,7 @@ function arco(cx: number, cy: number, r: number, a0: number, a1: number): string
 }
 
 export default function Dial(props: Props) {
-  const {nombre, tipo, valor, defecto, automatizada, tocada, aprendiendo, atada} = props;
+  const {nombre, tipo, valor, defecto, automatizada, tocada, aprendiendo, atada, movida = null} = props;
   const caja = useRef<HTMLDivElement>(null);
   const arrastre = useRef<{y: number; n: number} | null>(null);
   const suelta = useRef<number | null>(null);
@@ -183,6 +185,14 @@ export default function Dial(props: Props) {
           y2={24 + 12 * Math.sin(((angulo - 90) * Math.PI) / 180)}
           className="dial-aguja"
         />
+        {movida !== null ? (
+          <circle
+            cx={24 + 19 * Math.cos(((-GIRO / 2 + movida * GIRO - 90) * Math.PI) / 180)}
+            cy={24 + 19 * Math.sin(((-GIRO / 2 + movida * GIRO - 90) * Math.PI) / 180)}
+            r="3.4"
+            className="dial-movida"
+          />
+        ) : null}
         {automatizada ? <circle cx="40" cy="42" r="2.6" className="dial-grabada" /> : null}
       </svg>
       <span className="dial-nombre">{nombre}</span>
