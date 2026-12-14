@@ -139,6 +139,15 @@ def _reducir(x: np.ndarray, f: int = CHICA) -> np.ndarray:
     return x[:h2 * f, :w2 * f].reshape(h2, f, w2, f).mean(axis=(1, 3))
 
 
+def _a_medida(x: np.ndarray, h: int, w: int) -> np.ndarray:
+    """El mismo cuadro a otro tamaño. Sólo hace falta si el margen se mueve (una clavija): la memoria trae cuadros de otra medida."""
+    if x.shape == (h, w):
+        return x
+    from PIL import Image
+
+    return np.asarray(Image.fromarray(np.ascontiguousarray(x, np.float32)).resize((w, h), Image.BILINEAR), np.float32)
+
+
 def _recordar(lum: np.ndarray, n: int, e: dict, k: int) -> list[np.ndarray]:
     """Los últimos `n` cuadros (el de ahora al final), sin lo que haya antes de un corte. Deja en `e["exposicion"]` el
     negro y el blanco de esa ventana, para que la plancha entera no respire."""
@@ -155,11 +164,11 @@ def _recordar(lum: np.ndarray, n: int, e: dict, k: int) -> list[np.ndarray]:
     # El corte se busca entre los cuadros de la ventana: no depende de lo que hubo antes de ella.
     luces, medidas = list(e["luces"]), list(e["medidas"])
     for i in range(len(medidas) - 1, 0, -1):
-        if float(np.abs(medidas[i][2] - medidas[i - 1][2]).mean()) > 0.14:
+        if float(np.abs(medidas[i][2] - _a_medida(medidas[i - 1][2], *medidas[i][2].shape)).mean()) > 0.14:
             luces, medidas = luces[i:], medidas[i:]
             break
     e["exposicion"] = (float(np.mean([m[0] for m in medidas])), float(np.mean([m[1] for m in medidas])))
-    return luces
+    return [_a_medida(x, *lum.shape) for x in luces]
 
 
 def _promediar(luces: list[np.ndarray]) -> np.ndarray:

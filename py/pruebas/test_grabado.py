@@ -196,6 +196,15 @@ def test_el_margen_deja_papel_alrededor():
     assert np.abs(sale[2:8, 20:-20] - G._rgb(G.HUESO)).max() < 0.02
 
 
+def test_el_margen_se_puede_mover():
+    """Con una clavija en el margen, la memoria trae cuadros de otra medida."""
+    ctx = A.Contexto(1, FPS, 180, 270)
+    for k in range(8):
+        ctx.k, ctx.t = k, k / FPS
+        sale = G.grabado(imagen(), perillas(margen=0.04 + 0.01 * k), ctx)
+    assert sale.shape == (180, 270, 3) and np.isfinite(sale).all()
+
+
 def test_lo_que_no_se_puede():
     assert A.errores([{"aparato": "grabado"}]) == []
     assert A.errores([{"aparato": "grabado", "tintas": ["#f3ead4"]}])
