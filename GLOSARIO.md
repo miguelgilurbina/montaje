@@ -123,6 +123,24 @@ controla. Si dices la palabra, ya sé qué perilla mover.
 | **Masterización** | mastering | El último ajuste de volumen para entregar: cuánto suena en total y hasta dónde llegan los picos. | `paquete` |
 | **LUFS** | loudness units | Cómo de fuerte se percibe un audio entero. Las redes nivelan alrededor de −14. | `lufs` en publicacion.json |
 | **Pico real** | true peak (dBTP) | El punto más alto de la onda; sobre 0 se rompe. Se deja en −1 por seguridad. | `pico` en publicacion.json |
+| **Perfil de ruido** | noise print, noise profile | Cómo suena el lugar cuando nadie habla. Se aprende de una pausa y se resta de toda la grabación. | `limpiar-voz --perfil sala`, `--pausa` |
+| **Ruido musical** | musical noise | Las campanitas que deja una reducción de ruido torpe: puntos sueltos que sobrevivieron. | `sala.reducir_ruido` |
+| **Cola de la sala** | reverb tail | Lo que el lugar sigue sonando cuando la voz ya se calló. Con mucha, la voz suena lejos. | `--eco` |
+| **Oscilador** (de video) | video oscillator | Una onda tan rápida que, en vez de oírse, se ve: barras, círculos, rejillas. | `oscilador` |
+| **Pliegue** | wavefolding, luma folding | La curva de tonos doblada: lo que pasa de blanco vuelve a bajar. | `pliegue` |
+| **Solarizado** | solarization, Sabattier effect | Los tonos dados vuelta a medias, como una copia que vio la luz a mitad del revelado. | `pliegue` con `por: canal` |
+| **Diferenciador** | differentiator | Deja sólo lo que cambia de un punto al de al lado: los bordes. | `contorno` |
+| **Partitura** (de la mesa) | cue sheet | Qué cadena va en cada momento del video, escrito en líneas. | `tocar`, `.mesa` |
+| **A y B** | A/B roll, two sources | Los dos videos que entran a una consola de mezcla. | `otra`, `--otra` |
+| **Llave** | keying | Un video que asoma sólo donde otro es oscuro, claro o de un color. | `otra` con `entra: llave` |
+| **Cortina** | wipe | Un video que tapa a otro con un borde que avanza. | `otra` con `entra: cortina` |
+| **Mapa** | map, matte | Una imagen de grises que dice cuánto, punto por punto: dónde entra un efecto, de qué instante es cada lugar. | `cruce.donde`, `tiempo` |
+| **Desplazamiento** | displacement | Correr cada punto de su lugar según un mapa. | `desplazar` |
+| **Vidrio acanalado** | reeded glass, fluted glass | Un vidrio de canales paralelos: cada uno es una lente. | `desplazar` con `mapa: vidrio` |
+| **Clavija** | patch, modulation | Lo que conecta una señal con una perilla para que la mueva: el bajo con el tracking. | `clavijas`, `--clavija` |
+| **Parche** | patch | La cadena entera escrita: los aparatos, sus perillas y lo que las mueve. | `montaje.py parche`, `.parche` |
+| **Vaivén** | LFO | Una onda lenta que va y viene y no se oye: sólo mueve. | `lento`, `vaiven(8)` |
+| **Envolvente** | envelope follower | Cuánto suena algo en cada momento, como la aguja de un medidor. | `bajo`, `volumen` |
 | **Firma sonora** | sonic logo, mnemonic | Un motivo corto que identifica a la marca. | por hacer |
 
 **Harness** (arnés) es el nombre que Miguel le dio al conjunto: el repo `montaje`
@@ -240,3 +258,100 @@ con cámara virtual; **«más caótico»** = la curva de caos. **«reel rápido 
 | golpe congelado | freeze frame | la imagen quieta en el golpe | `pulso.congelar_golpe` |
 | tartamudeo | stutter edit | el pedacito del golpe repetido | `pulso.tartamudeo` |
 | paso de cuadro | step printing, frame step | cada cuadro dura dos: el movimiento a saltos | `pulso.paso_de_cuadro` |
+
+## Las pantallas (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| cámara de vigilancia, cuadrícula | CCTV, quad | cuatro cámaras en una pantalla, con su nombre y la hora | `vigilancia.camaras` |
+| multiplexor, lapso de tiempo | multiplexer, time-lapse recorder | el aparato que graba las cámaras de a una, por turnos: cada una salta | `vigilancia.cuadros` |
+| mancha del infrarrojo | IR hot spot | de noche, los LED de la cámara alumbran el centro y las esquinas quedan oscuras | `vigilancia.noche` |
+| cartel de bombillas, marquesina | bulb sign, marquee chase | la imagen en bombillas, con el marco de luces que corre | `tablero.tecnica` (`bombillas`), `tablero.marco` |
+| tablero de discos | flip-dot, flip-disc | discos de dos caras que se dan vuelta: sin luz propia y sin grises | `tablero.tecnica` (`discos`) |
+| tablero de paletas | split-flap board | el de salidas de los aeropuertos: cada módulo tiene un tambor de paletas que caen | `tablero.tecnica` (`paletas`) |
+| teletexto, mosaico | teletext, sixels, block mosaic | páginas de texto y bloques de 2 × 3 que viajaban escondidas en la señal de televisión | `teletexto` |
+| trama ordenada | ordered dither, Bayer matrix | un patrón fijo de umbrales que finge medios tonos con pocos tonos | `tablero.trama`, `cristal.trama` |
+| estela del cristal | LCD ghosting, response time | el cristal líquido tarda en cambiar y deja la sombra de lo que se movió | `cristal.estela` |
+| arte a máquina, tecla doble | typewriter art, overstrike | la imagen hecha de letras; para lo más negro se teclea dos veces en el mismo lugar | `letras.soporte` |
+| hervor | boiling | la cuadrícula que tiembla porque el ruido hace saltar cada celda de un tono al otro | `RELEVO` en `pantallas.py` |
+| histéresis | hysteresis | una celda se queda en su tono mientras el nuevo no le gane por un margen | `_escalon`, `_elegir` |
+| perder la vertical | vertical roll, loss of vertical hold | la imagen que sube o baja por el televisor sin engancharse | `vitrina`, `antena.rodar` |
+
+## El archivo roto (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| pixeles ordenados | pixel sorting | los pixeles de una fila o una columna puestos en orden (por luz, tono o saturación) dentro de un tramo: la imagen se derrite en hilos | `orden` |
+| tramo, umbral | interval, threshold | el pedazo de fila que se ordena y lo que decide dónde empieza y dónde termina | `orden.zona`, `cuanto`, `tramo` |
+| pérdida por generación | generation loss | lo que se pierde cada vez que se vuelve a guardar una copia de una copia; en JPEG, si la cuadrícula se corre | `regrabado.veces` |
+| cuadrícula de bloques | block grid | los cuadros de 8×8 en que el JPEG parte la imagen | `regrabado` |
+| escáner movido | scanography, scanner drag | mover el original sobre el vidrio mientras pasa la luz: se estira, se aprieta, ondula | `escaner.arrastre`, `onda` |
+| ancho de fila, paso | stride, pitch | cuántos bytes ocupa una fila en la memoria: si se lee con otro, la imagen se tumba | `lectura.error` (`ancho`) |
+| paleta, color indexado | palette, indexed color | la lista de colores de una imagen de pocos colores: cada pixel guarda un número | `lectura.error` (`paleta`) |
+| trama ordenada | ordered dithering, Bayer matrix | puntos en un dibujo fijo que imitan los colores que faltan | `lectura.error` (`paleta`) |
+| página de memoria | memory page | el pedazo en que se reparte la memoria; leído dos veces, la imagen se repite en tiras | `lectura.error` (`memoria`) |
+| rastro de ventana | window trail | lo que deja una ventana al moverse si nadie vuelve a dibujar lo que tapó | `ventana` |
+| búfer de audio | audio buffer | el pedacito de sonido que la tarjeta lee por adelantado: si el computador se cuelga, se repite | `ventana.sonido` |
+
+## El grabado (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| plancha | plate, block | la superficie donde se graba y de donde sale la estampa; aquí, una imagen entera que se repite unos cuadros | `grabado.planchas` |
+| estampa | print, impression | lo que queda en el papel | `grabado` |
+| buril | burin, graver | la punta que saca un hilo de cobre: cuanto más honda, más gruesa la línea | `grabado.tecnica` (`cobre`) |
+| talla | hatching, engraved line | una familia de líneas paralelas; cruzada con otra, oscurece | `grabado.cruzado` |
+| xilografía | woodcut | grabado en madera: se imprime lo que el cuchillo dejó sin sacar | `grabado.tecnica` (`madera`) |
+| plancha del tono | tone block, chiaroscuro woodcut | una segunda madera con un solo color, con las luces sacadas | `grabado.tintas` (la tercera) |
+| aguafuerte | etching | la línea se dibuja en un barniz y la muerde el ácido | `grabado.tecnica` (`acido`) |
+| aguatinta | aquatint | manchas de tono en grano, mordidas alrededor de un polvo de resina | ídem |
+| punteado, puntillado | stipple | la imagen hecha de puntos | `grabado.tecnica` (`picado`) |
+| esgrafiado | scratchboard, sgraffito | rasgar un fondo oscuro para que salga lo claro | `grabado.dibuja` (`luz`) |
+| huella de la plancha | plate mark | el borde hundido que deja el metal en el papel al pasar por la prensa | `grabado.margen` |
+| tensor de estructura | structure tensor | la dirección que mandan los bordes alrededor de un punto | `grabado.guia` (`borde`) |
+| rasgos | local contrast, retinex | la luz dividida por la de su entorno: lo que hace visible un ojo en la penumbra | `grabado.rasgos` |
+| ancla | screening | lo que devuelve cada línea a su lugar para que un cambio lejos no la corra | `grabado._anclado` |
+
+## Óptica y aire (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| redondeles de sol | sun dapples, pinhole images | bajo un árbol cada hueco entre las hojas proyecta la imagen del sol: un círculo, aunque el hueco no lo sea | `sombra.de` (`hojas`) |
+| sombra recortada | gobo, cucoloris | algo puesto delante de una luz para que su sombra caiga en la escena: una persiana, una rama | `sombra.de` |
+| penumbra | penumbra | el borde blando de una sombra; más blando cuanto más lejos está lo que la hace | `sombra`, `haz` |
+| redes de luz | caustics | los hilos claros que bailan en el fondo del agua: las olas juntan la luz como lentes | `buceo.redes` |
+| haz con polvo | volumetric light, light shaft | la luz que se ve en el aire porque hay polvo o humo que la atrapa | `haz` |
+| vaho | condensation | el vidrio empañado; la gota que corre lo limpia | `lluvia.vaho` |
+| foco de maqueta | tilt-shift, miniature faking | una franja nítida y el resto borroso: el ojo entiende que está mirando algo chico y de cerca | `maqueta` |
+| desenfoque de lente | bokeh | fuera de foco, cada punto de luz se abre en un redondel, no en una mancha | `maqueta.foco`, `lluvia.foco` |
+| cámara en mano | handheld | la cámara sin trípode: el pulso, la respiración y el paso de quien la lleva | `mano` |
+| barrido de movimiento | motion blur, shutter angle | lo que se corre mientras el obturador está abierto sale estirado | `mano.obturador` |
+
+## La gráfica popular y el color a mano (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| esténcil, plantilla | stencil | la imagen recortada en una plancha: la pintura pasa por los huecos | `estencil` |
+| puente | bridge | la tira sin cortar que sostiene una isla de la plancha para que no se caiga | `estencil.puentes` |
+| pintura que se pasa | overspray | la nube de puntitos que se cuela por debajo de la plancha y alrededor | `estencil.nube` |
+| chorreo | drip | la gota que baja donde la pintura quedó cargada | `estencil.chorreo` |
+| degradado de rodillo, arcoíris | split fountain, rainbow roll | dos o tres tintas en el mismo tintero: el rodillo las mezcla donde se tocan | `afiche.tintas`, `afiche.corre` |
+| letra de madera | wood type | las letras grandes de los carteles, con la veta y los golpes a la vista | `afiche.texto`, `afiche.gastado` |
+| mimeógrafo, multígrafo | mimeograph, duplicator | la copiadora de esténcil y tinta de la escuela y del volante | `multigrafo` |
+| matriz | master | de donde salen las copias; se gasta, y cada una sale más pálida | `multigrafo.palida` |
+| sacabocados | punch | la punta que hace los agujeros del papel calado, en unos pocos tamaños | `picado.calado` |
+| anilina | aniline dye | el tinte transparente con que se pintaban las fotos en blanco y negro | `coloreada.anilina` |
+| autocromo | autochrome | la placa de color de 1907, de granos de almidón teñidos | `autocromo` |
+| fécula | starch grain | cada granito: naranja, verde o violeta; al azar se juntan en grumos | `autocromo.fecula` |
+
+## Los aparatos raros (2026-12-14)
+
+| En español | En inglés | Qué es | Dónde se mueve |
+|---|---|---|---|
+| televisión mecánica, disco de Nipkow | mechanical television, Nipkow disk | el disco con una espiral de agujeros que barre la imagen línea por línea delante de una lámpara de neón | `nipkow` |
+| la imagen que se pasea | hunting | el motor del que recibe no va al paso del que emite, y la imagen sube, baja y se inclina | `nipkow.pierde`, `nipkow.fase` |
+| arrastre | lag | lo que el sensor no alcanzó a borrar de la exposición anterior: el fantasma de lo claro | `camarita.arrastre` |
+| pantalla de vectores | vector display | la que no barre líneas: el haz va de punto a punto y dibuja | `vectores` |
+| salto | retrace | el viaje del haz apagado entre un trazo y el siguiente | `vectores.saltos` |
+| reacción y difusión | reaction-diffusion (Gray-Scott) | dos sustancias que se gastan y se esparcen a distinta velocidad: de ahí salen pintas, laberintos y ramas | `reaccion` |
+| turno | generation | lo que vive un dibujo de la reacción antes de que otro lo releve, para que no haya que recordar el video entero | `reaccion.ciclo` |

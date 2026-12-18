@@ -17,12 +17,19 @@ export const NOMBRE_MUNDO: Record<Mundo, string> = {
 };
 
 const DE: Record<string, Mundo> = {
-  cinta: 'senal', antena: 'senal', pantalla: 'senal', casetera: 'senal', tbc: 'senal', osd: 'senal',
+  cinta: 'senal', antena: 'senal', pantalla: 'senal', casetera: 'senal', tbc: 'senal', osd: 'senal', teletexto: 'senal',
+  vitrina: 'senal', lectura: 'senal',
   pelicula: 'pelicula', rollo: 'pelicula', tinte: 'pelicula', proyector: 'pelicula', juguete: 'pelicula',
-  camara: 'camara', sensor: 'camara', compresion: 'camara',
+  camara: 'camara', sensor: 'camara', compresion: 'camara', vigilancia: 'camara', regrabado: 'camara', camarita: 'camara',
   consola: 'consola', cruce: 'consola', iman: 'consola', realimentacion: 'consola', colorizador: 'consola', relieve: 'consola',
-  lente: 'luz', color: 'luz', cinetico: 'luz',
-  imprenta: 'papel', placa: 'papel', copia: 'papel',
+  maqueta: 'camara', mano: 'camara',
+  oscilador: 'consola', pliegue: 'consola', contorno: 'consola', tiempo: 'consola', otra: 'consola', orden: 'consola',
+  ventana: 'consola', reaccion: 'consola',
+  desplazar: 'luz', lente: 'luz', color: 'luz', cinetico: 'luz', tablero: 'luz', cristal: 'luz', sombra: 'luz', buceo: 'luz',
+  haz: 'luz',
+  imprenta: 'papel', placa: 'papel', copia: 'papel', letras: 'papel', escaner: 'papel', grabado: 'papel', estencil: 'papel',
+  afiche: 'papel', multigrafo: 'papel', recorte: 'papel', picado: 'papel', coloreada: 'papel', autocromo: 'papel',
+  lluvia: 'aire', nipkow: 'aire', vectores: 'aire',
   radiofoto: 'aire', dial: 'aire', osciloscopio: 'aire', satelite: 'aire', hell: 'aire', cascada: 'aire',
 };
 

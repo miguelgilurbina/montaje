@@ -1,0 +1,36 @@
+{
+ "nombre": "Los faros por la persiana",
+ "frase": "De noche, en un cuarto a oscuras, pasa un carro: la luz de sus faros entra por la persiana, barre la escena de lado a lado y se va. Se oye pasar, del mismo lado. Uno cada siete segundos.",
+ "para": [
+  "destacar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "sombra",
+    "de": "persiana",
+    "luz": "faro",
+    "faros": 7,
+    "fuerza": 1.0,
+    "sol": 0.9,
+    "tamano": 1.15,
+    "giro": -6,
+    "sonido": "ambiente"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "paisajes abiertos: una persiana no da sombra sobre el mar",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

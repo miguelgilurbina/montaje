@@ -539,14 +539,29 @@ def main() -> None:
     sub.add_parser("aprender", help="lo aprendido de las notas de Miguel: lecciones y veredictos como datos → direccion/APRENDIDO.md",
                    description="lo aprendido de las notas de Miguel: lecciones y veredictos como datos → direccion/APRENDIDO.md")
 
-    s = sub.add_parser("limpiar-voz", help="la voz en off sin ruidos de boca entre palabras y con nivel parejo (usa la transcripción) → <archivo>-limpia.wav",
-                       description="la voz en off sin ruidos de boca entre palabras y con nivel parejo: chasquidos fuera, lo que no es palabra más bajo, "
-                                   "normalizada (ver py/montaje/voz.py). Antes: transcribir el mismo archivo")
-    s.add_argument("archivo", help="la grabación (absoluta o relativa a los medios)")
-    s.add_argument("--salida", help="dónde dejarla (por defecto, <archivo>-limpia.wav al lado)")
-    s.add_argument("--transcripcion", help="el .json de transcribir (por defecto, transcripciones/<nombre>.json)")
-    s.add_argument("--atenuar", type=float, default=30.0, help="dB que baja lo que no es palabra")
-    s.add_argument("--hueco", type=float, default=0.09, help="segundos: huecos más cortos dentro de una frase no se tocan")
+    s = sub.add_parser("limpiar-voz", help="la voz limpia y con nivel parejo: una voz en off (sin ruidos de boca entre palabras) o, con --perfil sala, "
+                                           "una charla grabada de lejos (sin el ruido de la sala) → <archivo>-limpia.wav o <archivo>-sala.wav",
+                       description="la voz limpia y con nivel parejo. Perfil `voz` (una voz en off, grabada de cerca): chasquidos fuera y lo que no es palabra "
+                                   "más bajo; usa la transcripción, así que antes va `transcribir` (ver py/montaje/voz.py). Perfil `sala` (una charla o una "
+                                   "entrevista, con el celular lejos): el ruido fuera también debajo de la voz y las pausas bajas pero no mudas; acepta un "
+                                   "video o tramos, no usa transcripción y deja también la versión sin limpiar para comparar (ver py/montaje/sala.py)")
+    s.add_argument("archivo", help="la grabación, audio o video (absoluta o relativa a los medios)")
+    s.add_argument("--perfil", choices=["voz", "sala"], default="voz", help="voz: en off, de cerca (por defecto) · sala: una charla, de lejos")
+    s.add_argument("--salida", help="dónde dejarla (por defecto, al lado del original)")
+    s.add_argument("--atenuar", type=float, help="dB que baja lo que no es palabra (por defecto, 30 en voz y 12 en sala)")
+    s.add_argument("--lufs", type=float, default=-16.0, help="la sonoridad final (−16; para redes, −14)")
+    g = s.add_argument_group("perfil voz")
+    g.add_argument("--transcripcion", help="el .json de transcribir (por defecto, transcripciones/<nombre>.json)")
+    g.add_argument("--hueco", type=float, help="segundos: huecos más cortos dentro de una frase no se tocan (0.09)")
+    g = s.add_argument_group("perfil sala")
+    g.add_argument("--tramos", help="sólo estos pedazos, uno detrás de otro: desde-hasta separados por coma, en segundos o m:s (516.8-535.75,9:32.3-9:37.3)")
+    g.add_argument("--pausa", help="dónde se oye la sala sin nadie hablando: desde-hasta (por defecto, la pausa más quieta cerca de los tramos)")
+    g.add_argument("--reducir", type=float, help="dB que baja el ruido como mucho, también debajo de la voz (10)")
+    g.add_argument("--canal", choices=["auto", "1", "2", "mezcla"], help="qué micrófono de una grabación estéreo (auto: el que más separa la voz del ruido; "
+                                                                        "mezcla, si cada canal es una persona)")
+    g.add_argument("--eco", action="store_true", help="además, quita cola de la sala (sin modelo; pide dos micrófonos y tarda más)")
+    g.add_argument("--video", nargs="?", const="", metavar="CLIP", help="también el video con el sonido nuevo y la imagen sin recodificar: el mismo de la entrada o, "
+                                                                        "con --tramos, el clip ya cortado")
 
     s = sub.add_parser("comparar", help="anota cuál de dos estilos eligió Miguel al verlos lado a lado (lo usa la galería del panel)",
                        description="anota cuál de dos estilos eligió Miguel al verlos lado a lado en el probador → direccion/COMPARACIONES.json")
@@ -560,7 +575,10 @@ def main() -> None:
                                    "(cámara, cinta VHS, antena, TBC, colorizador, imán, relieve Rutt/Etra, realimentación, televisor de tubo). "
                                    "Ver py/montaje/analogo.py y direccion/ANALOGO.md")
     s.add_argument("entrada", nargs="?", help="el video o la foto (ruta absoluta o dentro de los medios)")
-    s.add_argument("--cadena", help="un estilo de la galería con `comando: analogo`, o la cadena en JSON")
+    s.add_argument("--cadena", help="un estilo de la galería con `comando: analogo`, una receta, un archivo .parche, o la cadena en JSON")
+    s.add_argument("--clavija", action="append", metavar="TEXTO",
+                   help="lo que mueve una perilla por su cuenta, encima de la cadena: \"cinta.tracking = bajo*0.6\"; se repite "
+                        "(qué puede mover: py/montaje/clavijas.py)")
     s.add_argument("--gesto", action="append", metavar="ID",
                    help="un gesto de la galería encima de la cadena (la pausa del VHS, el estrobo de la consola…); se repite")
     s.add_argument("--salida", help="dónde dejarla (por defecto, <entrada>-<cadena>.mp4 al lado)")
@@ -577,12 +595,45 @@ def main() -> None:
     s.add_argument("--recorrido", help="cadenas separadas por coma: un video con cada una sobre el mismo tramo "
                                        "(desde --desde, --segundos cada una), con su nombre; primero, tal cual")
     s.add_argument("--cadenas", action="store_true", help="lista las cadenas de la galería")
+    s.add_argument("--otra", metavar="VIDEO", help="el segundo video (o foto), para las cadenas que mezclan dos (el aparato `otra`)")
+    s.add_argument("--otra-desde", type=float, default=0.0, metavar="SEGUNDO", help="en qué segundo del segundo video se empieza")
+    s.add_argument("--sin-material", type=float, metavar="SEGUNDOS", help="sin video de entrada: la cadena dibuja sola (los osciladores), esos segundos")
+    s.add_argument("--audio", help="con --sin-material: la canción que suena y mueve las clavijas (desde --desde)")
+    s.add_argument("--tamano", default="1280x720", help="con --sin-material: ancho por alto")
+    s.add_argument("--fps", type=int, default=30, help="con --sin-material: cuadros por segundo")
+    s.add_argument("--oir", action="store_true", help="lo que suena en la entrada (las bandas y los golpes), en JSON (lo lee la consola)")
     s.add_argument("--aparatos", action="store_true", help="los aparatos de la mesa con sus perillas, en JSON (lo lee la consola)")
     s.add_argument("--automatizacion", metavar="ARCHIVO",
                    help="los movimientos de las perillas (JSON: una lista de pistas {paso, perilla, puntos}, o un objeto con "
                         "`automatizacion`), grabados en la consola del panel")
     s.add_argument("--golpes", default=None, metavar="PROYECTO",
                    help="los golpes de la canción de ese proyecto, para lo que va al pulso (la consola `al pulso`)")
+
+    s = sub.add_parser("tocar", help="un video por la mesa según una partitura: qué cadena va en cada momento, en segundos, en compases o donde la canción va fuerte",
+                       description="un video por la mesa según una partitura (.mesa): cada línea dice cuándo y qué cadena, y todo sale de una sola "
+                                   "pasada desde el original (ver py/montaje/partitura.py)")
+    s.add_argument("entrada", help="el video (ruta absoluta o dentro de los medios)")
+    s.add_argument("partitura", nargs="?", help="el archivo .mesa")
+    s.add_argument("--ver", action="store_true", help="sólo dice qué cae en cada segundo, sin renderizar")
+    s.add_argument("--proponer", metavar="ARCHIVO", help="escribe una partitura para empezar, desde la canción del video")
+    s.add_argument("--semilla", type=int, default=1, help="con --proponer: otra semilla, otra propuesta")
+    s.add_argument("--golpes", metavar="PROYECTO", help="la canción de ese proyecto (sus golpes y secciones); sin esto, la que suena en el video")
+    s.add_argument("--otra", metavar="VIDEO", help="el segundo video, para las cadenas que mezclan dos")
+    s.add_argument("--otra-desde", type=float, default=0.0, metavar="SEGUNDO", help="en qué segundo del segundo video se empieza")
+    s.add_argument("--salida", help="dónde dejarlo (por defecto, <entrada>-<partitura>.mp4 al lado)")
+    s.add_argument("--alto", type=int, help="alto de la salida (por defecto, el de la entrada)")
+    s.add_argument("--desde", type=float, help="segundo inicial (para probar un pedazo)")
+    s.add_argument("--hasta", type=float, help="segundo final")
+    s.add_argument("--hilos", type=int, help="procesos a la vez")
+
+    s = sub.add_parser("parche", help="una cadena de la mesa escrita en líneas que se leen (aparato, perilla = valor + bajo*0.6), y de vuelta",
+                       description="una cadena de la mesa escrita como parche: un aparato, y debajo sus perillas con lo que las mueve. Lee un estilo, "
+                                   "una receta, un archivo .parche o una cadena JSON (ver py/montaje/parche.py)")
+    s.add_argument("cadena", help="un estilo, una receta, un archivo .parche, la cadena en JSON, o - para leerla de la entrada estándar")
+    s.add_argument("--gesto", action="append", metavar="ID", help="un gesto de la galería encima; se repite")
+    s.add_argument("--clavija", action="append", metavar="TEXTO", help="una clavija más: \"cinta.tracking = bajo*0.6\"; se repite")
+    s.add_argument("--json", action="store_true", help="la cadena en JSON, en vez del parche")
+    s.add_argument("--salida", help="escribirlo a un archivo")
 
     s = sub.add_parser("color", help="las tablas de color (LUT) de la mesa: listarlas o escribirlas a .cube para otro editor",
                        description="las tablas de color (LUT 3D) del aparato `color` de la mesa (ver py/montaje/etalonaje.py)")
@@ -614,9 +665,30 @@ def main() -> None:
 
     a = ap.parse_args()
     if a.comando == "limpiar-voz":
-        from . import voz
+        de_voz = {"--transcripcion": a.transcripcion, "--hueco": a.hueco}
+        de_sala = {"--tramos": a.tramos, "--pausa": a.pausa, "--reducir": a.reducir, "--canal": a.canal, "--eco": a.eco or None, "--video": a.video}
+        sobran = [k for k, v in (de_voz if a.perfil == "sala" else de_sala).items() if v is not None]
+        if sobran:
+            salir(f"{', '.join(sobran)} es del perfil {'voz' if a.perfil == 'sala' else 'sala'} (--perfil {'voz' if a.perfil == 'sala' else 'sala'})")
+        if a.perfil == "sala":
+            from . import sala
 
-        voz.limpiar(a.archivo, a.salida, a.transcripcion, a.atenuar, a.hueco)
+            sala.limpiar(a.archivo, a.salida, a.tramos, a.pausa, 10.0 if a.reducir is None else a.reducir, 12.0 if a.atenuar is None else a.atenuar,
+                         a.canal or "auto", a.eco, a.video, a.lufs)
+        else:
+            from . import voz
+
+            voz.limpiar(a.archivo, a.salida, a.transcripcion, 30.0 if a.atenuar is None else a.atenuar, 0.09 if a.hueco is None else a.hueco, a.lufs)
+        return
+    if a.comando == "tocar":
+        from . import partitura
+
+        partitura.cmd(a)
+        return
+    if a.comando == "parche":
+        from . import parche
+
+        parche.cmd(a)
         return
     if a.comando == "analogo":
         from . import analogo

@@ -1,0 +1,38 @@
+{
+ "nombre": "La luz que entra",
+ "frase": "Un cuarto en penumbra y el sol de la tarde que entra por las rendijas: los rayos se ven en el aire, y el polvo sólo brilla cuando los cruza. A ratos pasa una nube y se apagan un poco.",
+ "para": [
+  "respirar",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "haz",
+    "fuerza": 1.5,
+    "luz": "tarde",
+    "rendijas": 5,
+    "oscurece": 0.6,
+    "ancho": 0.8,
+    "clavijas": {
+     "fuerza": {
+      "azar(4)": 0.4
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "paisajes claros: el rayo no se ve contra un cielo",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

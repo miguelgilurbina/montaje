@@ -1,0 +1,46 @@
+{
+ "nombre": "Nubes en las sombras",
+ "frase": "Por todo lo oscuro de la imagen asoma otra cosa: manchas de índigo y hueso que cambian. Lo claro queda adelante, en oro. El volumen decide cuánto entra.",
+ "para": [
+  "abrir",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "oscilador",
+    "forma": "nubes",
+    "cantidad": 3.0,
+    "avance": 0.12,
+    "entra": "llave",
+    "umbral": 0.3,
+    "clavijas": {
+     "umbral": {
+      "volumen": 0.25
+     }
+    }
+   },
+   {
+    "aparato": "colorizador",
+    "mezcla": 0.75
+   },
+   {
+    "aparato": "pantalla",
+    "brillo": 0.5
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "con un plano muy oscuro: no queda imagen adelante",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

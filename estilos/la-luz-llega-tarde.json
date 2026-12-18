@@ -1,0 +1,31 @@
+{
+ "nombre": "La luz llega tarde",
+ "frase": "Lo claro de la imagen viene de hace un segundo y medio; lo oscuro es ahora. En un corte, la toma nueva entra por las sombras y la anterior se queda un rato en las luces.",
+ "para": [
+  "transición",
+  "abrir"
+ ],
+ "material": "clips",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "tiempo",
+    "mapa": "claro",
+    "atras": 1.4,
+    "suave": 0.3
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "con un solo clip quieto: sólo se nota cuando algo se mueve o hay un corte",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

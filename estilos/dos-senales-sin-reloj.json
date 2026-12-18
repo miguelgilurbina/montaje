@@ -1,0 +1,38 @@
+{
+ "nombre": "Dos señales sin reloj",
+ "frase": "Dos videos enchufados al mismo televisor sin sincronizarse: el segundo rueda, con su barra negra y su color que gira.",
+ "para": [
+  "transición",
+  "abrir"
+ ],
+ "material": "clips",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "otra",
+    "entra": "sin_sincronia",
+    "desde": 10.5
+   },
+   {
+    "aparato": "cinta",
+    "desgaste": 0.3
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "51-dos-fuentes"
+ ],
+ "evitar": [
+  "sin `--otra`: mezcla el video consigo mismo, 10,5 s más adelante (así sale su muestra)",
+  "cuando hay que entender lo que se ve: son dos imágenes a la vez",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

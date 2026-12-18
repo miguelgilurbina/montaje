@@ -1,0 +1,31 @@
+{
+ "nombre": "El corte en anillos",
+ "frase": "El centro va adelante y cada anillo hacia afuera, un poco más atrás en el tiempo. Un corte se vuelve un círculo que se abre; alguien que pasa, se parte en anillos.",
+ "para": [
+  "transición",
+  "subir la energía"
+ ],
+ "material": "clips",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "tiempo",
+    "mapa": "centro",
+    "atras": 1.8,
+    "escalones": 9
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "con un solo clip quieto: sólo se nota cuando algo se mueve o hay un corte",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "titulo": "48 · El grabado: cobre, madera, ácido y golpes",
+ "idea": "Miguel, 2026-12-14: «sacar más filtros y formas de editar y modificar video». Era K6 en PROPUESTAS.md, con su aviso: el más difícil, que las líneas no tiemblen. El aparato: `grabado` en py/montaje/grabado.py; la herramienta que suena al tallar, `grabado` en py/montaje/ruidos.py.",
+ "biblioteca": "probador",
+ "nota": "No tiene montaje propio: los estilos se muestran sobre el banco del probador (sus muestras en /estilos).",
+ "cadenas": [
+  "lamina-de-viaje",
+  "aguafuerte",
+  "xilografia",
+  "xilografia-a-dos-planchas",
+  "puntillado",
+  "piedra-picada",
+  "esgrafiado-en-oro",
+  "la-plancha-que-se-talla"
+ ]
+}

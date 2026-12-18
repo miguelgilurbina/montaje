@@ -1,0 +1,35 @@
+{
+ "nombre": "Autocromo",
+ "frase": "La placa de color de 1907 a contraluz: la imagen hecha de granitos naranjas, verdes y violetas, oscura y quieta. La lámpara de atrás sube y baja despacio.",
+ "para": [
+  "mostrar el archivo",
+  "respirar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "autocromo",
+    "grano": 0.6,
+    "exposicion": 0.5,
+    "luz": 0.5,
+    "clavijas": {
+     "luz": {
+      "lento": 0.25
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "nombre": "Afiche de dos tintas",
+ "frase": "La foto en negro, en puntos gruesos, sobre un fondo que pasa del oro al rojo como si las dos tintas se mezclaran en el rodillo. La mezcla sube y baja despacio, y el bajo la empuja.",
+ "para": [
+  "presentar la marca",
+  "abrir",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "afiche",
+    "tintas": [
+     "#e6b43c",
+     "#b64924"
+    ],
+    "clavijas": {
+     "corre": {
+      "lento": 0.18,
+      "bajo": 0.22
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "nombre": "Cuatro discos",
+ "frase": "La escena entera repartida en cuatro discos de neón, uno al lado del otro. Con el bajo la imagen sube y baja en todos; cada motor, además, pierde el paso por su cuenta y su franja se va sola.",
+ "para": [
+  "destacar",
+  "subir la energía",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "nipkow",
+    "zonas": 4,
+    "pierde": 0.4,
+    "por_minuto": 5.0,
+    "contraste": 0.6,
+    "fase": -0.07,
+    "clavijas": {
+     "fase": {
+      "bajo": 0.035
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "con texto en la imagen: las franjas corridas lo parten",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

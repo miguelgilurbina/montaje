@@ -1,0 +1,36 @@
+{
+ "nombre": "Una plancha en la cal",
+ "frase": "Una sola plancha negra sobre la pared encalada, con su grieta y sus peladuras: sólo quedan las sombras, y los puentes que sostienen lo que se caería.",
+ "para": [
+  "destacar",
+  "presentar la marca"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "estencil",
+    "pared": "cal",
+    "tintas": [
+     "#0b0d12"
+    ],
+    "luces": -0.2,
+    "puentes": 0.6,
+    "nube": 0.6,
+    "cuadros": 8
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "en planos abiertos con muchas cosas chicas: quedan manchas",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

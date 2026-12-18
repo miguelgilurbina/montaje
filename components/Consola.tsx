@@ -6,7 +6,8 @@ import Dial from '@/components/Dial';
 import Marca from '@/components/Marca';
 import {colorDe} from '@/lib/mundos';
 import {Consola as Motor, EN_VIVO, claveLut, type Perillas, type Valor} from '@/lib/consola-gl';
-import {aPistas, fusionar, tipoDe, valorEn, normal, desdeNormal, type PerillaInfo, type Punto, type Tipo} from '@/lib/consola-auto';
+import {aPistas, fusionar, tipoDe, valorEn, normal, desdeNormal, type PerillaInfo, type Pista, type Punto, type Tipo} from '@/lib/consola-auto';
+import {FUENTES, movida, partes, pideBrillo, pideSonido, type Clavijas, type Sonido} from '@/lib/clavijas';
 
 type AparatoInfo = {tipo: string; gesto: boolean; modulo: string; doc: string; perillas: Record<string, PerillaInfo>};
 type CadenaGaleria = {id: string; frase: string; estado: string; aparatos: Record<string, unknown>[]; captura: string; semilla: number};
@@ -20,7 +21,7 @@ type Catalogo = {
   salidas: Salida[];
 };
 
-type Modulo = {id: string; aparato: string; perillas: Perillas; activo: boolean};
+type Modulo = {id: string; aparato: string; perillas: Perillas; activo: boolean; clavijas?: Clavijas};
 type Auto = Record<string, Record<string, Punto[]>>;
 type Mapeo = {entrada: string; canal: number; cc: number; modulo: string; perilla: string};
 type Sesion = {
@@ -45,15 +46,16 @@ function sesionVacia(): Sesion {
 }
 
 /** Los aparatos de una cadena de la galería como módulos de la consola: sus perillas de fábrica con las de la cadena. */
-function modulosDe(cadena: CadenaGaleria, aparatos: Record<string, AparatoInfo>): Modulo[] {
+function modulosDe(cadena: {aparatos: Record<string, unknown>[]}, aparatos: Record<string, AparatoInfo>): Modulo[] {
   return cadena.aparatos
     .filter((a) => typeof a.aparato === 'string' && aparatos[a.aparato as string])
     .map((a) => {
       const info = aparatos[a.aparato as string];
       const perillas: Perillas = {};
       for (const [k, p] of Object.entries(info.perillas)) perillas[k] = p.defecto as Valor;
-      for (const [k, v] of Object.entries(a)) if (k !== 'aparato') perillas[k] = v as Valor;
-      return {id: nuevoId(), aparato: a.aparato as string, perillas, activo: true};
+      for (const [k, v] of Object.entries(a)) if (k !== 'aparato' && k !== 'clavijas') perillas[k] = v as Valor;
+      const clavijas = a.clavijas ? (JSON.parse(JSON.stringify(a.clavijas)) as Clavijas) : undefined;
+      return {id: nuevoId(), aparato: a.aparato as string, perillas, activo: true, ...(clavijas ? {clavijas} : {})};
     });
 }
 
@@ -61,6 +63,25 @@ function fabrica(aparato: string, aparatos: Record<string, AparatoInfo>): Perill
   const perillas: Perillas = {};
   for (const [k, p] of Object.entries(aparatos[aparato]?.perillas ?? {})) perillas[k] = p.defecto as Valor;
   return perillas;
+}
+
+/** La sesión como cadena del motor (lo encendido, y sólo lo que se apartó de fábrica): lo que se renderiza y lo que se
+ * escribe como parche. */
+function cadenaDe(s: Sesion, aparatos: Record<string, AparatoInfo>) {
+  return {
+    aparatos: s.modulos
+      .filter((m) => m.activo)
+      .map((m) => {
+        const salida: Record<string, unknown> = {aparato: m.aparato};
+        for (const [k, v] of Object.entries(m.perillas)) {
+          if (JSON.stringify(v) !== JSON.stringify(aparatos[m.aparato]?.perillas[k]?.defecto)) salida[k] = v;
+        }
+        const conectadas = Object.fromEntries(Object.entries(m.clavijas ?? {}).filter(([, x]) => Object.keys(x).length));
+        if (Object.keys(conectadas).length) salida.clavijas = conectadas;
+        return salida;
+      }),
+    semilla: s.semilla,
+  };
 }
 
 type Toque = {modulo: string; perilla: string; desde: number; ultimo: number; puntos: Punto[]};
@@ -87,6 +108,12 @@ export default function Consola() {
   const [boceto, setBoceto] = useState<'grabando' | 'subiendo' | null>(null);
   const [rotos, setRotos] = useState<string[]>([]);
   const [viendo, setViendo] = useState<string | null>(null);
+  // Las clavijas: qué perilla tiene su agujero abierto, y lo que el motor oyó en la fuente.
+  const [abierta, setAbierta] = useState<{modulo: string; perilla: string} | null>(null);
+  const [sonido, setSonido] = useState<{fuente: string; datos: Sonido | null} | null>(null);
+  // El parche escrito: null si el panel está cerrado.
+  const [parche, setParche] = useState<string | null>(null);
+  const [parcheMal, setParcheMal] = useState<string | null>(null);
   // Hasta leer la sesión guardada no se guarda nada: si no, el estado vacío del primer dibujo la pisaría.
   const [restaurada, setRestaurada] = useState(false);
 
@@ -104,6 +131,12 @@ export default function Consola() {
   grabandoRef.current = grabando;
   const bucleRef = useRef(bucle);
   bucleRef.current = bucle;
+  const sonidoRef = useRef<Sonido | null>(null);
+  sonidoRef.current = sonido && sonido.fuente === s.fuente ? sonido.datos : null;
+  const soloTramoRef = useRef(soloTramo);
+  soloTramoRef.current = soloTramo;
+  const brilloRef = useRef(0);
+  const muestra = useRef<CanvasRenderingContext2D | null>(null);
   const antesRef = useRef(antes);
   antesRef.current = antes;
   const altoRef = useRef(altoVista);
@@ -198,11 +231,34 @@ export default function Consola() {
     }
   }, [s.modulos, s.auto]);
 
-  /** Las perillas de cada módulo en el segundo t: las suyas, lo grabado encima y, si se está tocando, la mano. */
+  // Si algo se mueve con la canción, el motor oye la fuente una vez (las mismas cuentas que el render).
+  const oye = pideSonido(s.modulos.map((m) => m.clavijas));
+  useEffect(() => {
+    const fuente = s.fuente;
+    if (!oye || !fuente || sonido?.fuente === fuente) return;
+    setSonido({fuente, datos: null});
+    setAviso('oyendo la fuente…');
+    fetch(`/api/consola/sonido?fuente=${encodeURIComponent(fuente)}`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(await r.text());
+        const datos = (await r.json()) as Sonido;
+        setSonido({fuente, datos});
+        setAviso(!datos.volumen.length ? 'la fuente no tiene audio: lo que se mueve con la canción se queda quieto' : datos.bpm ? `la fuente va a ${datos.bpm.toFixed(0)} golpes por minuto` : 'la fuente suena, pero sin un pulso claro: `golpe` y `compas` se quedan quietos');
+      })
+      .catch((e) => setAviso((e as Error).message));
+  }, [oye, s.fuente, sonido]);
+
+  /** Las perillas de cada módulo en el segundo t: las suyas, lo grabado encima y, si se está tocando, la mano (`fijas`);
+   * y con lo que las mueve, que es lo que se dibuja (`perillas`). */
   const efectivas = useCallback(
     (t: number) => {
       const {modulos, auto} = sRef.current;
       const v = vivosRef.current;
+      const {entrada, salida} = sRef.current;
+      const tramo = soloTramoRef.current && entrada !== null && salida !== null && salida > entrada;
+      const de = tramo ? entrada : 0;
+      const dura = (tramo ? salida : (video.current?.duration ?? 0)) - de;
+      const ahora = {t, semilla: sRef.current.semilla, sonido: sonidoRef.current, brillo: brilloRef.current, tramo: dura > 0 ? Math.min(1, Math.max(0, (t - de) / dura)) : 0};
       return modulos.map((m) => {
         const perillas: Perillas = {...m.perillas};
         for (const [p, puntos] of Object.entries(auto[m.id] ?? {})) {
@@ -212,7 +268,15 @@ export default function Consola() {
           const k = clave(m.id, p);
           if (k in v) perillas[p] = v[k];
         }
-        return {aparato: m.aparato, perillas, activo: m.activo};
+        const fijas = perillas;
+        const movidas: Perillas = {...perillas};
+        for (const [p, mueven] of Object.entries(m.clavijas ?? {})) {
+          const tipo = tipoDe(aparatos[m.aparato]?.perillas[p] ?? {defecto: null, rango: null});
+          if (tipo.clase !== 'numero' || !Object.keys(mueven).length) continue;
+          const base = fijas[p];
+          movidas[p] = movida(typeof base === 'number' ? base : null, tipo.min, tipo.max, tipo.entero, mueven, ahora);
+        }
+        return {aparato: m.aparato, perillas: movidas, fijas, activo: m.activo};
       });
     },
     [aparatos],
@@ -263,6 +327,22 @@ export default function Consola() {
             }
           }
         }
+        if (pideBrillo(sRef.current.modulos.map((x) => x.clavijas))) {
+          if (!muestra.current) {
+            const c = document.createElement('canvas');
+            c.width = 32;
+            c.height = 18;
+            muestra.current = c.getContext('2d', {willReadFrequently: true});
+          }
+          const g = muestra.current;
+          if (g) {
+            g.drawImage(v, 0, 0, 32, 18);
+            const d = g.getImageData(0, 0, 32, 18).data;
+            let suma = 0;
+            for (let i = 0; i < d.length; i += 4) suma += d[i] + d[i + 1] + d[i + 2];
+            brilloRef.current = suma / (32 * 18 * 3 * 255);
+          }
+        }
         try {
           m.dibujar(v, antesRef.current ? [] : efectivas(t), t, altoRef.current, !v.paused);
         } catch (e) {
@@ -296,7 +376,7 @@ export default function Consola() {
   // ── Las perillas ──
   const tocar = (m: Modulo, p: string) => {
     const k = clave(m.id, p);
-    const actual = efectivas(video.current?.currentTime ?? 0).find((_, i) => sRef.current.modulos[i]?.id === m.id)?.perillas[p] ?? null;
+    const actual = efectivas(video.current?.currentTime ?? 0).find((_, i) => sRef.current.modulos[i]?.id === m.id)?.fijas[p] ?? null;
     setVivos((prev) => ({...prev, [k]: actual}));
     const v = video.current;
     if (grabandoRef.current && v && !v.paused) {
@@ -365,7 +445,7 @@ export default function Consola() {
         const tipo = tipoDe(info);
         const k = clave(m.id, mapa.perilla);
         // Sin salto: la perilla de la pantalla espera a que la física pase por su valor.
-        const actual = normal(tipo, efectivas(video.current?.currentTime ?? 0)[sRef.current.modulos.indexOf(m)]?.perillas[mapa.perilla] ?? null);
+        const actual = normal(tipo, efectivas(video.current?.currentTime ?? 0)[sRef.current.modulos.indexOf(m)]?.fijas[mapa.perilla] ?? null);
         const previa = enganche.current.get(k);
         const enganchada = previa === -1 || Math.abs(n - actual) < 0.03 || (previa !== undefined && (previa - actual) * (n - actual) <= 0);
         if (!enganchada) {
@@ -491,6 +571,62 @@ export default function Consola() {
     });
   };
 
+  // ── Las clavijas ──
+  const conectar = (id: string, perilla: string, f: (antes: Record<string, number>) => Record<string, number>, guardar = true) => {
+    cambiar(
+      (p) => ({
+        ...p,
+        modulos: p.modulos.map((m) => {
+          if (m.id !== id) return m;
+          const clavijas = {...(m.clavijas ?? {}), [perilla]: f(m.clavijas?.[perilla] ?? {})};
+          if (!Object.keys(clavijas[perilla]).length) delete clavijas[perilla];
+          return {...m, clavijas};
+        }),
+      }),
+      guardar,
+    );
+  };
+
+  // ── El parche escrito ──
+  const escribirParche = async () => {
+    if (parche !== null) {
+      setParche(null);
+      return;
+    }
+    setParcheMal(null);
+    if (!s.modulos.some((m) => m.activo)) {
+      setParche('');
+      return;
+    }
+    const r = await fetch('/api/consola/parche', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({cadena: {...cadenaDe(s, aparatos), automatizacion: aPistas(s.modulos, s.auto)}}),
+    });
+    const texto = await r.text();
+    setParche(r.ok ? texto : '');
+    if (!r.ok) setParcheMal(texto);
+  };
+  const aplicarParche = async () => {
+    const r = await fetch('/api/consola/parche', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({texto: parche ?? ''})});
+    if (!r.ok) {
+      setParcheMal(await r.text());
+      return;
+    }
+    const c = (await r.json()) as {aparatos: Record<string, unknown>[]; semilla?: number; automatizacion?: Pista[]};
+    const modulos = modulosDe(c, aparatos);
+    const auto: Auto = {};
+    for (const pista of c.automatizacion ?? []) {
+      const id = modulos[pista.paso]?.id;
+      if (id) auto[id] = {...(auto[id] ?? {}), [pista.perilla]: pista.puntos};
+    }
+    cambiar((p) => ({...p, modulos, auto, midi: [], semilla: c.semilla ?? 1}));
+    setParcheMal(null);
+    setAbierta(null);
+    motor.current?.olvidar();
+    setAviso('el parche quedó en la consola (ctrl+z lo deshace)');
+  };
+
   // ── Sesiones ──
   const guardarSesion = async () => {
     const nombre = nombreSesion.trim().replace(/\s+/g, '-');
@@ -518,19 +654,7 @@ export default function Consola() {
   // ── El render del motor ──
   const renderizar = async () => {
     if (!s.fuente || !s.modulos.some((m) => m.activo)) return;
-    const activos = s.modulos.filter((m) => m.activo);
-    const cadena = {
-      aparatos: activos.map((m) => {
-        const info = aparatos[m.aparato];
-        const salida: Record<string, unknown> = {aparato: m.aparato};
-        // Sólo lo que se apartó del valor de fábrica: la receta queda corta y legible.
-        for (const [k, v] of Object.entries(m.perillas)) {
-          if (JSON.stringify(v) !== JSON.stringify(info?.perillas[k]?.defecto)) salida[k] = v;
-        }
-        return salida;
-      }),
-      semilla: s.semilla,
-    };
+    const cadena = cadenaDe(s, aparatos);
     const tramo = soloTramo && s.entrada !== null && s.salida !== null && s.salida > s.entrada;
     setRender({log: '', corriendo: true, ruta: null});
     try {
@@ -628,7 +752,7 @@ export default function Consola() {
   );
 
   // Lo que muestran los diales: se recalcula con el tiempo, la sesión y la mano (`efectivas` los lee por referencia).
-  const efectivasAhora = useMemo(() => efectivas(tiempo), [efectivas, tiempo, s, vivos]);
+  const efectivasAhora = useMemo(() => efectivas(tiempo), [efectivas, tiempo, s, vivos, sonido, soloTramo]);
 
   if (error && !cat) {
     return (
@@ -800,6 +924,9 @@ export default function Consola() {
           <button type="button" onClick={grabarBoceto} disabled={!s.fuente || boceto === 'subiendo'} className={boceto === 'grabando' ? 'activo' : ''}>
             {boceto === 'grabando' ? '■ parar el boceto' : boceto === 'subiendo' ? 'guardando…' : 'boceto'}
           </button>
+          <button type="button" onClick={escribirParche} className={parche !== null ? 'activo' : ''} title="la cadena escrita en líneas: para leerla, editarla o pasársela a otro">
+            parche
+          </button>
           <span className="tablero-render">
             <label className="tablero-casilla dato">
               alto
@@ -819,6 +946,21 @@ export default function Consola() {
             </button>
           </span>
         </div>
+        {parche !== null ? (
+          <div className="tablero-parche">
+            <textarea value={parche} onChange={(e) => setParche(e.target.value)} spellCheck={false} aria-label="el parche escrito" placeholder={'cinta\n  tracking = 0.1 + bajo*0.6\npantalla'} rows={Math.min(22, Math.max(6, parche.split('\n').length + 1))} />
+            <div>
+              <button type="button" onClick={aplicarParche} disabled={!parche.trim()}>
+                aplicar
+              </button>
+              <button type="button" onClick={() => navigator.clipboard.writeText(parche).then(() => setAviso('parche copiado'), () => setAviso('no se pudo copiar: selecciónalo a mano'))} disabled={!parche.trim()}>
+                copiar
+              </button>
+              <p className="dato">Un aparato por línea y debajo sus perillas; lo que la mueve se suma: + bajo*0.6, - vaiven(8)*0.2.</p>
+            </div>
+            {parcheMal ? <pre className="error">{parcheMal}</pre> : null}
+          </div>
+        ) : null}
         {midiEstado ? <p className="dato">{midiEstado}</p> : null}
         {aviso ? (
           <p className="dato tablero-aviso" onClick={() => setAviso(null)}>
@@ -893,7 +1035,9 @@ export default function Consola() {
         {s.modulos.map((m, i) => {
           const info = aparatos[m.aparato];
           const vivo = EN_VIVO.has(m.aparato) && !rotos.includes(m.aparato);
-          const perillas = efectivasAhora[i]?.perillas ?? m.perillas;
+          const perillas = efectivasAhora[i]?.fijas ?? m.perillas;
+          const enMovimiento = efectivasAhora[i]?.perillas ?? m.perillas;
+          const suya = abierta?.modulo === m.id ? abierta.perilla : null;
           const fijas = Object.entries(info?.perillas ?? {}).filter(([, p]) => tipoDe(p).clase === 'fija');
           return (
             <article key={m.id} className={`tablero-modulo${m.activo ? '' : ' apagado'}`} style={{'--mundo': colorDe(m.aparato)} as React.CSSProperties}>
@@ -919,10 +1063,13 @@ export default function Consola() {
                   const tipo: Tipo = tipoDe(pi);
                   if (tipo.clase === 'fija') return null;
                   const k = clave(m.id, p);
-                  return (
+                  const mueven = m.clavijas?.[p] ?? {};
+                  const conectada = Object.keys(mueven).length > 0;
+                  const dial = (
                     <Dial
                       key={p}
                       nombre={p}
+                      movida={conectada ? normal(tipo, enMovimiento[p] ?? null) : null}
                       tipo={tipo}
                       valor={perillas[p] ?? null}
                       defecto={pi.defecto as Valor}
@@ -936,8 +1083,87 @@ export default function Consola() {
                       onAprender={() => setAprender({modulo: m.id, perilla: p})}
                     />
                   );
+                  if (!pi.clavija) return dial;
+                  return (
+                    <div key={p} className="dial-caja">
+                      {dial}
+                      <button
+                        type="button"
+                        className={`clavija${conectada ? ' conectada' : ''}${suya === p ? ' abierta' : ''}`}
+                        onClick={() => setAbierta(suya === p ? null : {modulo: m.id, perilla: p})}
+                        aria-expanded={suya === p}
+                        aria-label={`clavijas de ${p}${conectada ? `: la mueve ${Object.keys(mueven).join(', ')}` : ''}`}
+                        title={conectada ? `la mueve ${Object.entries(mueven).map(([f, c]) => `${f} ${c > 0 ? '+' : '−'}${Math.abs(c)}`).join(', ')}` : 'conectar algo que la mueva'}
+                      />
+                    </div>
+                  );
                 })}
               </div>
+              {suya ? (
+                <div className="clavijas">
+                  <p>
+                    Qué mueve <b>{suya}</b>
+                  </p>
+                  {Object.entries(m.clavijas?.[suya] ?? {}).map(([fuente, cuanto]) => {
+                    const {nombre, args} = partes(fuente);
+                    const de = FUENTES.find((x) => x.nombre === nombre);
+                    return (
+                      <div key={fuente} className="clavijas-fila">
+                        <span title={de?.que}>{nombre}</span>
+                        {de?.valor !== undefined ? (
+                          <label className="dato">
+                            <input
+                              type="number"
+                              min={de.minimo}
+                              step={de.unidad === 'golpes' ? 1 : 0.1}
+                              defaultValue={Number(args[0] ?? de.valor)}
+                              aria-label={`${de.unidad === 's' ? 'segundos' : 'golpes'} de ${nombre}`}
+                              onBlur={(e) => {
+                                const n = Math.max(de.minimo ?? 0.1, Number(e.target.value) || (de.valor as number));
+                                const nueva = `${nombre}(${[de.unidad === 'golpes' ? Math.round(n) : n, ...args.slice(1)].join(', ')})`;
+                                if (nueva !== fuente) conectar(m.id, suya, (x) => Object.fromEntries(Object.entries(x).map(([f, c]) => [f === fuente ? nueva : f, c])));
+                              }}
+                              onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+                            />
+                            {de.unidad}
+                          </label>
+                        ) : (
+                          <span />
+                        )}
+                        <input
+                          type="range"
+                          min={-1}
+                          max={1}
+                          step={0.01}
+                          value={Math.max(-1, Math.min(1, cuanto))}
+                          aria-label={`cuánto la mueve ${nombre}`}
+                          onPointerDown={() => (historial.current = [...historial.current.slice(-30), sRef.current])}
+                          onChange={(e) => conectar(m.id, suya, (x) => ({...x, [fuente]: Number(e.target.value)}), false)}
+                        />
+                        <span className="dato">{`${cuanto > 0 ? '+' : cuanto < 0 ? '−' : ''}${Math.abs(cuanto).toFixed(2)}`}</span>
+                        <button type="button" onClick={() => conectar(m.id, suya, (x) => Object.fromEntries(Object.entries(x).filter(([f]) => f !== fuente)))} aria-label={`desconectar ${nombre}`}>
+                          ×
+                        </button>
+                      </div>
+                    );
+                  })}
+                  <select
+                    value=""
+                    aria-label={`conectar algo a ${suya}`}
+                    onChange={(e) => {
+                      const de = FUENTES.find((x) => x.nombre === e.target.value);
+                      if (de) conectar(m.id, suya, (x) => ({...x, [de.valor !== undefined ? `${de.nombre}(${de.valor})` : de.nombre]: 0.5}));
+                    }}
+                  >
+                    <option value="">conectar…</option>
+                    {FUENTES.filter((x) => !Object.keys(m.clavijas?.[suya] ?? {}).some((f) => partes(f).nombre === x.nombre)).map((x) => (
+                      <option key={x.nombre} value={x.nombre}>
+                        {x.nombre} · {x.que}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : null}
               {fijas
                 .filter(([, pi]) => typeof pi.defecto === 'string')
                 .map(([k]) => (

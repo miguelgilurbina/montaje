@@ -1595,6 +1595,121 @@ h2.familia-texto {
   white-space: nowrap;
 }
 
+/* ── Las clavijas: el agujero debajo de cada perilla, y lo que entra en él ── */
+
+.dial-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dial-movida {
+  fill: var(--texto);
+  stroke: var(--sala-panel);
+  stroke-width: 1.5;
+}
+
+/* El agujero mide 12 px; el área que se toca, 28. */
+.clavija {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+
+.clavija::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--filete-fuerte);
+  background: var(--sala-hondo);
+}
+
+.clavija:hover::before,
+.clavija.abierta::before {
+  border-color: var(--texto);
+}
+
+.clavija.conectada::before {
+  border-color: var(--mundo, var(--texto));
+  background: var(--mundo, var(--texto));
+}
+
+.clavijas {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--filete);
+  background: var(--sala-hondo);
+  display: grid;
+  gap: 8px;
+}
+
+.clavijas p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.clavijas-fila {
+  display: grid;
+  grid-template-columns: 64px 92px minmax(0, 1fr) 46px auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.clavijas-fila input[type="number"] {
+  width: 52px;
+  margin-right: 4px;
+}
+
+.clavijas-fila input[type="range"] {
+  accent-color: var(--texto);
+  width: 100%;
+  min-width: 0;
+}
+
+.clavijas-fila button {
+  padding: 2px 8px;
+}
+
+.tablero-parche {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tablero-parche textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: 12.5px/1.6 var(--font-dato);
+  color: var(--texto);
+  background: var(--sala-hondo);
+  border: 1px solid var(--filete-fuerte);
+  border-radius: 0;
+  resize: vertical;
+}
+
+.tablero-parche > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tablero-parche p {
+  margin: 0;
+}
+
+.tablero-parche pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
 .dial-si-no {
   cursor: default;
   justify-content: center;

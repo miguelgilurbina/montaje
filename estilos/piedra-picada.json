@@ -1,0 +1,41 @@
+{
+ "nombre": "Piedra picada",
+ "frase": "La imagen sacada a golpes de una piedra oscura: cada golpe deja un punto claro con su sombra, y donde hay luz los golpes se juntan. Lo oscuro es la piedra sin tocar.",
+ "para": [
+  "abrir",
+  "cerrar",
+  "respirar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "picado",
+    "lineas": 110,
+    "dibuja": "luz",
+    "tono": 0.22,
+    "planchas": 6,
+    "contorno": 1.2,
+    "papel": 1.0,
+    "tintas": [
+     "#0f1621",
+     "#eee6d4"
+    ]
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "presentarla como un petroglifo de verdad o junto a uno: es una técnica de imagen, no una pieza del archivo",
+  "con una cara de un quinto del alto o menos: aun con `rasgos`, queda en manchas. Se ve la cara y el gesto, no de quién es; para eso, `aguafuerte`, `lamina-de-viaje` o `esgrafiado-en-oro`"
+ ]
+}

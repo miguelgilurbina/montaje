@@ -1,0 +1,51 @@
+{
+ "nombre": "Las tintas de la canción",
+ "frase": "La imagen pasa a las tintas de Curiana según cuánto suena la canción, y el número de bandas sube con las voces.",
+ "para": [
+  "presentar la marca",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "colorizador",
+    "bandas": 3,
+    "clavijas": {
+     "bandas": {
+      "medio": 0.5
+     },
+     "mezcla": {
+      "volumen": 0.65
+     }
+    },
+    "mezcla": 0.35
+   },
+   {
+    "aparato": "cinta",
+    "formato": "S-VHS",
+    "retraso_croma": 3,
+    "clavijas": {
+     "retraso_croma": {
+      "lento": 0.5
+     }
+    }
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "43-las-clavijas"
+ ],
+ "evitar": [
+  "sin música de fondo o con el video mudo: lo mueve la canción",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

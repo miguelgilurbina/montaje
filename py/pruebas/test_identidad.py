@@ -1,7 +1,10 @@
 """La marca de montaje (py/montaje/identidad.py) y los mundos de aparatos del panel (lib/mundos.ts)."""
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from montaje import analogo, identidad
 

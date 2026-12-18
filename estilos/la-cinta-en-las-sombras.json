@@ -1,0 +1,47 @@
+{
+ "nombre": "La cinta en las sombras",
+ "frase": "Lo claro de la imagen se ve limpio y todo lo oscuro es un VHS gastado, en azul y ocre. Cuando la canción sube, la cinta se come también lo claro.",
+ "para": [
+  "mostrar el archivo",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "cinta",
+    "formato": "EP",
+    "generaciones": 3,
+    "desgaste": 0.6,
+    "tracking": 0.5,
+    "temblor": 2.0
+   },
+   {
+    "aparato": "colorizador",
+    "mezcla": 0.7
+   },
+   {
+    "aparato": "cruce",
+    "donde": "oscuro",
+    "umbral": 0.4,
+    "clavijas": {
+     "umbral": {
+      "volumen": 0.3
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "45-la-imagen-manda"
+ ],
+ "evitar": [
+  "con una imagen pareja, sin claros ni oscuros: entra en todo o en nada",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

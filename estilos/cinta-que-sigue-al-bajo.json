@@ -1,0 +1,49 @@
+{
+ "nombre": "La cinta que sigue al bajo",
+ "frase": "Un VHS gastado en el televisor: cuando el bajo suena, el tracking se suelta y sube la franja de ruido; cuando calla, la imagen se arregla sola.",
+ "para": [
+  "mostrar el archivo",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "cinta",
+    "formato": "EP",
+    "desgaste": 0.3,
+    "tracking": 0.05,
+    "clavijas": {
+     "tracking": {
+      "bajo": 1.2
+     },
+     "temblor": {
+      "bajo": 1.1
+     },
+     "cabezal": {
+      "bajo": 0.8
+     }
+    },
+    "temblor": 0.3,
+    "cabezal": 1.0,
+    "saturacion": 1.15
+   },
+   {
+    "aparato": "pantalla",
+    "mascara_fuerza": 0.2
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "43-las-clavijas"
+ ],
+ "evitar": [
+  "sin música de fondo o con el video mudo: lo mueve la canción",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

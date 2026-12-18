@@ -1,0 +1,29 @@
+{
+ "nombre": "Vitrina de televisores",
+ "frase": "La vitrina de una tienda de noche: la misma señal en una pared de televisores desparejos, cada uno con su color, su retraso y su barra que sube; uno en blanco y negro y uno que perdió la vertical. La luz de las pantallas alumbra los gabinetes.",
+ "para": [
+  "abrir",
+  "cerrar",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "vitrina"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "una imagen que hay que ver entera y grande: cada televisor ocupa un décimo del cuadro"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "nombre": "Barras que respiran",
+ "frase": "Barras de índigo y oro que nacen de una onda y se comban cuando otra, en círculos, las empuja; respiran cada diez segundos. Sin video.",
+ "para": [
+  "abrir",
+  "respirar",
+  "loop"
+ ],
+ "material": "ninguno",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "oscilador",
+    "forma": "circulos",
+    "cantidad": 1.6,
+    "avance": 0.12
+   },
+   {
+    "aparato": "oscilador",
+    "cantidad": 4.0,
+    "giro": 90.0,
+    "avance": 0.1,
+    "mueve": 0.3,
+    "clavijas": {
+     "mueve": {
+      "vaiven(10)": 0.25
+     }
+    }
+   },
+   {
+    "aparato": "colorizador",
+    "tintas": [
+     "#0a0a14",
+     "#1c2a5a",
+     "#2154c5",
+     "#c36712",
+     "#e6b43c",
+     "#f3ead4"
+    ]
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "como único plano por más de 20 s: es un fondo"
+ ]
+}

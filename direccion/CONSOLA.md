@@ -39,13 +39,13 @@ mostrar el gesto rápido. No es el render: es la aproximación y puede perder cu
 ## Qué se ve en vivo
 
 Tienen vista previa: `cinta`, `antena`, `pantalla`, `pelicula`, `tinte`, `imprenta`, `cinetico`, `lente`,
-`consola`, `cruce`, `color` (con la tabla que le da el motor), `iman`, `realimentacion`, `colorizador`, `camara`, `sensor` y `compresion` (`lib/consola-gl.ts`).
+`consola`, `cruce`, `oscilador`, `pliegue`, `contorno`, `desplazar`, `color` (con la tabla que le da el motor), `iman`, `realimentacion`, `colorizador`, `camara`, `sensor` y `compresion` (`lib/consola-gl.ts`).
 
 **La barra** (`cruce`, en `py/montaje/consola.py`) es la T del mezclador: `cantidad` 1 deja salir lo que viene de la
 cadena y 0 el cuadro como entró. Se pone donde termina lo que se mezcla (antes del tubo, que va siempre al final) y
 se graba moviéndola, como cualquier perilla.
 
-Los demás (`placa`, `copia`, `juguete`, `osciloscopio`, `radiofoto`, `hell`, `satelite`, `cascada`, `relieve`,
+Los demás (las pantallas del 46, `nipkow`, `camarita`, `vectores`, `reaccion`, `tiempo`, `otra`, `placa`, `copia`, `juguete`, `osciloscopio`, `radiofoto`, `hell`, `satelite`, `cascada`, `relieve`,
 `proyector`, `tbc`, `osd` y los gestos) se pueden poner en la cadena y girar, pero en la vista previa pasan sin tocar
 la imagen y llevan la marca «sólo en el render».
 
@@ -88,6 +88,35 @@ Dos cosas que conviene saber al automatizar:
   cada cuadro: sale bien, pero más lento.
 - **Lo que recuerda** (realimentación, estela, fósforo, película) se renderiza en orden. Por eso el motor calienta
   cada pedazo con los cuadros de antes.
+
+## Las clavijas
+
+Debajo de cada perilla de número hay un agujero. Al tocarlo se abre lo que la mueve: se elige una fuente (`bajo`,
+`medio`, `agudo`, `volumen`, `golpe`, `compas`, `lento`, `rapido`, `vaiven`, `azar`, `brillo`, `tramo`) y cuánto, de
+−1 a 1 de su recorrido. La perilla se queda donde la dejó la mano; el punto que corre por el anillo es dónde está ahora.
+Se puede mover a mano, grabar y conectar a la vez: lo conectado se suma a lo demás.
+
+- El motor oye la fuente una vez (`analogo --oir`) y la vista previa usa esas mismas cuentas: las bandas y los golpes
+  del render. `lib/clavijas.ts` repite las fórmulas de `py/montaje/clavijas.py`, y una prueba corre los dos.
+- No tienen agujero las opciones ni las perillas de ritmo (`cuadros`, `dura`, `por_minuto`…): con ellas el aparato
+  cuenta el tiempo, y si se movieran solas la imagen saltaría.
+- En la cadena van dentro de su aparato: `{"aparato": "cinta", "tracking": 0.1, "clavijas": {"tracking": {"bajo": 0.6}}}`.
+
+## El parche
+
+El botón **parche** escribe la cadena en líneas que se leen, y la vuelve a armar si se editan:
+
+```
+cinta
+  formato = EP
+  tracking = 0.1 + bajo*0.6
+pantalla
+  curva ~ [[0, 0.02], [5, 0.15]]
+```
+
+`=` es el valor y lo que lo mueve; `~`, lo grabado a mano. Es lo mismo que lee `--cadena mio.parche` y escribe
+`python montaje.py parche <estilo>`: sirve para comparar dos versiones, guardarla con el proyecto o pedirle un cambio a
+quien la escribió.
 
 ## MIDI
 

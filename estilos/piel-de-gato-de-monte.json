@@ -1,0 +1,37 @@
+{
+ "nombre": "Piel de gato de monte",
+ "frase": "La escena pintada en la piel de un animal: oro con manchas negras. Pintas donde hay luz, laberinto en los medios, negro entero en la sombra. El dibujo crece, se acomoda y sigue a lo que se mueve.",
+ "para": [
+  "destacar",
+  "abrir",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "reaccion",
+    "modo": "piel",
+    "tintas": [
+     "#7a3d10",
+     "#f0c860",
+     "#0b0a0c"
+    ],
+    "fuerza": 0.8,
+    "imagen": 0.85
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "con caras chicas o lejanas: una mancha las tapa",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "nombre": "El escáner que se mueve",
+ "frase": "La luz del escáner baja por la imagen mientras alguien mueve la foto sobre el vidrio: lo que arrastra se estira, lo que tiembla ondula y los colores se separan. La luz vuelve y borra la copia. Suena el motor.",
+ "para": [
+  "transición",
+  "destacar",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "unos segundos",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "escaner",
+    "cada": 7.0,
+    "dura": 4.0,
+    "sonido": "motor"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

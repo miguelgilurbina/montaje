@@ -21,6 +21,13 @@ perilla `sonido` de su aparato, así que viaja con la cadena y suena también en
 | `radiofoto` | `tonos` | (2026-11-22) los tonos que dibujan la foto que llega por radio: cada línea, la altura sigue el brillo (1 500 Hz el negro, 2 300 el blanco, 1 200 el sincronismo); el encabezado de la sstv, la franja de fase del fax; la canción baja mientras llega |
 | `dial` | `sintonia` | (2026-11-22) la canción que se va en la estática mientras la aguja busca, el silbido entre emisoras, y vuelve en sintonía |
 | `juguete` | `mecanismo` | (2026-11-23) el juguete óptico: el tambor del zoótropo con el aleteo de las ranuras, el disco que gira, las hojas del libro que pasan, el obturador de la cronofotografía en cada pose |
+| `escaner` | `motor` | (2026-12-14) el escáner de mesa: el relé de la lámpara, el motor de pasos que canta parejo mientras baja la luz y el regreso, más rápido y más agudo |
+| `ventana` | `cuelgue` | (2026-12-14) el computador que se cuelga: la canción se queda pegada en su último pedacito, que se repite, y sigue como si nada |
+| `grabado` | `buril` | (2026-12-14) la plancha que se talla, sólo mientras la imagen se graba: el buril que rasga el cobre, la gubia que saca astillas de la madera, la punta del aguafuerte y el ácido que chispea, el martilleo del picado; al terminar, el golpe de la prensa |
+| `estencil` | `aerosol` | (2026-12-14) la lata que pinta: la bolita que suena al agitarla antes de cada plancha y el soplido de cada barrido; sólo mientras la pared se pinta (`pinta`) |
+| `multigrafo` | `maquina` | (2026-12-14) la vuelta del tambor y la hoja que cae, en cada copia nueva |
+| `nipkow` | `motor` | (2026-12-14) el disco que gira: el motor y el aire que cortan los agujeros, una vez por línea; cuando la imagen se escapa, baja de vueltas |
+| `camarita` | `motor` | (2026-12-14) la cámara de juguete: la canción en la banda angosta que le sobraba al cassette, y el mecanismo que corre a varias veces su velocidad; con las pilas gastadas, más lento y más grave |
 | `rollo` | `proyector` | (2026-11-22) el proyector cuando falla la película: la quema traba el mecanismo y crepita; el cuadro que se corre es la uña que salta las perforaciones; el empalme pasa con un chasquido; la cola es la punta suelta que golpea en el carrete |
 
 Los momentos caen donde caen en la imagen: la misma semilla y el mismo lugar en la cadena (`_paso`, que pasa
@@ -41,8 +48,11 @@ from . import analogo as A
 SONIDOS = {"casetera": ("ninguno", "mecanica"), "antena": ("ninguno", "aire"), "pantalla": ("ninguno", "parlante"),
            "camara": ("ninguno", "microfono"), "compresion": ("ninguno", "llamada"), "rollo": ("ninguno", "proyector"),
            "copia": ("ninguno", "camara"), "imprenta": ("ninguno", "maquina"),
+           "grabado": ("ninguno", "buril"),
            "radiofoto": ("ninguno", "tonos"), "dial": ("ninguno", "sintonia"),
-           "juguete": ("ninguno", "mecanismo")}
+           "juguete": ("ninguno", "mecanismo"), "escaner": ("ninguno", "motor"),
+           "ventana": ("ninguno", "cuelgue"), "estencil": ("ninguno", "aerosol"),
+           "multigrafo": ("ninguno", "maquina"), "nipkow": ("ninguno", "motor"), "camarita": ("ninguno", "motor")}
 
 #: De las capturas donde la llamada rompe la imagen, en cuántas se pierde también el audio.
 PAQUETES_DE_AUDIO = 0.4
@@ -457,6 +467,65 @@ def imprenta(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: i
     return m.salida()
 
 
+# ── El grabado ────────────────────────────────────────────────────────────
+
+#: Lo que suena al tallar cada técnica [sin verificar: puntos de partida para el oído]: cuántos trazos por segundo,
+#: cuánto dura cada uno, en qué banda y a cuántos dB de la canción.
+TRAZOS = {"cobre": (7.0, (0.06, 0.20), (2200, 8500), -22), "madera": (4.0, (0.10, 0.26), (500, 3200), -19),
+          "acido": (8.0, (0.04, 0.16), (3000, 9500), -25), "picado": (13.0, None, (900, 5200), -12)}
+
+
+def trazos_en(p: dict, semilla: int, desde: float, hasta: float) -> list[tuple[float, int, int]]:
+    """Los trazos que suenan en [desde, hasta): (segundo, plancha, cuál). Sólo mientras la plancha se talla
+    (`grabado.avance`): el mismo reloj que la imagen."""
+    if p["tallar"] <= 0:
+        return []
+    por_segundo = TRAZOS[p["tecnica"]][0]
+    sale = []
+    for j in range(max(0, math.floor(desde / p["cada"])), math.ceil(hasta / p["cada"]) + 1):
+        r = np.random.default_rng([semilla, A._num("trazos"), j])
+        t, n = j * p["cada"] + 0.08, 0
+        while t < j * p["cada"] + p["tallar"] - 0.1:
+            if desde <= t < hasta:
+                sale.append((t, j, n))
+            t += (0.55 + 0.9 * r.random()) / por_segundo
+            n += 1
+    return sale
+
+
+def grabado(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """La herramienta sobre la plancha, mientras la imagen se graba (`tallar`), y la prensa cuando queda entera."""
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x) or p["tallar"] <= 0:
+        return x
+    m = _Mezcla(x, t0, sr)
+    s = semilla * 100 + p.get("_paso", 0)
+    fin = t0 + m.n / sr
+    _, dura, banda, db = TRAZOS[p["tecnica"]]
+    for t, plancha, n in trazos_en(p, s, t0 - 0.3, fin):
+        rng = np.random.default_rng([s, A._num("trazo"), plancha, n])
+        nivel = db + 4 * rng.random() - 2
+        if dura is None:                                  # el picado: el martillo sobre el cincel
+            m.poner(golpecito(sr, rng, banda, 0.004, cuerpo=0.35), t, nivel)
+            continue
+        k = int(rng.uniform(*dura) * sr)
+        u = np.arange(k) / max(k - 1, 1)
+        # El filo raspa en la banda de su material y va soltando: entra rápido, sigue con temblor y se corta.
+        raspa = _filtrar(rng.standard_normal(k), "bandpass", banda, sr) * np.minimum(u / 0.12, 1) * (1 - u) ** 0.6
+        raspa *= 1 + 0.5 * np.sin(2 * np.pi * rng.uniform(40, 90) * u * k / sr)
+        m.poner(raspa / (_rms(raspa) + 1e-9), t, nivel)
+    for j in range(max(0, math.floor(t0 / p["cada"]) - 1), math.ceil(fin / p["cada"]) + 1):
+        a, b = j * p["cada"], j * p["cada"] + p["tallar"]
+        rng = np.random.default_rng([s, A._num("prensa"), j])
+        if p["tecnica"] == "acido":                       # el baño: burbujas finas mientras muerde
+            k = int((b - a) * sr)
+            sisea = _filtrar(rng.standard_normal(k), "bandpass", (4500, 11000), sr)
+            sisea *= np.sin(np.pi * np.arange(k) / k) ** 0.5 * (0.6 + 0.4 * (rng.random(k // 400 + 1).repeat(400)[:k] > 0.6))
+            m.poner(sisea / (_rms(sisea) + 1e-9), a, -34)
+        if b < fin:
+            m.poner(golpecito(sr, rng, (90, 900), 0.02, cuerpo=1.2), b, -9)
+    return m.salida()
+
+
 # ── La radio ──────────────────────────────────────────────────────────────
 
 def _tonos_radiofoto(lineas: np.ndarray, modo: str, dura: float, sr: int) -> np.ndarray:
@@ -591,10 +660,170 @@ def juguete(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: in
     return m.salida()
 
 
+# ── La avería: el escáner y el computador que se cuelga ────────────────────
+
+#: Cuánto dura pegado el audio al colgarse, y el pedazo que se repite (4 096 muestras a 44 100 Hz, un búfer común).
+CUELGUE, BUFER = 0.75, 4096 / 44100
+
+
+def motor_de_pasos(n: int, sr: int, rng: np.random.Generator, hz: float) -> np.ndarray:
+    """Un motor de pasos a velocidad fija: cada paso es un golpecito y seguidos cantan una nota con armónicos, que
+    arranca y frena en un instante; debajo, el roce de la correa. RMS 1 en el medio."""
+    t = np.arange(n) / sr
+    rampa = np.clip(np.minimum(t, t[-1] - t) / 0.07, 0, 1) if n else t
+    fase = 2 * np.pi * np.cumsum(hz * (0.55 + 0.45 * rampa) * (1 + 0.002 * np.sin(2 * np.pi * 5.3 * t))) / sr
+    y = sum(a * np.sin(k * fase + rng.uniform(0, 2 * np.pi)) for k, a in ((1, 1.0), (2, 0.55), (3, 0.5), (5, 0.22), (7, 0.1)))
+    y = y * (1 + 0.18 * np.sin(fase / 4))                     # el juego de los engranajes
+    roce = _filtrar(rng.standard_normal(n), "bandpass", (500, 4500), sr)
+    y = y / (_rms(y) + 1e-9) + 0.5 * roce / (_rms(roce) + 1e-9)
+    return y / (_rms(y) + 1e-9) * np.clip(np.minimum(t, t[-1] - t) / 0.015, 0, 1) if n else y
+
+
+def escaner(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """El motor suena mientras la luz se mueve: baja con una nota y vuelve con otra, más aguda y más corta."""
+    from . import averia
+
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("escaner-sonido"), indice])
+    s = semilla * 100 + p.get("_paso", 0)
+    for a, b in averia.momentos_en(s, "escaner", t0, t0 + m.n / sr, p["cada"], p["dura"]):
+        dura = b - a
+        m.poner(clac(sr, rng), a, -16)                        # el relé de la lámpara
+        n = int((averia.QUEDA - averia.BAJA) * dura * sr)
+        m.poner(motor_de_pasos(n, sr, rng, 311.0), a + averia.BAJA * dura, -19)
+        m.poner(motor_de_pasos(int((1 - averia.VUELVE) * dura * sr), sr, rng, 740.0), a + averia.VUELVE * dura, -19)
+        m.poner(golpecito(sr, rng, (300, 3000), 0.004, cuerpo=0.7), b, -17)      # y el carro que llega a su tope
+    return m.salida()
+
+
+def ventana(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """Cuando el computador se cuelga, la tarjeta de sonido sigue leyendo el último búfer: el mismo pedazo de canción,
+    una y otra vez. Después la canción sigue donde iba, no donde se quedó."""
+    from . import averia
+
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    y = x.astype(np.float64).copy()
+    s = semilla * 100 + p.get("_paso", 0)
+    bufer = int(BUFER * sr)
+    for a, _ in averia.momentos_en(s, "ventana", t0, t0 + len(x) / sr, p["cada"], p["dura"]):
+        i = int(round((a - t0) * sr))
+        j = min(len(x), i + int(CUELGUE * sr))
+        if i < bufer or j <= i:
+            continue
+        pegado = np.resize(x[i - bufer:i], (j - i, x.shape[1])).astype(np.float64)
+        suelta = int(0.02 * sr)                               # vuelve sin clic
+        peso = np.clip((j - i - np.arange(j - i)) / suelta, 0, 1)[:, None]
+        y[i:j] = 0.8 * pegado * peso + x[i:j] * (1 - peso)
+    return y.astype(np.float32)
+
+
+# ── La gráfica popular (2026-12-14) ────────────────────────────────────────
+
+def estencil(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """La lata, donde la imagen se pinta (`popular.pasadas`): la bolita contra el metal mientras se agita y, en cada
+    barrido, el soplido, que baja un poco al dar la vuelta."""
+    from .popular import BARRIDOS, ENTRE_PLANCHAS, TINTAS_PARED, pasadas
+
+    if p.get("sonido", "ninguno") == "ninguno" or p["pinta"] <= 0 or not len(x):
+        return x
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("estencil-sonido"), indice])
+    for empieza, dura in pasadas(p, len(p["tintas"] or TINTAS_PARED[p["pared"]])):
+        for k in range(5):                                             # la bolita: de ida y de vuelta
+            n = int(0.05 * sr)
+            tt = np.arange(n) / sr
+            f = 3100 * rng.uniform(0.92, 1.08)
+            toque = (np.sin(2 * np.pi * f * tt) + 0.6 * np.sin(2 * np.pi * 1.83 * f * tt)) * np.exp(-tt / 0.007)
+            t = t0 + empieza - ENTRE_PLANCHAS + 0.04 + 0.07 * k + rng.uniform(-0.008, 0.008)
+            m.poner(toque / np.abs(toque).max(), t, -8 - 3 * (k % 2))
+        n = int((dura + 0.06) * sr)
+        tt = np.arange(n) / sr
+        u = np.clip(tt / dura, 0, 1) * BARRIDOS
+        lleno = np.clip(tt / 0.02, 0, 1) * np.clip((dura + 0.06 - tt) / 0.05, 0, 1) * (0.55 + 0.45 * np.sin(np.pi * (u % 1)) ** 0.6)
+        soplo = _filtrar(rng.standard_normal(n), "bandpass", (1800, 12000), sr) + 0.5 * _filtrar(rng.standard_normal(n), "bandpass", (350, 900), sr)
+        m.poner(soplo / (_rms(soplo) + 1e-9) * lleno, t0 + empieza, -11)
+    return m.salida()
+
+
+def multigrafo(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """Cada copia nueva: la vuelta de la manivela y el tambor mientras la hoja sale, y la hoja que se acomoda en la pila."""
+    from .popular import CAE
+
+    if p.get("sonido", "ninguno") == "ninguno" or p["hoja"] <= 0 or not len(x):
+        return x
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("multigrafo-sonido"), indice])
+    for j in range(1, int(m.n / sr / p["hoja"]) + 1):
+        t = t0 + j * p["hoja"]
+        m.poner(golpecito(sr, rng, (120, 1100), 0.010, cuerpo=0.9), t - 0.10, -6)          # el tambor
+        n = int(CAE * sr)
+        roce = _filtrar(rng.standard_normal(n), "bandpass", (1600, 8000), sr) * np.sin(np.pi * np.arange(n) / n) ** 0.8
+        m.poner(roce / (_rms(roce) + 1e-9), t, -15)                                        # la hoja que sale
+        m.poner(golpecito(sr, rng, (300, 3500), 0.006), t + CAE, -8)                       # y cae en la pila
+    return m.salida()
+
+
+# ── Los aparatos raros ────────────────────────────────────────────────────
+
+def nipkow(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """El disco girando debajo de la canción. Cada agujero corta el aire: a 30 líneas y 12,5 vueltas, 375 veces por
+    segundo. La fase del motor es la de la imagen (`rarezas.fase_del_motor`): donde la imagen se pasea, el tono se mueve."""
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    from .rarezas import VUELTAS, fase_del_motor
+
+    m = _Mezcla(x, t0, sr)
+    rng = np.random.default_rng([semilla, A._num("nipkow-sonido"), indice])
+    t = t0 + np.arange(m.n) / sr
+    rejilla = np.arange(t0, t0 + m.n / sr + 0.1, 0.02)
+    fase = fase_del_motor(rejilla, p, semilla * 100 + p.get("_paso", 0), 0)
+    giro = 2 * np.pi * (VUELTAS * p["lineas"] * t + 6 * np.interp(t, rejilla, fase))
+    aire = _filtrar(rng.standard_normal(m.n), "bandpass", (200, 2400), sr)
+    vuelta = 0.7 + 0.3 * np.sin(2 * np.pi * VUELTAS * t)
+    y = (0.5 * np.sin(giro) + 0.22 * np.sin(2 * giro) + 0.1 * np.sin(3 * giro)) * vuelta + 0.8 * aire / (_rms(aire) + 1e-9) * vuelta * 0.5
+    m.poner(y / (_rms(y) + 1e-9), t0, -27)
+    m.poner(motor(m.n, sr, rng, 25.0), t0, -33)
+    return m.salida()
+
+
+def camarita(x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:
+    """La cámara de juguete: el video se llevaba casi toda la cinta, y al sonido le quedaba una banda angosta. El
+    mecanismo, pegado al micrófono, se oye siempre."""
+    if p.get("sonido", "ninguno") == "ninguno" or not len(x):
+        return x
+    from .rarezas import _escalon
+
+    n = len(x)
+    rng = np.random.default_rng([semilla, A._num("camarita-sonido"), indice])
+    t = t0 + np.arange(n) / sr
+    # Las pilas: lo fijo, o lo que les queda si es una clavija la que las gasta de punta a punta (`tramo`).
+    gastada = np.full(n, float(p["pilas"]))
+    cuanto = (p.get("_clavijas") or {}).get("pilas", {}).get("tramo", 0.0)
+    if cuanto and p.get("_fin") and p["_fin"] > t0:
+        gastada = np.clip(gastada + cuanto * (t - t0) / (p["_fin"] - t0), 0, 1)
+    floja = _escalon(gastada, 0.15, 1.0)
+    vel = 1 - 0.45 * floja
+    ref = _referencia(x)
+    mono = _filtrar(_filtrar(x.mean(axis=1), "highpass", 260, sr), "lowpass", 3600, sr)
+    mono = np.tanh(mono / (ref * 2.2)) * ref * 2.2
+    tiembla = 1 + 0.12 * np.sin(2 * np.pi * np.cumsum(7.5 * vel) / sr) * (0.4 + floja)
+    fase = 2 * np.pi * np.cumsum(vel) / sr
+    maquina = sum(a * np.sin(f * fase) for f, a in ((118, 1.0), (236, 0.6), (472, 0.4), (1890, 0.16)))
+    roce = _filtrar(rng.standard_normal(n), "bandpass", (700, 5000), sr)
+    maquina = maquina / (_rms(maquina) + 1e-9) + 0.7 * roce / (_rms(roce) + 1e-9)
+    queda = 1 - 0.75 * _escalon(gastada, 0.5, 1.0)
+    y = mono * tiembla * queda * 1.15 + maquina * ref * _db(-25) * (1 - 0.8 * _escalon(gastada, 0.95, 1.0))
+    return np.repeat(y[:, None], x.shape[1], axis=1).astype(np.float32)
+
+
 #: Para `analogo._audio_de_aparatos`: el ruido de cada aparato que lo tiene aquí.
 RUIDOS = {"casetera": casetera, "antena": antena, "pantalla": pantalla, "camara": camara, "compresion": llamada, "rollo": rollo,
-          "copia": copia, "imprenta": imprenta, "radiofoto": radiofoto, "dial": dial,
-          "juguete": juguete}
+          "copia": copia, "imprenta": imprenta, "radiofoto": radiofoto, "dial": dial, "juguete": juguete,
+          "escaner": escaner, "ventana": ventana, "grabado": grabado, "estencil": estencil,
+          "multigrafo": multigrafo, "nipkow": nipkow, "camarita": camarita}
 
 
 def sonido(nombre: str, x: np.ndarray, p: dict, semilla: int, t0: float, sr: int, indice: int) -> np.ndarray:

@@ -1,0 +1,37 @@
+{
+ "nombre": "La siesta bajo el árbol",
+ "frase": "La luz que se cuela por la copa de un mango: redondeles de sol y sombras de hojas que se mecen sobre la escena, y se agitan cuando viene la ráfaga, que se oye.",
+ "para": [
+  "respirar",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "sombra",
+    "de": "hojas",
+    "luz": "sol",
+    "fuerza": 0.78,
+    "sol": 0.8,
+    "viento": 0.9,
+    "giro": 20,
+    "cielo": 0.85,
+    "sonido": "ambiente"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "material nocturno: no hay sol que se cuele",
+  "un cielo con nubes ocupando medio cuadro: el aparato reconoce el cielo liso, no el otro",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "titulo": "42 · La voz en una sala",
+ "idea": "Que una charla grabada con un celular desde el público se entienda mejor y sin el ruido de la sala, sin dejar las pausas mudas. Miguel: «¿no tenemos herramienta para arreglar un poco el audio? mejorarlo y cortar los ruidos atmosféricos».",
+ "fuentes": [],
+ "nota": "No tiene montaje: es el perfil `sala` de `limpiar-voz` (py/montaje/sala.py), probado con una charla de 24 minutos que no está en el repo."
+}

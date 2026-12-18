@@ -1,0 +1,38 @@
+{
+ "nombre": "Treinta líneas de neón",
+ "frase": "La televisión de antes de la televisión: una ventana alta y angosta en lo oscuro, treinta líneas curvas, todo naranja. La imagen se pasea y a ratos se escapa hacia arriba, inclinada, hasta que alguien frena el disco. Suena el motor.",
+ "para": [
+  "abrir",
+  "mostrar el archivo",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "nipkow",
+    "zonas": 1,
+    "pierde": 0.5,
+    "por_minuto": 6.0,
+    "sonido": "motor",
+    "clavijas": {
+     "x": {
+      "lento": 0.5
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "con un plano lleno de detalle chico: en treinta líneas sólo se lee una cara, una figura o un horizonte",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

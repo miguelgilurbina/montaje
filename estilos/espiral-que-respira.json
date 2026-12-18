@@ -1,0 +1,48 @@
+{
+ "nombre": "La espiral que respira",
+ "frase": "La cámara que mira su monitor, con el zoom y el giro que van y vienen despacio: las estelas de lo claro se abren para un lado y para el otro y cambian de color.",
+ "para": [
+  "respirar",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "realimentacion",
+    "mezcla": 0.9,
+    "contraste": 1.06,
+    "zoom": 0.94,
+    "clavijas": {
+     "zoom": {
+      "vaiven(9)": 0.22
+     },
+     "giro": {
+      "vaiven(13, triangulo)": 0.6
+     },
+     "tono": {
+      "azar(3)": 0.5
+     }
+    },
+    "giro": 0.0,
+    "tono": 25.0
+   },
+   {
+    "aparato": "pantalla",
+    "mascara": "puntos"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "43-las-clavijas"
+ ],
+ "evitar": [
+  "un plano de menos de 5 s: el vaivén no alcanza a verse",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

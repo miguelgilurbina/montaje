@@ -19,6 +19,10 @@ se encadena con la cámara antes y con la cinta después, como en la sala de edi
 `dura_golpes` golpes; como la sincronía con la música del MX50. Al pulso necesita los golpes: `analogo --golpes
 <proyecto>` (el probador pasa los del banco).
 
+Desde el 2026-12-14 la barra también sabe **dónde** (`donde`): lo que hizo la cadena entra sólo en lo claro, en lo
+oscuro, en lo que tiene color, en lo que se mueve o en los bordes de la imagen que entró (`al_reves`: en todo lo demás).
+El mapa sale de `mapas.py`.
+
 `cruce` es la barra del mezclador (la T del MX50 entre A y B), desde el 2026-11-23, para la consola de diales del
 panel: `cantidad` 1 deja salir lo que viene de la cadena y 0 el cuadro como entró; en el medio, los dos fundidos. Va
 donde termina lo que se mezcla (antes del tubo, si hay: la salida del mezclador entra al televisor) y se mueve a mano
@@ -37,12 +41,12 @@ from . import analogo as A
 EFECTOS = ("mosaico", "estrobo", "multi", "pintura", "negativo", "llave")
 
 POR_DEFECTO = {
-    "cruce": {"cantidad": 1.0},
+    "cruce": {"cantidad": 1.0, "donde": "todo", "umbral": 0.5, "suave": 0.3, "al_reves": False},
     "consola": {"efecto": "mosaico", "cuando": "siempre", "por_minuto": 4.0, "dura": 2.0, "bloque": 16, "cada": 4,
                 "celdas": 3, "niveles": 4, "umbral": 0.35, "memoria": 4.0, "golpes_cada": "compas", "dura_golpes": 1.0},
 }
 RANGOS = {
-    "cruce": {"cantidad": (0, 1)},
+    "cruce": {"cantidad": (0, 1), "donde": ("todo", "claro", "oscuro", "color", "movimiento", "borde"), "umbral": (0, 1), "suave": (0, 1)},
     "consola": {"efecto": EFECTOS, "cuando": ("siempre", "a ratos", "al pulso"), "por_minuto": (0, 60), "dura": (0.2, 10),
                 "bloque": (2, 96), "cada": (1, 60), "celdas": (2, 4), "niveles": (2, 12), "umbral": (0, 1),
                 "memoria": (0.5, 7), "golpes_cada": ("compas", "golpe", "pico"), "dura_golpes": (0.1, 8)},
@@ -59,6 +63,8 @@ def _al_pulso(ctx, p: dict) -> float | None:
 
 def errores(nombre: str, a: dict) -> list[str]:
     mal = []
+    if nombre == "cruce" and not isinstance(a.get("al_reves", False), bool):
+        mal.append("cruce.al_reves: sí o no")
     for k in ("cada", "celdas", "niveles"):
         if k in a and (isinstance(a[k], bool) or not isinstance(a[k], int)):
             mal.append(f"consola.{k}: un número entero")
@@ -69,10 +75,14 @@ CONSEJO = {"consola": "baja `celdas` o `cada` del multi, `cada` del estrobo o la
 
 
 def calentar(pasos: list[tuple[str, dict]], fps: float, solo: int | None = None) -> int:
-    """El estrobo guarda su cuadro; el multi, sus celdas; la llave, su memoria. Con `solo`, sólo el aparato de ese
-    lugar de la cadena."""
+    """El estrobo guarda su cuadro; el multi, sus celdas; la llave, su memoria; la barra, lo que se movió hace poco. Con
+    `solo`, sólo el aparato de ese lugar de la cadena."""
     n = 0
     for i, (nombre, p) in enumerate(pasos):
+        if nombre == "cruce" and p["donde"] == "movimiento" and (solo is None or i == solo):
+            from .mapas import CUADROS_DE_MOVIMIENTO
+
+            n = max(n, CUADROS_DE_MOVIMIENTO + 1)
         if nombre != "consola" or (solo is not None and i != solo):
             continue
         if p["efecto"] == "estrobo":
@@ -163,11 +173,17 @@ def consola(img: np.ndarray, p: dict, ctx) -> np.ndarray:
 
 
 def cruce(img: np.ndarray, p: dict, ctx) -> np.ndarray:
-    """La barra: el cuadro como entró a la cadena (`ctx.original`) fundido con lo que salió de ella."""
+    """La barra: el cuadro como entró a la cadena (`ctx.original`) fundido con lo que salió de ella; con `donde`, sólo en
+    una parte de la imagen (lo claro, lo oscuro, lo que tiene color, lo que se mueve, los bordes: `mapas.py`)."""
     c = float(p["cantidad"])
     original = getattr(ctx, "original", None)
-    if c >= 1 or original is None:
+    if original is None or (c >= 1 and p["donde"] == "todo"):
         return img
+    if p["donde"] != "todo":
+        from . import mapas
+
+        m = mapas.mapa_de(p["donde"], original, p["umbral"], p["suave"], ctx)
+        c = (c * (1 - m if p["al_reves"] else m))[..., None]
     if img.shape[:2] != original.shape[:2]:   # lo digital puede haber cambiado el tamaño (el 4:3 del celular)
         img = A._encajar(img, original.shape[0], original.shape[1], ctx.encuadre)
     return (original * (1 - c) + img * c).astype(np.float32)

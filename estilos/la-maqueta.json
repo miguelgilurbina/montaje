@@ -1,0 +1,37 @@
+{
+ "nombre": "La maqueta",
+ "frase": "El pueblo, el puerto o la playa como una maqueta sobre una mesa: una franja nítida y lo demás borroso, los colores de pintura de juguete y todo moviéndose a saltitos. La franja se pasea.",
+ "para": [
+  "abrir"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "maqueta",
+    "franja": 0.55,
+    "ancho": 0.14,
+    "foco": 1.15,
+    "color": 0.8,
+    "cuadros": 10,
+    "clavijas": {
+     "franja": {
+      "vaiven(12)": 0.16
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "49-optica-y-aire"
+ ],
+ "evitar": [
+  "primeros planos y caras: una cara no parece una maqueta, parece fuera de foco",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

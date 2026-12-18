@@ -1,0 +1,39 @@
+{
+ "nombre": "Xilografía a dos planchas",
+ "frase": "Dos maderas: una de ocre con las luces sacadas a la gubia, que dejan ver el papel, y encima la negra con las sombras. Las dos no calzan del todo y la veta se ve en las dos.",
+ "para": [
+  "presentar la marca",
+  "abrir",
+  "destacar"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "grabado",
+    "tecnica": "madera",
+    "lineas": 54,
+    "tono": 0.6,
+    "planchas": 6,
+    "tintas": [
+     "#f3ead4",
+     "#07090d",
+     "#c36712"
+    ]
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "48-grabado"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "con planos muy cargados de cosas chicas: el cuchillo las junta en una mancha",
+  "con una cara de un quinto del alto o menos: aun con `rasgos`, queda en manchas. Se ve la cara y el gesto, no de quién es; para eso, `aguafuerte`, `lamina-de-viaje` o `esgrafiado-en-oro`"
+ ]
+}

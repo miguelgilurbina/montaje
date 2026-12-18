@@ -1,0 +1,33 @@
+{
+ "nombre": "Dibujado por el haz",
+ "frase": "Pantalla de vectores: un solo punto de luz verde recorre los bordes de la escena y los deja encendidos un instante. Las esquinas brillan más, y entre un trazo y otro se adivina el salto.",
+ "para": [
+  "abrir",
+  "destacar",
+  "respirar"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "vectores",
+    "trazo": 1.4,
+    "puntos": 0.9,
+    "saltos": 0.4,
+    "persistencia": 0.5
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "con una imagen desenfocada o de niebla: no hay borde que dibujar",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

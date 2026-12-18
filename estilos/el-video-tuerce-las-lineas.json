@@ -1,0 +1,51 @@
+{
+ "nombre": "El video tuerce las líneas",
+ "frase": "Sólo se ven líneas, y las líneas dibujan el video: donde la imagen es clara, la onda va adelantada. El bajo las tuerce más.",
+ "para": [
+  "transición",
+  "abrir"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "oscilador",
+    "cantidad": 11.0,
+    "giro": 14.0,
+    "clavijas": {
+     "giro": {
+      "lento": 0.06
+     },
+     "mueve": {
+      "bajo": 0.15
+     }
+    },
+    "avance": 0.25,
+    "mueve": 0.5,
+    "suave": 0.35
+   },
+   {
+    "aparato": "colorizador",
+    "tintas": [
+     "#07090d",
+     "#26396a",
+     "#c36712",
+     "#e6b43c",
+     "#f3ead4"
+    ]
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "cuando hace falta reconocer a alguien: quedan las formas grandes, no las caras",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "nombre": "Roto en el golpe",
+ "frase": "La imagen limpia, y cada dos golpes la señal entera se rompe de una vez y se recompone. El desastre entra y sale con la canción.",
+ "para": [
+  "transición",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "antena",
+    "nieve": 0.3,
+    "desenganche": 0.55
+   },
+   {
+    "aparato": "cinta",
+    "formato": "LP",
+    "tracking": 0.8,
+    "temblor": 2.0
+   },
+   {
+    "aparato": "colorizador",
+    "mezcla": 0.7
+   },
+   {
+    "aparato": "cruce",
+    "cantidad": 0.0,
+    "clavijas": {
+     "cantidad": {
+      "golpe(2)": 1.2
+     }
+    }
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "43-las-clavijas"
+ ],
+ "evitar": [
+  "sin música de fondo o con el video mudo: lo mueve la canción",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

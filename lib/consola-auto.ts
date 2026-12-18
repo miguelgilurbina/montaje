@@ -4,7 +4,7 @@ import type {Valor} from '@/lib/consola-gl';
 
 export type Punto = [number, Valor];
 
-export type PerillaInfo = {defecto: unknown; rango: unknown[] | null; entero?: boolean};
+export type PerillaInfo = {defecto: unknown; rango: unknown[] | null; entero?: boolean; clavija?: boolean};
 
 export type Tipo =
   | {clase: 'numero'; min: number; max: number; entero: boolean; bipolar: boolean}

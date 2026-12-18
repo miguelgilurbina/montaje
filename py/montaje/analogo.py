@@ -40,6 +40,14 @@ Y los que no trabajan en la señal sino en la imagen (2026-11-21), en sus módul
 | `sensor` | la cámara digital temprana: el celular, la webcam, la de bolsillo, la MiniDV | `digital.py` |
 | `compresion` | el códec: bloques, lo que no se actualiza, el cuadro clave, los errores que se arrastran | `digital.py` |
 | `consola` | la consola de mezcla de los 90: mosaico, estrobo, multi, pintura, negativo, llave (siempre, a ratos o al pulso) | `consola.py` |
+| `oscilador`, `pliegue`, `contorno` | el sintetizador: la imagen que sale de una onda, la curva de tonos doblada y los bordes (2026-12-14) | `osciladores.py` |
+| `tiempo`, `desplazar` | los mapas: cada punto muestra su instante, o se corre de su lugar, según una imagen (2026-12-14) | `mapas.py` |
+| `otra` | el mezclador de A y B: un segundo video en la cadena (2026-12-14) | `mezclador.py` |
+| `orden`, `regrabado`, `escaner`, `lectura`, `ventana` | el archivo que se rompe (2026-12-14): los pixeles ordenados, el JPEG guardado cientos de veces, la foto que se mueve en el escáner, los bytes mal leídos, la ventana que deja su rastro | `averia.py` |
+| `lluvia`, `sombra`, `buceo`, `haz`, `maqueta`, `mano` | lo que hay entre la cámara y la escena: el vidrio mojado, la sombra de las hojas o de la persiana, el fondo del mar, la luz con polvo, el foco de maqueta y el pulso de quien la lleva (2026-12-14) | `intemperie.py` |
+| `estencil`, `afiche`, `multigrafo`, `recorte`, `picado` | la gráfica popular: planchas y aerosol en la pared, el afiche de dos tintas mezcladas, la hoja de mimeógrafo, el papel cortado y el picado (2026-12-14) | `popular.py` |
+| `coloreada`, `autocromo` | el color hecho a mano: la foto pintada con anilinas y la placa de féculas de 1907 (2026-12-14) | `anilinas.py` |
+| `nipkow`, `camarita`, `vectores`, `reaccion` | los aparatos raros: la televisión de disco, la cámara de juguete de cassette, el haz que dibuja contornos y la piel que crece (2026-12-14) | `rarezas.py` |
 | `proyector` | la película proyectada en la pared o en la sábana: la mancha de luz, el trapecio, el cuarto oscuro | `proyeccion.py` |
 
 Y uno de señal en su propio módulo: `casetera` (la pausa, rebobinar, el arranque en azul, el entrelazado), en
@@ -62,6 +70,9 @@ color) y con qué semilla:
 
     {"aparatos": [...], "captura": "peine", "semilla": 3}
 
+Cualquier perilla de número puede moverse sola: con el bajo, el golpe, un vaivén, el azar, la luz del cuadro
+(`"clavijas"`, dentro del aparato: `clavijas.py`). Y cualquier cadena se puede escribir y leer en líneas (`parche.py`).
+
 Entre aparatos la señal viaja **compuesta** (luma y color en un solo cable) cuando así salía del aparato:
 la cinta y la antena entregan señal compuesta, y quien la recibe la separa con su filtro. Ahí nacen el
 arcoíris y los puntos que caminan. La `pantalla` va siempre al final.
@@ -79,6 +90,10 @@ mismo resultado, y los pedazos se procesan en paralelo sin que se note la costur
     python montaje.py analogo <video> --recorrido vhs-de-la-casa,antena-lejana --desde 3 --segundos 6
     python montaje.py analogo --cadenas                                     # las cadenas de la galería
     python montaje.py analogo <render de p> --cadena consola-al-pulso --golpes <p>   # lo que va al pulso de su canción
+    python montaje.py analogo <video> --cadena vhs-de-la-casa --clavija "cinta.tracking = bajo*0.6"   # la mueve el bajo
+    python montaje.py analogo <video> --otra <otro video> --cadena otra-imagen-en-las-sombras   # dos videos (mezclador.py)
+    python montaje.py analogo --sin-material 20 --audio cancion.mp3 --cadena tunel-de-rayos   # imagen sin video: sale de la onda
+    python montaje.py analogo <video> --cadena mio.parche                   # la cadena escrita en líneas (parche.py)
 
 La entrada es una ruta (absoluta o dentro de los medios). Sale `<nombre>-<cadena>.mp4` al lado, con el
 audio de la entrada. Una foto sale como video de `--segundos`. Con `--ventana`, la cadena sólo entra en
@@ -91,8 +106,10 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
+import tempfile
 import time
 import zlib
 from collections import deque
@@ -102,6 +119,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import clavijas
 from .rutas import MEDIOS, RAIZ, salir
 
 # ── La norma: NTSC-M ────────────────────────────────────────────────────────
@@ -321,6 +339,8 @@ class Contexto:
         self.entrada = None
         # El cuadro como entró a la cadena, antes de cualquier aparato (lo pone `procesar_cuadro`).
         self.original = None
+        # Cuánto suena el audio de la entrada, por bandas (`clavijas.envolventes`), para lo que se mueve con la música.
+        self.sonido: dict | None = None
 
     def rng(self, *extra) -> np.random.Generator:
         return np.random.default_rng([self.semilla, self.paso, self.k, *(_num(x) for x in extra)])
@@ -972,9 +992,16 @@ def pantalla(s: Senal, p: dict, ctx: Contexto) -> np.ndarray:
 APARATOS = {"camara": camara, "osd": osd, "cinta": cinta, "antena": antena, "tbc": tbc, "colorizador": colorizador,
             "iman": iman, "relieve": relieve, "realimentacion": realimentacion, "pantalla": pantalla}
 CAPTURAS = ("peine", "muesca")
-# Qué es cada aparato de señal, en una línea (la consola del panel lo muestra en su tarjeta). Los de imagen lo dicen
-# en la primera línea de su módulo.
+# Qué es cada aparato de señal, en una línea (la consola del panel lo muestra en su tarjeta), y el de los módulos que
+# traen varios. Los demás de imagen lo dicen en la primera línea de su módulo.
 DESCRIPCION = {
+    "estencil": "El esténcil: la imagen en pocas planchas con sus puentes, en aerosol sobre la pared de bloque o encalada.",
+    "afiche": "El afiche: la foto en negro, en trama gruesa, sobre dos o tres tintas que se mezclan en el rodillo.",
+    "multigrafo": "La hoja de mimeógrafo: línea y rayas en violeta, azul o negro, y una copia nueva, más pálida, cada tanto.",
+    "recorte": "El papel cortado: papeles de color apilados, cada uno con su sombra.",
+    "picado": "El papel picado: la imagen calada en hojas de seda colgadas, con la luz detrás y el viento.",
+    "coloreada": "La foto en blanco y negro coloreada a mano con anilinas, pegada en el álbum.",
+    "autocromo": "El autocromo (1907): la placa de color hecha de granos de almidón naranjas, verdes y violetas.",
     "camara": "La cámara de tubo o de los 90: la mancha clara sobre las luces, los blancos que se queman, el ruido y la estela.",
     "osd": "Los letreros de la cámara y la casetera en pantalla: la fecha, la hora, REC, PLAY.",
     "cinta": "La cinta de video (VHS, Betamax, Video8): el color corrido, el temblor, el tracking, la costura del cabezal "
@@ -987,6 +1014,13 @@ DESCRIPCION = {
     "realimentacion": "La cámara que mira su propio monitor: lo de antes vuelve más chico, girado y corrido de color.",
     "pantalla": "El televisor de tubo: el vidrio curvo, las líneas de barrido, la máscara de fósforos, el resplandor y "
                 "la persistencia.",
+    # Los seis de la intemperie comparten módulo: cada uno dice lo suyo.
+    "lluvia": "Un vidrio mojado delante de la cámara: gotas que son lentes, que corren y dejan su camino en el vaho.",
+    "sombra": "La luz que pasa por algo antes de llegar: las hojas de un árbol, una palma, una persiana, una ventana.",
+    "buceo": "La escena en el fondo del mar: el agua que se come el rojo, las redes de luz que bailan y los rayos.",
+    "haz": "La luz que entra por un lado y se ve en el aire, con el polvo que brilla adentro.",
+    "maqueta": "El foco de algo chico: una franja nítida, los colores de juguete y el movimiento a saltitos.",
+    "mano": "La cámara llevada por una persona: el pulso, el paso y el barrido de cada movimiento.",
 }
 
 # ── Los aparatos de imagen: la película y lo digital ───────────────────────
@@ -1001,16 +1035,18 @@ def _imagen() -> dict:
     de mezcla: su `APARATOS`) y los de señal que no están aquí (la casetera: su `SENAL`)."""
     global _IMAGEN
     if _IMAGEN is None:
-        from . import (aire, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, imprenta, juguetes, optica,
-                       pelicula, proyeccion, radio, rollo)
+        from . import (aire, anilinas, averia, casetera, cinemudo, cinetico, consola, digital, etalonaje, fotografia, grabado, imprenta,
+                       intemperie, juguetes, mapas, mezclador, optica, osciladores, pantallas, pelicula, popular, proyeccion, radio,
+                       rarezas, rollo)
 
         _IMAGEN = {}
-        for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio,
-                  aire, digital, consola, casetera):
+        for m in (optica, pelicula, rollo, cinemudo, etalonaje, proyeccion, fotografia, juguetes, imprenta, cinetico, radio, aire, digital,
+                  consola, casetera, osciladores, mapas, mezclador, pantallas, averia, grabado, intemperie, popular, anilinas, rarezas):
             _IMAGEN.update(getattr(m, "APARATOS", {}))
             APARATOS.update(getattr(m, "SENAL", {}))
             POR_DEFECTO.update(m.POR_DEFECTO)
             RANGOS.update(m.RANGOS)
+            DESCRIPCION.update(getattr(m, "DESCRIPCION", {}))
             _MODULOS_IMAGEN.append(m)
         APARATOS.update(_IMAGEN)
     return _IMAGEN
@@ -1053,7 +1089,7 @@ def errores(cadena) -> list[str]:
         if nombre == "pantalla" and n != len(c["aparatos"]) - 1:
             mal.append("la pantalla va al final de la cadena")
         for k, v in a.items():
-            if k == "aparato":
+            if k in ("aparato", "clavijas"):
                 continue
             if k not in POR_DEFECTO[nombre]:
                 mal.append(f"{nombre}: no tiene la perilla `{k}` (tiene: {', '.join(POR_DEFECTO[nombre])})")
@@ -1070,6 +1106,11 @@ def errores(cadena) -> list[str]:
             m = a.get("mezcla", POR_DEFECTO[nombre]["mezcla"]) * a.get("contraste", POR_DEFECTO[nombre]["contraste"])
             if isinstance(m, (int, float)) and m >= 0.97:
                 mal.append(f"realimentacion: mezcla × contraste = {m:.2f}; desde 0,97 lo claro no se apaga nunca")
+            elif isinstance(a.get("clavijas"), dict) and not clavijas.errores(nombre, a, POR_DEFECTO[nombre], RANGOS[nombre]):
+                m = max(e["mezcla"] * e["contraste"] for e in clavijas.extremos(_perillas(a), RANGOS[nombre], a["clavijas"]))
+                if m >= 0.97:
+                    mal.append(f"realimentacion: sus clavijas llevan mezcla × contraste hasta {m:.2f}; desde 0,97 lo claro no se apaga "
+                               "nunca: baja la perilla o cuánto la mueven")
         if nombre == "antena":
             fantasmas = a.get("fantasma", [])
             if isinstance(fantasmas, list) and any(isinstance(x, list) and x and isinstance(x[0], (int, float))
@@ -1091,11 +1132,12 @@ def errores(cadena) -> list[str]:
                     mal.append(f"osd: «{item['lugar']}» no es {' / '.join(LUGARES)}")
         modulo = _modulo(nombre)
         if modulo is not None:
-            mal.extend(modulo.errores(nombre, a))
+            mal.extend(modulo.errores(nombre, {k: v for k, v in a.items() if k != "clavijas"}))
+        mal.extend(clavijas.errores(nombre, a, POR_DEFECTO[nombre], RANGOS.get(nombre, {})))
     if not mal:
         mal.extend(errores_de_automatizacion(c))
     if not mal:  # lo que sólo se ve mirando la cadena entera (a 30 cuadros por segundo; `procesar` mira los del video)
-        mal.extend(_revisar_memoria([(a["aparato"], {**POR_DEFECTO[a["aparato"]], **a}) for a in c["aparatos"]], 30.0))
+        mal.extend(_revisar_memoria([(a["aparato"], _perillas(a)) for a in c["aparatos"]], 30.0))
     return mal
 
 
@@ -1201,6 +1243,38 @@ def _con_automatizacion(p: dict, t: float) -> dict:
     return {**p, **{pista["perilla"]: valor_en(pista, t) for pista in pistas}}
 
 
+def _en_este_instante(nombre: str, p: dict, ctx: Contexto) -> dict:
+    """Las perillas del paso en este cuadro: las de la cadena, con lo grabado a mano, con lo que mueven sus clavijas."""
+    p = _con_automatizacion(p, ctx.t)
+    conectadas = p.get("_clavijas")
+    if not conectadas:
+        return p
+
+    def de(fuente: str) -> float:
+        clave = ("clavija", fuente)
+        guardado = ctx.estado.get(clave)
+        if guardado is None or guardado[0] != ctx.k:   # una vez por cuadro, aunque mueva varias perillas
+            brillo = float(ctx.original[::8, ::8].mean()) if fuente == "brillo" and ctx.original is not None else 0.0
+            dura = (ctx.fin - ctx.inicio) if ctx.fin is not None else 0.0
+            tramo = float(np.clip((ctx.t - ctx.inicio) / dura, 0, 1)) if dura > 0 else 0.0
+            guardado = (ctx.k, clavijas.valor(fuente, ctx.t, ctx.semilla, ctx.musica, ctx.sonido, brillo, tramo))
+            ctx.estado[clave] = guardado
+        return guardado[1]
+
+    return clavijas.mover(p, RANGOS[nombre], conectadas, de)
+
+
+def _perillas(a: dict) -> dict:
+    """Las perillas de un aparato de la cadena, completas, con sus clavijas aparte (`_clavijas`)."""
+    nombre = a["aparato"]
+    p = {**POR_DEFECTO[nombre], **{k: v for k, v in a.items() if k not in ("aparato", "clavijas")}}
+    p = json.loads(json.dumps(p))
+    if a.get("clavijas"):
+        p["_clavijas"] = json.loads(json.dumps(a["clavijas"]))
+        p["_enteras"] = [k for k in a["clavijas"] if _es_entero(POR_DEFECTO[nombre][k])]
+    return p
+
+
 def aparatos_json() -> dict:
     """Todos los aparatos de la mesa con sus perillas (el valor de fábrica y el rango): lo que la consola dibuja como
     diales. `tipo`: señal (trabaja en la señal de video) o imagen (en la imagen); `doc`: la primera línea de su módulo."""
@@ -1212,7 +1286,8 @@ def aparatos_json() -> dict:
         perillas = {}
         for k, v in POR_DEFECTO[nombre].items():
             r = RANGOS.get(nombre, {}).get(k)
-            perillas[k] = {"defecto": v, "rango": list(r) if r is not None else None, "entero": _es_entero(v)}
+            perillas[k] = {"defecto": v, "rango": list(r) if r is not None else None, "entero": _es_entero(v),
+                           "clavija": r is not None and not isinstance(r[0], str) and k not in clavijas.DE_RITMO}
         sale[nombre] = {"tipo": "imagen" if nombre in imagen else "señal", "gesto": nombre in GESTOS,
                         "modulo": m.__name__.split(".")[-1] if m is not None else "analogo", "doc": doc, "perillas": perillas}
     return sale
@@ -1246,8 +1321,7 @@ def preparar(cadena) -> tuple[list[tuple[str, dict]], str, int]:
     pasos = []
     pistas = _pistas_por_paso(c)
     for n, a in enumerate(c["aparatos"]):
-        p = {**POR_DEFECTO[a["aparato"]], **{k: v for k, v in a.items() if k != "aparato"}}
-        p = json.loads(json.dumps(p))
+        p = _perillas(a)
         if n in pistas:   # las perillas que se mueven: arrancan en su primer valor (lo que suena usa ése)
             p["_auto"] = [{**pista, "_entero": _es_entero(POR_DEFECTO[a["aparato"]].get(pista["perilla"]))}
                           for pista in pistas[n]]
@@ -1273,17 +1347,41 @@ def _memorias(pasos: list[tuple[str, dict]], fps: float) -> tuple[list[tuple[str
     for n, (nombre, p) in enumerate(pasos):
         m = _modulo(nombre)
         if m is not None:
-            w = m.calentar(pasos, fps, solo=n)
+            w = max(m.calentar([*pasos[:n], (nombre, q), *pasos[n + 1:]], fps, solo=n) for q in _peores(nombre, p))
             if w:
                 exactas.append((nombre, w))
-        elif nombre == "realimentacion":
-            ganancia = min(0.97, max(p["mezcla"] * p["contraste"], 0.05))
-            se_apaga += int(math.ceil(math.log(0.01) / math.log(ganancia))) + 2
-        elif nombre == "camara" and p["estela"]:
-            se_apaga += int(math.ceil(math.log(0.01) / math.log(p["estela"]))) + 1
-        elif nombre == "pantalla" and p["persistencia"]:
-            se_apaga += int(math.ceil(math.log(0.01) / math.log(p["persistencia"]))) + 1
+        else:
+            se_apaga += max(_lo_que_se_apaga(nombre, q) for q in _peores(nombre, p))
     return exactas, se_apaga
+
+
+def _peores(nombre: str, p: dict) -> list[dict]:
+    """Las perillas como están y en los extremos a donde las llevan lo grabado y las clavijas: un pedazo se calienta
+    para el peor caso. (Antes se miraba sólo el primer valor de lo grabado: una realimentación que subía a mano podía
+    dejar costura.)"""
+    casos = [p]
+    if p.get("_auto"):
+        for cual in (min, max):
+            q = dict(p)
+            for pista in p["_auto"]:
+                valores = [v for _, v in pista["puntos"]]
+                if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in valores):
+                    q[pista["perilla"]] = cual(valores)
+            casos.append(q)
+    if p.get("_clavijas"):
+        casos += [e for q in list(casos) for e in clavijas.extremos(q, RANGOS[nombre], p["_clavijas"])]
+    return casos
+
+
+def _lo_que_se_apaga(nombre: str, p: dict) -> int:
+    if nombre == "realimentacion":
+        ganancia = min(0.97, max(p["mezcla"] * p["contraste"], 0.05))
+        return int(math.ceil(math.log(0.01) / math.log(ganancia))) + 2
+    if nombre == "camara" and p["estela"]:
+        return int(math.ceil(math.log(0.01) / math.log(p["estela"]))) + 1
+    if nombre == "pantalla" and p["persistencia"]:
+        return int(math.ceil(math.log(0.01) / math.log(p["persistencia"]))) + 1
+    return 0
 
 
 def calentar(pasos: list[tuple[str, dict]], fps: float = 30.0) -> int:
@@ -1356,7 +1454,7 @@ def procesar_cuadro(rgb8: np.ndarray, pasos, captura: str, ctx: Contexto) -> np.
     s = None
     for n, (nombre, p) in enumerate(pasos):
         ctx.paso = n
-        p = _con_automatizacion(p, ctx.t)
+        p = _en_este_instante(nombre, p, ctx)
         if nombre in imagen:
             if s is not None:
                 img, s = _de_senal(s, captura, alto, ancho), None
@@ -1382,7 +1480,7 @@ def cuadro(rgb: np.ndarray, pasos, captura: str, ctx: Contexto) -> np.ndarray:
     s = Senal(*a_yiq(rgb), ctx.k)
     for n, (nombre, p) in enumerate(pasos):
         ctx.paso = n
-        p = _con_automatizacion(p, ctx.t)
+        p = _en_este_instante(nombre, p, ctx)
         if nombre == "pantalla":
             return pantalla(s, p, ctx)
         s = APARATOS[nombre](s, p, ctx)
@@ -1498,18 +1596,29 @@ def _leer(entrada: Path, info: dict, a: int, n: int, alto: int, ancho: int):
         proc.wait()
 
 
+def _cerca(t: float, capa: dict, fps: float) -> bool:
+    """¿Falta menos para que se abra una ventana de lo que la cadena necesita para calentarse?"""
+    if capa["ventanas"] is None:
+        return True
+    antes = (capa["calentar"] + 1) / fps + capa["fundido"]
+    return any(a - antes <= t < b for a, b in capa["ventanas"])
+
+
 def _pedazo(tarea: dict) -> str:
     """Un pedazo del video, en un proceso aparte: lee sus cuadros (más los de calentar), los pasa por la
     cadena y los escribe en su propio archivo."""
-    pasos, captura, semilla = tarea["pasos"], tarea["captura"], tarea["semilla"]
     alto, ancho, fps = tarea["alto"], tarea["ancho"], float(Fraction(tarea["fps"]))
-    a, b, cal = tarea["a"], tarea["b"], tarea["calentar"]
-    desde = max(0, a - cal)
-    ctx = Contexto(semilla, fps, alto, ancho)
-    ctx.musica = tarea.get("musica")
-    ctx.inicio = tarea["k0"] / fps
-    ctx.fin = tarea["k_fin"] / fps if tarea.get("k_fin") is not None else None
-    ctx.entrada = tarea["entrada"]
+    a, b = tarea["a"], tarea["b"]
+    capas = tarea["capas"]
+    desde = max(0, a - max((c["calentar"] for c in capas), default=0))
+    contextos = []
+    for c in capas:
+        ctx = Contexto(c["semilla"], fps, alto, ancho)
+        ctx.musica, ctx.sonido = tarea.get("musica"), tarea.get("sonido")
+        ctx.inicio = tarea["k0"] / fps
+        ctx.fin = tarea["k_fin"] / fps if tarea.get("k_fin") is not None else None
+        ctx.entrada = tarea["entrada"]
+        contextos.append(ctx)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ancho}x{alto}",
            "-r", tarea["fps"], "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
            "-c:v", "libx264", "-preset", "medium", "-crf", str(tarea["crf"]), "-threads", "2", "-pix_fmt", "yuv420p",
@@ -1518,22 +1627,27 @@ def _pedazo(tarea: dict) -> str:
     try:
         for n, rgb8 in enumerate(_leer(Path(tarea["entrada"]), tarea["info"], tarea["origen"] + desde, b - desde, alto, ancho)):
             k = desde + n
-            ctx.k, ctx.t = tarea["k0"] + k, (tarea["k0"] + k) / fps
-            e = envolvente(k / fps, tarea["ventanas"], tarea["fundido"])
-            if e <= 0 and k >= a and not cal:
-                enc.stdin.write(np.ascontiguousarray(rgb8).tobytes())
-                continue
-            # Lo que tiene memoria (estela, realimentación, fósforo) sigue andando fuera de las ventanas: si no, al
-            # abrir una la memoria dependería de dónde cayó la costura entre pedazos.
-            sale = procesar_cuadro(rgb8, pasos, captura, ctx)
-            if k < a:
-                continue
-            if e <= 0:
-                enc.stdin.write(np.ascontiguousarray(rgb8).tobytes())
-                continue
-            if e < 1:
-                sale = (sale.astype(np.float32) * e + rgb8.astype(np.float32) * (1 - e) + 0.5).astype(np.uint8)
-            enc.stdin.write(sale.tobytes())
+            sale = rgb8
+            for c, ctx in zip(capas, contextos):   # de abajo hacia arriba: cada cadena parte del video, no de la anterior
+                if k < a - c["calentar"]:
+                    continue
+                e = envolvente(k / fps, c["ventanas"], c["fundido"])
+                # Lo que tiene memoria (estela, realimentación, fósforo) sigue andando fuera de las ventanas: si no, al
+                # abrir una la memoria dependería de dónde cayó la costura entre pedazos. Lejos de una ventana no hace
+                # falta: con lo que `calentar` pide antes de abrirla, llega igual.
+                if e <= 0 and not (c["calentar"] and _cerca(k / fps, c, fps)):
+                    continue
+                if c["pasos"]:
+                    ctx.k, ctx.t = tarea["k0"] + k, (tarea["k0"] + k) / fps
+                    hecho = procesar_cuadro(rgb8, c["pasos"], c["captura"], ctx)
+                else:   # «limpio»: el video tal cual, por encima de lo que haya debajo
+                    hecho = rgb8
+                if e >= 1:
+                    sale = hecho
+                elif e > 0:
+                    sale = (hecho.astype(np.float32) * e + sale.astype(np.float32) * (1 - e) + 0.5).astype(np.uint8)
+            if k >= a:
+                enc.stdin.write(np.ascontiguousarray(sale).tobytes())
     finally:
         enc.stdin.close()
         err = enc.stderr.read().decode(errors="replace")
@@ -1601,9 +1715,17 @@ def cadena_de_tecnica(t: dict, estilos: list[dict] | None = None) -> dict:
 def resolver_cadena(texto: str, gestos: list[str] | tuple = ()):
     """Un estilo de la galería con `comando: analogo`, o la cadena escrita en JSON; con `gestos`, los gestos de la
     galería encima, en orden (`--gesto pausa-del-vhs`)."""
+    from . import parche
+
     texto = texto.strip()
     todos = None
-    if texto.startswith(("[", "{")):
+    ruta = parche.es_archivo(texto)
+    if ruta is not None:
+        try:
+            cadena, nombre = parche.leer(ruta.read_text(encoding="utf-8-sig")), ruta.stem
+        except ValueError as err:
+            salir(f"{ruta.name} tiene errores:\n  " + str(err).replace("\n", "\n  "))
+    elif texto.startswith(("[", "{")):
         try:
             cadena, nombre = _normalizar_cadena(json.loads(texto)), "cadena"
         except json.JSONDecodeError as err:
@@ -1678,6 +1800,23 @@ def al_pulso(ctx: Contexto, cada: str, dura_golpes: float) -> float | None:
     return u if u < 1 else None
 
 
+def sin_material(carpeta: Path, segundos: float, tamano: str = "1280x720", fps: int = 30, audio: Path | None = None,
+                 desde: float = 0.0) -> Path:
+    """Un video negro que hace de entrada, para una cadena que dibuja sola (los osciladores). Con `audio`, lleva ese
+    tramo de la canción: es lo que suena en la salida y lo que mueve las clavijas."""
+    m = re.fullmatch(r"(\d+)x(\d+)", tamano.strip().lower())
+    if not m or not all(64 <= int(x) <= 3840 for x in m.groups()):
+        salir(f"«{tamano}» no es un tamaño: va ancho por alto, 1280x720")
+    destino = carpeta / "sin-material.mp4"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s={int(m[1]) // 2 * 2}x{int(m[2]) // 2 * 2}:r={fps}:d={segundos:.3f}"]
+    if audio is not None:
+        cmd += ["-ss", f"{desde:.3f}", "-t", f"{segundos:.3f}", "-i", str(audio), "-map", "0:v", "-map", "1:a:0", "-c:a", "aac", "-b:a", "256k"]
+    r = subprocess.run([*cmd, "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(destino)], capture_output=True, text=True)
+    if r.returncode:
+        salir(f"no pude armar la entrada: {r.stderr.strip()[-300:]}")
+    return destino
+
+
 def ruta_entrada(texto: str) -> Path:
     r = Path(texto)
     for candidato in (r, MEDIOS / r):
@@ -1689,11 +1828,18 @@ def ruta_entrada(texto: str) -> Path:
 def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None, hasta: float | None = None,
              segundos: float = 6.0, fps_foto: str = "30", alto: int | None = None, ventanas=None, fundido: float = 0.5,
              hilos: int | None = None, crf: int = 16, pedazo: int = 48, callado: bool = False,
-             musica: dict | None = None) -> Path:
+             musica: dict | None = None, capas: list[dict] | None = None) -> Path:
     """La entrada (video o foto) pasada por la cadena → `salida`, con el audio de la entrada. `musica`: los golpes
-    de la canción (`musica_de`), para lo que va al pulso."""
-    pasos, captura, semilla = preparar(cadena)
-    _sin_golpes(pasos, musica)
+    de la canción (`musica_de`), para lo que va al pulso. Con `capas`, varias cadenas en una sola pasada, cada una en sus
+    ventanas: [{cadena (None: el video tal cual), ventanas, fundido}], la última encima (lo usa `partitura.py`)."""
+    pedidas = capas if capas is not None else [{"cadena": cadena, "ventanas": ventanas, "fundido": fundido}]
+    listas = []
+    for c in pedidas:
+        pasos, captura, semilla = preparar(c["cadena"]) if c["cadena"] is not None else ([], "peine", 1)
+        _sin_golpes(pasos, musica)
+        listas.append({"pasos": pasos, "captura": captura, "semilla": semilla, "ventanas": c["ventanas"], "fundido": c["fundido"]})
+    todos = [x for c in listas for x in c["pasos"]]
+    sonido = None
     if _es_foto(entrada):
         from PIL import Image
 
@@ -1711,6 +1857,7 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
         if abs(float(Fraction(info["fps"])) / float(Fraction(info["fps_r"])) - 1) > 0.01:
             salir(f"{entrada.name} tiene cuadros por segundo variables: pásalo antes a fijos (sus copias de trabajo ya lo son)")
         info["fps"] = info["fps_r"]
+    musica, sonido = clavijas.oir(entrada, info, clavijas.fuentes_de(todos), musica)
     fps = Fraction(info["fps"])
     ancho, alto_ = info["ancho"], info["alto"]
     if alto:
@@ -1723,9 +1870,12 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
         total = min(total, info["cuadros"] - a0)
     if total <= 0:
         salir("no queda ningún cuadro entre esos segundos")
-    cal = calentar(pasos, float(fps))
-    for mal in _revisar_memoria(pasos, float(fps)):  # más memoria que el tope dejaría costuras
-        salir(mal)
+    for c in listas:
+        for mal in _revisar_memoria(c["pasos"], float(fps)):  # más memoria que el tope dejaría costuras
+            salir(mal)
+        c["calentar"] = calentar(c["pasos"], float(fps))
+        c["ventanas"] = [(a - (desde or 0), b - (desde or 0)) for a, b in c["ventanas"]] if c["ventanas"] else None
+    cal = max((c["calentar"] for c in listas), default=0)
     hilos = hilos or max(1, min(12, (os.cpu_count() or 4) - 2))
     # Pedazos chicos si el video es corto (que trabajen todos los procesos), de hasta `pedazo` cuadros si no.
     pedazo = int(np.clip(math.ceil(total / hilos), 8, pedazo))
@@ -1734,10 +1884,8 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
     temporal = salida.parent / f".{salida.stem}-pedazos"
     shutil.rmtree(temporal, ignore_errors=True)
     temporal.mkdir(parents=True)
-    vent = [(a - (desde or 0), b - (desde or 0)) for a, b in ventanas] if ventanas else None
     tareas = [{"entrada": str(entrada), "info": info, "origen": a0, "k0": a0, "k_fin": a0 + total, "a": a, "b": min(total, a + pedazo),
-               "calentar": cal, "pasos": pasos, "captura": captura, "semilla": semilla, "alto": alto_, "ancho": ancho,
-               "fps": info["fps"], "crf": crf, "ventanas": vent, "fundido": fundido, "musica": musica,
+               "capas": listas, "alto": alto_, "ancho": ancho, "fps": info["fps"], "crf": crf, "musica": musica, "sonido": sonido,
                "salida": str(temporal / f"{a:07d}.mp4")} for a in range(0, total, pedazo)]
     inicio = time.time()
     hechos = 0
@@ -1767,12 +1915,15 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista)]
         # Cada uno sabe su lugar en la cadena (`_paso`: la semilla de sus eventos es la de la imagen) y a cuántas
         # capturas por segundo va el sensor que tiene antes (`_cps`: la llamada pierde paquetes por captura).
-        sonidos = [(nombre, {**p_, "_paso": n, "_cps": _capturas_antes(pasos, n, float(fps)), "_fin": (a0 + total) / float(fps),
-                                   "_entrada": str(entrada)})
-                   for n, (nombre, p_) in enumerate(pasos) if p_.get("sonido", "ninguno") != "ninguno"]
-        if info["audio"] and sonidos:
+        suenan = []
+        for c in listas:
+            sonidos = [(nombre, {**p_, "_paso": n, "_cps": _capturas_antes(c["pasos"], n, float(fps)), "_fin": (a0 + total) / float(fps),
+                                       "_entrada": str(entrada)})
+                       for n, (nombre, p_) in enumerate(c["pasos"]) if p_.get("sonido", "ninguno") != "ninguno"]
+            suenan.append({**c, "sonidos": sonidos})
+        if info["audio"] and any(c["sonidos"] for c in suenan):
             cmd += ["-i", str(_audio_de_aparatos(entrada, temporal, (desde or 0.0) + info.get("desfase", 0.0), a0 / float(fps),
-                                                 total / float(fps), sonidos, semilla, vent, fundido, float(fps))),
+                                                 total / float(fps), suenan, float(fps))),
                     "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
         elif info["audio"]:
             cmd += ["-ss", f"{(desde or 0) + info.get('desfase', 0.0):.6f}", "-t", f"{total / fps:.6f}", "-i", str(entrada),
@@ -1790,11 +1941,10 @@ def procesar(entrada: Path, salida: Path, cadena, *, desde: float | None = None,
     return salida
 
 
-def _audio_de_aparatos(entrada: Path, carpeta: Path, corte: float, t0: float, dura: float, sonidos: list[tuple[str, dict]],
-                       semilla: int, ventanas, fundido: float, fps: float = 30.0) -> Path:
-    """El audio de la entrada pasado por los aparatos que suenan (la cinta, el micrófono del celular…), sólo
-    dentro de las ventanas si las hay. `corte`: desde dónde se lee en el archivo; `t0`: a qué segundo de la imagen
-    corresponde (para que el temblor y las arrugas caigan donde caen en la imagen)."""
+def _audio_de_aparatos(entrada: Path, carpeta: Path, corte: float, t0: float, dura: float, capas: list[dict], fps: float = 30.0) -> Path:
+    """El audio de la entrada pasado por los aparatos que suenan (la cinta, el micrófono del celular…), los de cada capa
+    (`sonidos`) sólo dentro de sus ventanas si las tiene. `corte`: desde dónde se lee en el archivo; `t0`: a qué segundo de
+    la imagen corresponde (para que el temblor y las arrugas caigan donde caen en la imagen)."""
     import soundfile as sf
 
     crudo, sale = carpeta / "audio.wav", carpeta / "audio-cinta.wav"
@@ -1803,21 +1953,25 @@ def _audio_de_aparatos(entrada: Path, carpeta: Path, corte: float, t0: float, du
     if r.returncode:
         salir(f"no pude leer el audio de {entrada.name}: {r.stderr.strip()[-300:]}")
     x, _ = sf.read(crudo, dtype="float32", always_2d=True)
-    y = x
     from . import ruidos
 
-    for n, (nombre, p) in enumerate(sonidos):
-        if nombre == "cinta":
-            y = sonido_de_cinta(y, p, semilla, t0, indice=n)
-        elif nombre in ruidos.RUIDOS:   # la casetera, la antena, la pantalla, la cámara, la llamada (2026-11-22)
-            y = ruidos.sonido(nombre, y, {**p, "_fps": fps}, semilla, t0, SR_AUDIO, n)
-        else:
-            y = _modulo(nombre).sonido(nombre, y, {**p, "_fps": fps}, semilla, t0, SR_AUDIO, n)
-    if ventanas:
-        rejilla = np.arange(0, dura + 0.01, 0.01)
-        e = np.interp(np.arange(len(x)) / SR_AUDIO, rejilla, [envolvente(s, ventanas, fundido) for s in rejilla])[:, None]
-        y = x * (1 - e) + y * e
-    sf.write(sale, np.clip(y, -1, 1), SR_AUDIO, subtype="FLOAT")
+    mezcla = x
+    for c in capas:
+        y = x
+        for n, (nombre, p) in enumerate(c["sonidos"]):
+            if nombre == "cinta":
+                y = sonido_de_cinta(y, p, c["semilla"], t0, indice=n)
+            elif nombre in ruidos.RUIDOS:   # la casetera, la antena, la pantalla, la cámara, la llamada (2026-11-22)
+                y = ruidos.sonido(nombre, y, {**p, "_fps": fps}, c["semilla"], t0, SR_AUDIO, n)
+            else:
+                y = _modulo(nombre).sonido(nombre, y, {**p, "_fps": fps}, c["semilla"], t0, SR_AUDIO, n)
+        if not c["ventanas"]:
+            mezcla = y
+        elif y is not x or mezcla is not x:   # una capa callada también cuenta: tapa lo que suene debajo
+            rejilla = np.arange(0, dura + 0.01, 0.01)
+            e = np.interp(np.arange(len(x)) / SR_AUDIO, rejilla, [envolvente(s, c["ventanas"], c["fundido"]) for s in rejilla])[:, None]
+            mezcla = mezcla * (1 - e) + y * e
+    sf.write(sale, np.clip(mezcla, -1, 1), SR_AUDIO, subtype="FLOAT")
     return sale
 
 
@@ -1858,6 +2012,7 @@ def comparar(entrada: Path, cadenas: list[str], tiempos: list[float], salida: Pa
         cadena, nombre = resolver_cadena(texto)
         pasos, captura, semilla = preparar(cadena)
         _sin_golpes(pasos, musica)
+        musica_, sonido = clavijas.oir(entrada, info or {}, clavijas.fuentes_de(pasos), musica)
         for mal in _revisar_memoria(pasos, fps):
             salir(mal)
         cal = calentar(pasos, fps)
@@ -1865,7 +2020,7 @@ def comparar(entrada: Path, cadenas: list[str], tiempos: list[float], salida: Pa
         for t, limpio in zip(tiempos, limpios):
             alto_, ancho_ = limpio.shape[:2]
             ctx = Contexto(semilla, fps, alto_, ancho_)
-            ctx.musica = musica
+            ctx.musica, ctx.sonido = musica_, sonido
             ctx.fin = info.get("duracion") if info else None
             ctx.entrada = entrada
             k_t = int(round(t * fps))
@@ -1984,6 +2139,29 @@ def listar() -> None:
     print(f"{len(cadenas)} cadenas · aparatos: {', '.join(APARATOS)}")
 
 
+def _con_lo_pedido(a) -> tuple[dict, str]:
+    """La cadena de `--cadena` con los gestos, las clavijas y lo grabado que se pidan encima, y su nombre."""
+    cadena, nombre = resolver_cadena(a.cadena, getattr(a, "gesto", None) or [])
+    if getattr(a, "otra", None):
+        from . import mezclador
+
+        if not any(x.get("aparato") == "otra" for x in cadena["aparatos"]):
+            salir(f"«{nombre}» no mezcla dos videos: --otra es para una cadena con el aparato `otra`")
+        cadena = mezclador.con_archivo(cadena, str(ruta_entrada(a.otra)), getattr(a, "otra_desde", 0.0))
+    if getattr(a, "clavija", None):
+        from . import parche
+
+        for x in a.clavija:
+            cadena = parche.conectar(cadena, x)
+        nombre += "-con-clavijas"
+    if getattr(a, "automatizacion", None):   # los movimientos de las perillas, grabados en la consola
+        datos = json.loads(Path(a.automatizacion).read_text(encoding="utf-8"))
+        pistas = datos.get("automatizacion", []) if isinstance(datos, dict) else datos
+        cadena = {**cadena, "automatizacion": [*cadena.get("automatizacion", []), *pistas]}
+        nombre += "-a-mano"
+    return cadena, nombre
+
+
 def cmd(a) -> None:
     """`python montaje.py analogo …` (ver el encabezado de este archivo)."""
     if a.cadenas:
@@ -1992,9 +2170,22 @@ def cmd(a) -> None:
     if getattr(a, "aparatos", False):   # para la consola del panel: los aparatos con sus perillas
         print(json.dumps({"aparatos": aparatos_json(), "cadenas": cadenas_json()}, ensure_ascii=False))
         return
+    if getattr(a, "sin_material", None):
+        if not a.cadena:
+            salir("falta --cadena: la que dibuja (barras-que-respiran, tunel-de-rayos, un .parche…)")
+        cadena, nombre = _con_lo_pedido(a)
+        with tempfile.TemporaryDirectory() as tmp:
+            negro = sin_material(Path(tmp), a.sin_material, a.tamano, a.fps, ruta_entrada(a.audio) if a.audio else None, a.desde or 0.0)
+            destino = Path(a.salida) if a.salida else MEDIOS / "sintetizador" / f"{nombre}.mp4"
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            procesar(negro, destino, cadena, hilos=a.hilos, musica=musica_de(a.golpes) if a.golpes else None)
+        return
     if not a.entrada:
         salir("falta la entrada: un video o una foto (o --cadenas para ver las cadenas de la galería)")
     entrada = ruta_entrada(a.entrada)
+    if getattr(a, "oir", False):   # para la consola del panel: lo que mueve las clavijas en la vista previa
+        print(json.dumps(clavijas.oir_para_la_consola(entrada, _sonda(entrada)), separators=(",", ":")))
+        return
     musica = musica_de(a.golpes) if getattr(a, "golpes", None) else None
     if a.recorrido:
         cadenas = [c.strip() for c in a.recorrido.split(",") if c.strip()]
@@ -2008,12 +2199,7 @@ def cmd(a) -> None:
         return
     if not a.cadena:
         salir("falta --cadena (un estilo de la galería, o la cadena en JSON) o --comparar")
-    cadena, nombre = resolver_cadena(a.cadena, getattr(a, "gesto", None) or [])
-    if getattr(a, "automatizacion", None):   # los movimientos de las perillas, grabados en la consola
-        datos = json.loads(Path(a.automatizacion).read_text(encoding="utf-8"))
-        pistas = datos.get("automatizacion", []) if isinstance(datos, dict) else datos
-        cadena = {**cadena, "automatizacion": [*cadena.get("automatizacion", []), *pistas]}
-        nombre += "-a-mano"
+    cadena, nombre = _con_lo_pedido(a)
     destino = Path(a.salida) if a.salida else entrada.with_name(f"{entrada.stem}-{nombre}.mp4")
     if destino.resolve() == entrada:
         salir("la salida no puede pisar la entrada")

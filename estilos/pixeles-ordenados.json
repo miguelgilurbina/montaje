@@ -1,0 +1,35 @@
+{
+ "nombre": "Pixeles ordenados",
+ "frase": "Lo claro de la imagen se derrite hacia abajo en hilos: cada columna ordena sus pixeles de menos a más luz. Los hilos caen uno por uno, se quedan un momento y cada pixel vuelve a su lugar.",
+ "para": [
+  "transición",
+  "destacar",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "unos segundos",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "orden",
+    "sentido": "abajo",
+    "zona": "claros",
+    "cuanto": 0.4,
+    "tramo": 0.6,
+    "cada": 5.0,
+    "dura": 3.4
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "47-senal-rota-digital"
+ ],
+ "evitar": [
+  "las caras muy claras: son lo primero que se derrite",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

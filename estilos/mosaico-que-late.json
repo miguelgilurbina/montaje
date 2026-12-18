@@ -1,0 +1,90 @@
+{
+ "nombre": "El mosaico que late",
+ "frase": "Un mosaico de luz que no viene de ninguna imagen: una onda en círculos empuja a otra en rombos, el bajo las tuerce y el golpe les abre una estela. Nunca es dos veces el mismo. Sin video.",
+ "para": [
+  "abrir",
+  "subir la energía",
+  "loop"
+ ],
+ "material": "ninguno",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "oscilador",
+    "forma": "circulos",
+    "cantidad": 2.2,
+    "avance": 0.25
+   },
+   {
+    "aparato": "oscilador",
+    "forma": "rombos",
+    "cantidad": 5.0,
+    "avance": 0.15,
+    "mueve": 0.18,
+    "clavijas": {
+     "mueve": {
+      "bajo": 0.18
+     },
+     "fase": {
+      "golpe": 0.08
+     }
+    },
+    "fase": 0.0
+   },
+   {
+    "aparato": "pliegue",
+    "dobleces": 0.6,
+    "clavijas": {
+     "dobleces": {
+      "vaiven(12)": 0.1
+     }
+    }
+   },
+   {
+    "aparato": "colorizador",
+    "tintas": [
+     "#07090d",
+     "#26396a",
+     "#b64924",
+     "#e6b43c",
+     "#f3ead4"
+    ]
+   },
+   {
+    "aparato": "realimentacion",
+    "mezcla": 0.8,
+    "zoom": 1.015,
+    "clavijas": {
+     "zoom": {
+      "golpe(2)": 0.08
+     },
+     "giro": {
+      "vaiven(16)": 0.1
+     }
+    },
+    "giro": 0.0
+   },
+   {
+    "aparato": "pantalla",
+    "brillo": 0.4,
+    "clavijas": {
+     "brillo": {
+      "golpe": 0.25
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "detrás de un texto: se lleva el ojo",
+  "sin música: el bajo y el golpe son los que lo cambian"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "nombre": "El solarizado",
+ "frase": "Los blancos se dan vuelta en cada color por separado, como una copia que vio la luz a mitad del revelado: el cielo queda y la espuma se vuelve tornasol. Se mueve con el volumen.",
+ "para": [
+  "destacar",
+  "mostrar el archivo"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "pliegue",
+    "por": "canal",
+    "dobleces": 0.9,
+    "clavijas": {
+     "dobleces": {
+      "volumen": 0.09
+     },
+     "corrimiento": {
+      "lento": 0.06
+     }
+    },
+    "corrimiento": 0.02
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "44-las-fuentes"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

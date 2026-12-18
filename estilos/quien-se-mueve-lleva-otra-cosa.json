@@ -1,0 +1,34 @@
+{
+ "nombre": "Quien se mueve lleva otra cosa",
+ "frase": "Lo quieto es el primer video; todo lo que se mueve se vuelve una ventana al segundo. Pasa alguien, y por su cuerpo se ve otro lugar.",
+ "para": [
+  "destacar",
+  "transición"
+ ],
+ "material": "clips",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "otra",
+    "entra": "llave",
+    "donde": "movimiento",
+    "umbral": 0.3,
+    "suave": 0.3,
+    "desde": 10.5
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "51-dos-fuentes"
+ ],
+ "evitar": [
+  "sin `--otra`: mezcla el video consigo mismo, 10,5 s más adelante (así sale su muestra)",
+  "con la cámara en movimiento: se mueve todo y sólo se ve el segundo",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

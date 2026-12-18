@@ -1,0 +1,39 @@
+{
+ "nombre": "El círculo que late",
+ "frase": "Un agujero redondo en el medio de la imagen, con el otro video adentro, que se abre en cada golpe.",
+ "para": [
+  "destacar",
+  "subir la energía"
+ ],
+ "material": "clips",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "otra",
+    "entra": "cortina",
+    "forma": "circulo",
+    "posicion": 0.2,
+    "clavijas": {
+     "posicion": {
+      "golpe": 0.35,
+      "lento": 0.2
+     }
+    },
+    "suave": 0.02,
+    "desde": 10.5
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "51-dos-fuentes"
+ ],
+ "evitar": [
+  "sin `--otra`: mezcla el video consigo mismo, 10,5 s más adelante (así sale su muestra)",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

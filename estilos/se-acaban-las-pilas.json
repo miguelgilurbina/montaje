@@ -1,0 +1,36 @@
+{
+ "nombre": "Se acaban las pilas",
+ "frase": "La misma cámara de juguete, pero las pilas no llegan al final: la imagen empieza a saltarse cuadros, se comba, se pone gris y se apaga con el video. La canción se hunde con ella.",
+ "para": [
+  "cerrar"
+ ],
+ "material": "cualquiera",
+ "energia": "calma",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "camarita",
+    "arrastre": 0.75,
+    "marco": 0.07,
+    "cinta": 0.55,
+    "sonido": "motor",
+    "clavijas": {
+     "pilas": {
+      "tramo": 1.0
+     }
+    }
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "53-mas-aparatos-raros"
+ ],
+ "evitar": [
+  "en medio de una pieza: termina en negro",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

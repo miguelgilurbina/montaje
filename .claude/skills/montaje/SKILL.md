@@ -362,6 +362,41 @@ a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual)
   **Una canción va con `--cancion`**: sin eso, el filtro de voz toma el canto con instrumentos
   por ruido (en la Añoranza dejaba 4 palabras de 136). El `.srt` sale en líneas cortas, las de
   los rótulos, y es el que se corrige a mano.
+- **Las clavijas** (experimento 43; `py/montaje/clavijas.py`): cualquier perilla de número de la mesa se puede mover
+  sola. `--clavija "cinta.tracking = bajo*0.6"` la conecta encima de cualquier `--cadena`; también `golpe`, `golpe(2)`,
+  `compas`, `medio`, `agudo`, `volumen`, `lento`, `rapido`, `vaiven(8, triangulo)`, `azar(2)`, `brillo`, `tramo`. El
+  número es cuánto de su recorrido. Con `cruce.cantidad = golpe(2)*1.2` al final, la cadena entera entra y sale en el
+  golpe. Los golpes salen de `--golpes <p>` o del audio del video.
+- **Imagen sin material** (experimento 44; `py/montaje/osciladores.py`): `analogo --sin-material 20 --audio cancion.mp3
+  --cadena mosaico-que-late`. `oscilador` dibuja; otro detrás, con `mueve`, se deja torcer por el primero; `pliegue`,
+  `colorizador` y `realimentacion` hacen el resto. Sirve para fondos, cortinas y fichas cuando no hay clip.
+- **Los mapas** (experimento 45; `py/montaje/mapas.py`): `cruce` con `donde = oscuro` (claro, color, movimiento, borde)
+  al final de cualquier cadena la mete sólo en esa parte de la imagen. `tiempo` hace que cada punto sea de otro
+  instante: sobre un video ya editado, vuelve transición a cada corte. Esos estilos se juzgan sobre algo con cortes o
+  movimiento, no sobre el banco.
+- **Dos videos** (experimento 51; `py/montaje/mezclador.py`): `analogo a.mp4 --otra b.mp4 --cadena a-y-b-por-turnos`
+  corta entre los dos en el golpe; `otra-imagen-en-las-sombras` mete uno por lo oscuro del otro. El aparato es `otra`.
+- **La partitura** (experimento 52; `py/montaje/partitura.py`): `tocar video.mp4 mio.mesa`. Cada línea, cuándo y qué:
+  `compas 5 - 8  la-luz-llega-tarde fundido 0.5`, `fuerte  roto-en-el-golpe`, `cada 4 compases  limpio, vhs-de-la-casa`.
+  Es la manera de poner varias cadenas en un video: no encadenar renders. Antes de renderizar, `--ver`; para empezar,
+  `--proponer mio.mesa` y corregir con Miguel.
+- **Óptica y aire** (experimento 49; `py/montaje/intemperie.py`): lo que hay entre la cámara y la escena. `lluvia`, `sombra`
+  (`de`: hojas, palma, persiana o ventana; con `faros`, un carro que pasa cada tantos segundos), `buceo`, `haz`, `maqueta`
+  y `mano`. Para que una foto fija no parezca foto, `camara-en-mano`; para contar dónde o cuándo pasa algo, los demás.
+- **El parche** (`py/montaje/parche.py`): `python montaje.py parche <estilo>` escribe una cadena en líneas
+  (`tracking = 0.1 + bajo*0.6`); `--cadena mio.parche` la usa. Para proponerle una cadena a Miguel o comparar dos,
+  escribirla así: se lee mejor que el JSON y la puede pegar en la consola.
+- **`limpiar-voz <archivo>`** tiene dos perfiles. **`voz`** (el de siempre): una voz en off grabada de cerca; pide la
+  transcripción. **`--perfil sala`**: una charla o una entrevista grabada de lejos, con ruido y gente alrededor
+  (`py/montaje/sala.py`; ficha 42). Acepta un video y `--tramos` (`8:36.8-8:55.7,9:32.3-9:37.3`), no pide transcripción,
+  deja `-sala.wav` y `-sala-antes.wav` a la misma sonoridad, y con `--video` devuelve el video con la imagen sin
+  recodificar (con tramos, `--video clip.mp4`: el clip ya cortado). Para redes, `--lufs -14`.
+  - Leer el informe: **«sonidos suaves que bajaron más de 3 dB»** es la medida que importa; el cambio por bandas es un
+    promedio que mandan las vocales y no ve una consonante comida.
+  - Si cada canal es una persona (dos micrófonos de solapa), `--canal mezcla`: por defecto se queda con uno.
+  - Una tos, un aplauso o alguien que habla al lado no son ruido parejo: no los quita.
+  - `--eco` sólo sirve donde la cola de la sala es larga y hay dos micrófonos. Claude no oye: las dos versiones van a
+    quien dirige.
 - **La letra en pantalla:** `{"tipo": "rotulos", "transcripcion": "transcripciones/<nombre>.srt"}`
   lee las líneas del `.srt` (corregido o no) y el segundo de cada palabra del `.json` hermano. El
   texto no se copia al proyecto ni lo escribe Claude: va del archivo al video. Sí queda dentro del

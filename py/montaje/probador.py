@@ -360,6 +360,31 @@ def leer_registro() -> dict:
     return leer_json(REGISTRO) if REGISTRO.exists() else {}
 
 
+def anotar(entradas: dict) -> None:
+    """Suma estas entradas al registro sin tocar las demás. Dos probadores pueden correr a la vez (cada uno en su copia del
+    repo, sobre los mismos medios): si cada uno escribe el registro entero que leyó al empezar, el último borra lo del
+    otro. Se vuelve a leer justo antes de escribir, con un turno por archivo, y se reemplaza de una vez."""
+    turno = REGISTRO.with_suffix(".turno")
+    REGISTRO.parent.mkdir(parents=True, exist_ok=True)
+    for _ in range(200):
+        try:
+            turno.touch(exist_ok=False)
+            break
+        except FileExistsError:
+            try:   # uno que se cayó a la mitad no deja el turno tomado para siempre
+                if time.time() - turno.stat().st_mtime > 30:
+                    turno.unlink(missing_ok=True)
+            except FileNotFoundError:
+                pass
+            time.sleep(0.1)
+    try:
+        nuevo = REGISTRO.with_suffix(f".{os.getpid()}.json")
+        escribir_json(nuevo, {**leer_registro(), **entradas})
+        os.replace(nuevo, REGISTRO)
+    finally:
+        turno.unlink(missing_ok=True)
+
+
 def costo(registro: dict, id_: str) -> float | None:
     """Lo que tarda en dibujarse, en veces lo que tarda el banco solo."""
     a, b = (registro.get(id_) or {}).get("dibujo_s"), (registro.get(BASE) or {}).get("dibujo_s")
@@ -473,7 +498,7 @@ def probar(ids: list[str] | None, fijar: bool = False, rehacer: bool = False) ->
             fallas += 1
             registro[id_] = {**anterior, "fecha": ahora, "falla": f"{type(err).__name__}: {err}"[:300]}
             filas.append((id_, e["estado"], "", "", "", f"FALLÓ: {err}"[:120]))
-        escribir_json(REGISTRO, registro)
+        anotar({id_: registro[id_]})
     print("\n" + "═" * 72)
     for id_, estado, tardo, _, valores, nota in filas:
         x = costo(registro, id_)

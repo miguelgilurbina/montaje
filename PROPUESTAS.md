@@ -54,6 +54,7 @@ haría distinto, como propuestas:
 | D3 | **Las mezclas viejas se borran.** Cada mezcla lleva su huella y ninguna se borraba: en una semana se juntaron 19 de cinco minutos (1,8 GB). `planificar` debería dejar sólo la mezcla y los derivados que el timeline usa; Remotion, además, deja una carpeta de temporales por render en `%TEMP%`. | El disco no se llena con versiones que nadie va a abrir. | Nada. |
 | D4 | **El final, probado el primer día.** El render final se cayó dos veces al terminar: buscaba un catálogo de clips que el modo no tiene, y dos planos del mismo video 4K que se cruzaban pasaron la espera del compositor. Ya arreglado (los planos de video usan sólo su tramo, del tamaño que pide su encuadre); la lección es renderizar en calidad final el tramo más pesado apenas esté armado. | Las sorpresas salen al principio y no la noche de la entrega. | Nada. |
 | D5 | **Los subtítulos a quien habla, antes del render.** `planificar` ya escribe el `.srt`: mandarlo a revisar apenas está la voz, porque una palabra dudosa termina incrustada. | Los subtítulos los corrige quien sabe qué dijo. | Que el autor lea el `.srt`. |
+| D6 | **El eco, con un modelo.** `limpiar-voz --perfil sala --eco` baja la cola de la sala sin modelo, si hay dos micrófonos. Para una sala de verdad resonante haría falta uno: DeepFilterNet, ClearerVoice o SGMSE+, comparados en la ficha 42. | Rescatar una grabación que hoy no se salva. | Una grabación con mucha cola para probar; **descarga con ok:** de 35 MB a unos GB, según cuál. |
 
 ## La galería de textos (2026-11-17)
 
@@ -77,7 +78,7 @@ Lo que quedó para después, de lo que se propuso el 2026-11-19 (Miguel eligió 
 | G6 | **Gráficos que se dibujan:** el círculo y la flecha a mano, el subrayado que se traza, la ruta que avanza en un mapa, el número que cuenta, barras y línea de tiempo (lo que pedía el documental). | Nada. |
 | G7 | ~~Imprenta.~~ **Hecho el 2026-11-22** (experimento 30, elección de Miguel en el mapa de la galería): el aparato `imprenta`, con serigrafía, risografía, el tramado del diario y la fotocopia. | Los veredictos de Miguel. |
 | G8 | ~~Luz y óptica.~~ **Hecho el 2026-11-21** en la mesa: el aparato `lente` (aberración, barril, destello, raya anamórfica, niebla, suciedad, foco al pulso, viñeta). Las luces que se cuelan ya estaban (`fugas`). | Nada. |
-| G9 | **Señal rota:** píxeles ordenados por brillo (amplía `senal`). El lado analógico (cinta, antena, sincronismo perdido) se hizo el 2026-11-20 en la mesa analógica, y el datamosh el 2026-11-21 (el códec de `digital.py` con `residuo` bajo: estilo `se-derrite`). | Nada. |
+| G9 | ~~Señal rota.~~ **Hecho el 2026-12-14** (experimento 47): los píxeles ordenados y lo demás que se rompe en el archivo, en `averia.py`. El lado analógico (cinta, antena, sincronismo perdido) se hizo el 2026-11-20 en la mesa analógica, y el datamosh el 2026-11-21 (el códec de `digital.py` con `residuo` bajo: estilo `se-derrite`). | Los veredictos de Miguel. |
 | G10 | **Recorte y collage:** la persona recortada como sticker, fotos que caen sobre una mesa. | **Descarga con ok:** un modelo que separe a la persona del fondo. |
 | G11 | **Profundidad 2.5D:** una foto que se mueve en capas, como si tuviera volumen. | **Descarga con ok:** un modelo de profundidad (~100 MB). |
 
@@ -114,11 +115,11 @@ Lo que quedó del menú, y lo que apareció haciendo:
 | M2 | ~~La casetera~~ (y A5). **Hecho el mismo día**: `casetera` con pausa, rebobinar, el arranque en azul con PLAY y el entrelazado; estilos `pausa-del-vhs`, `rebobinar`, `vhs-que-arranca`. Falta el sonido de la pausa y del rebobinado. | Gestos de la cinta que sirven al pulso. | Los veredictos de Miguel. |
 | M3 | ~~La consola de mezcla de los 90.~~ **Hecho el mismo día**: `consola` con mosaico, estrobo, multi, pintura, negativo y llave, siempre o a ratos; seis estilos, entre ellos `video-de-boda` (cámara, consola, fecha, cinta y casetera). Las cortinillas con borde de color quedan para `pulso` (son transiciones). | Efectos y transiciones a la vez, de la época del VHS. | Los veredictos de Miguel. |
 | M8 | ~~La consola al pulso.~~ **Hecho**: `cuando: "al pulso"` con `golpes_cada` y `dura_golpes`; la mesa recibe los golpes con `--golpes <proyecto>` (el probador pasa los del banco); estilo `consola-al-pulso`. Lo siguiente sería lo mismo para la casetera (la pausa en el golpe). | Los efectos de la consola en el tiempo de la canción. | Los veredictos de Miguel. |
-| M9 | **La mesa dentro del guion** (amplía A4): hoy la mesa corre sobre un render ya hecho; que un tramo del guion diga «aquí, la película en la pared» y `render` lo pase sólo por esos segundos, con los golpes de su canción. | El analógico como un estilo más del guion. | Nada. |
+| M9 | **La mesa dentro del guion** (amplía A4; el 52 hizo la mitad: la partitura `.mesa` sobre un render ya hecho): hoy la mesa corre sobre un render ya hecho; que un tramo del guion diga «aquí, la película en la pared» y `render` lo pase sólo por esos segundos, con los golpes de su canción. | El analógico como un estilo más del guion. | Nada. |
 | M4 | ~~El proyector en la pared.~~ **Hecho el mismo día** (Miguel: «Seguir acumulando»): el aparato `proyector` (la mancha de luz, el trapecio, la pared o la sábana, el foco, el latido, el cuarto oscuro); estilos `pelicula-en-la-pared`, `pelicula-en-la-sabana`. | El Super 8 visto como se veía en la casa. | Los veredictos de Miguel. |
 | M5 | ~~El 35 mm de las fotos.~~ **Hecho**: `formato: 35mm` y los negativos `kodak-gold` y `fuji-superia`; estilos `foto-de-laboratorio`, `foto-de-laboratorio-fuji`, y `foto-con-fecha` pasó al 35 mm. Falta probarlos con fotos de verdad (el banco es de clips: G5). | Las fotos de la galería en papel de laboratorio. | Unas fotos de la galería de Curiana. |
 | M6 | ~~El sonido de la película.~~ **Hecho**: `pelicula.sonido` (`magnetico`, `proyector`); estilo `super-8-sonoro`, y las dos películas proyectadas llevan el traqueteo. | Imagen y sonido de la misma máquina. | El oído de Miguel. |
-| M7 | Lo que no entró del menú: ~~luz y óptica~~ (G8, **hecho el mismo día** con su elección: el aparato `lente` y siete estilos), ~~imprenta~~ (G7, **hecho el 2026-11-22**), **píxeles ordenados** (G9). | — | Nada. |
+| M7 | Lo que no entró del menú: ~~luz y óptica~~ (G8, **hecho el mismo día** con su elección: el aparato `lente` y siete estilos), ~~imprenta~~ (G7, **hecho el 2026-11-22**), ~~píxeles ordenados~~ (G9, **hecho el 2026-12-14**). | — | Nada. |
 
 ## El mapa de la galería (2026-11-22)
 
@@ -134,11 +135,11 @@ fotografía de antes (29), la imprenta (30) y la radio (31). Los otros siete sig
 | # | Territorio | Qué | Qué necesita |
 |---|---|---|---|
 | K1 | **Transiciones** (G1) | la cinta que pasa y agranda la imagen siguiente (idea de Miguel), el quemado de película, el fundido por luz, el desenfoque que cruza, las cortinillas de la consola; también en los modos de fotos | **Hecho: experimento 39** (por juzgar; falta en collage y cinta). |
-| K2 | **Pantallas** | la cámara de vigilancia, el cartel de luces, el teletexto, la pantalla de cuatro verdes, la imagen en letras, el muro de televisores de una tienda | Nada. |
+| K2 | **Pantallas** | la cámara de vigilancia, el cartel de luces, el teletexto, la pantalla de cuatro verdes, la imagen en letras, el muro de televisores de una tienda | **Hecho: experimento 46** (por juzgar). |
 | K3 | **Color** (G2, S3) | LUT escritas desde la paleta: noche americana, película infrarroja, blanqueo saltado, proceso cruzado; e igualar los clips entre sí | **Hecho: experimento 38** (por juzgar; falta igualar los clips). |
-| K4 | **Señal rota digital** (G9) | píxeles ordenados, el JPEG gastado, el escáner que se mueve, el archivo que se lee mal | Nada. |
-| K5 | **Óptica y aire** | miniatura, la luz del fondo del mar, la sombra de las hojas, la lluvia en el vidrio, la cámara en mano | Nada. |
-| K6 | **Grabado** | el grabado en cobre (como el mapa a lo De Bry de Kaketiana), la xilografía, el aguafuerte, el picado | Nada; el más difícil: que las líneas no tiemblen. |
+| K4 | **Señal rota digital** (G9) | píxeles ordenados, el JPEG gastado, el escáner que se mueve, el archivo que se lee mal; y la ventana que deja su rastro | **Hecho: experimento 47** (por juzgar). |
+| K5 | **Óptica y aire** | miniatura, la luz del fondo del mar, la sombra de las hojas, la lluvia en el vidrio, la cámara en mano | **Hecho: experimento 49** (por juzgar; quedan el calor que sube del asfalto y la neblina por capas). |
+| K6 | **Grabado** | el grabado en cobre (como el mapa a lo De Bry de Kaketiana), la xilografía, el aguafuerte, el picado | **Hecho: experimento 48** (por juzgar). |
 | K7 | **Con un modelo** (G10, G11, S5) | el recorte de la persona, la foto en capas con profundidad, las caras | **Descarga con ok** de cada modelo. |
 
 Miguel, el 2026-11-23: «Tu busca más por favor». Lo que se encontró buscando (las fuentes, en el mapa):
@@ -149,10 +150,10 @@ Miguel, el 2026-11-23: «Tu busca más por favor». Lo que se encontró buscando
 | K9 | **La radio, segunda vuelta** | el satélite del tiempo (dos imágenes, las barras de sincronismo, el tic-tac de 2 400 Hz; se apagaron en 2025), el texto que llega por radio (Hellschreiber), la imagen dibujada en la cascada de frecuencias | **Abierto: experimento 33** (por juzgar). |
 | K10 | **El color del cine mudo** | el tintado (azul noche, rojo fuego, ámbar lámpara: sin reglas fijas), el virado, los dos colores con su franja en lo que se mueve | **Abierto: experimento 34** (por juzgar). |
 | K11 | **Antes del cine** | el zoótropo, el fenaquistiscopio, el libro animado, la postal lenticular, la cronofotografía de Marey | **Abierto: experimento 35** (por juzgar). |
-| K12 | **La televisión mecánica** | treinta líneas, el disco de Nipkow, el naranja del neón | Nada. |
-| K13 | **La gráfica popular** | el mimeógrafo, el esténcil, el cartel serigrafiado de cine, la rotulación popular | Nada (una letra desde fotos de rótulos, con su ok). |
-| K14 | **La cámara de juguete de cassette** | el video de juguete de 1987 grabado en cassette de audio: blanco y negro, pocos pixeles, el mecanismo ruidoso | Nada. |
-| K15 | **El autocromo** | la primera foto en color (1907): granos de almidón teñidos, color en grumos, oscura | Nada. |
+| K12 | ~~La televisión mecánica.~~ **Hecho el 2026-12-14** (experimento 53): `nipkow` | treinta líneas, el disco de Nipkow, el naranja del neón | Nada. |
+| K13 | **La gráfica popular** | el mimeógrafo, el esténcil, el cartel serigrafiado de cine, la rotulación popular | **Abierto: experimento 50** (por juzgar; falta la rotulación popular: una letra desde fotos de rótulos, con su ok). |
+| K14 | ~~La cámara de juguete de cassette.~~ **Hecho el 2026-12-14** (experimento 53): `camarita` | el video de juguete de 1987 grabado en cassette de audio: blanco y negro, pocos pixeles, el mecanismo ruidoso | Nada. |
+| K15 | **El autocromo** | la primera foto en color (1907): granos de almidón teñidos, color en grumos, oscura | **Abierto: experimento 50** (por juzgar). |
 
 Pidió también moldes de trabajo para armar trabajo más adelante, y en la tarjeta eligió los tres:
 
@@ -183,20 +184,20 @@ los 90 tocadas como instrumento.
 
 | # | Idea | Qué | Cómo |
 |---|---|---|---|
-| K16 | **Osciladores y rampas** | imagen sin material: rampas horizontal y vertical, osciladores a ritmo de línea o de cuadro; multiplicadas o comparadas dan barras, rejillas, círculos | un shader de coordenadas con `sin` y `step` que alimenta al colorizador y a la llave |
-| K17 | **Modulación por imagen** | el brillo de una fuente mueve, punto a punto, la perilla de otra: lo que separa la síntesis de un filtro | cada dial acepta un mapa (la luma de un clip o de un oscilador) en vez de un número |
-| K18 | **Matriz de modulación** | LFO, envolvente del audio, golpe y azar repartidos a los diales, con su cantidad en cada cruce (el patchboard del EMS Spectre) | una grilla fuentes × diales con funciones deterministas que Python evalúa igual en el render |
+| K16 | ~~Osciladores y rampas.~~ **Hecho el 2026-12-14** (experimento 44): `oscilador` | imagen sin material: rampas horizontal y vertical, osciladores a ritmo de línea o de cuadro; multiplicadas o comparadas dan barras, rejillas, círculos | un shader de coordenadas con `sin` y `step` que alimenta al colorizador y a la llave |
+| K17 | ~~Modulación por imagen.~~ **Hecho el 2026-12-14** (experimentos 44 y 45): `oscilador.mueve` y los mapas, al final de la cadena en vez de en cada perilla | el brillo de una fuente mueve, punto a punto, la perilla de otra: lo que separa la síntesis de un filtro | cada dial acepta un mapa (la luma de un clip o de un oscilador) en vez de un número |
+| K18 | ~~Matriz de modulación.~~ **Hecho el 2026-12-14** (experimento 43): las clavijas, en el motor y en la consola | LFO, envolvente del audio, golpe y azar repartidos a los diales, con su cantidad en cada cruce (el patchboard del EMS Spectre) | una grilla fuentes × diales con funciones deterministas que Python evalúa igual en el render |
 | K19 | **Scanimate para rótulos** | títulos que se doblan, brillan y se colorean por gris, como las identificaciones de canal de los 70 | texto deformado por funciones de (x, y, t), halo, colorizado y pasadas acumuladas |
-| K20 | **Parches escritos** | una cadena legible que el agente escribe y se compara entre versiones: `osc(8).modular(clip, 0.2).colorizar(6)` | un parser chico hacia las pasadas que ya existen (gramática nuestra: Hydra es AGPL) |
-| K21 | **Mezclador sin sincronía** | dos señales compuestas sumadas sin un sincronismo común: una rueda, la otra se rasga, el color pulsa | mezcla al nivel de la señal en `senal.py`, no en RGB |
+| K20 | ~~Parches escritos.~~ **Hecho el 2026-12-14** (experimento 43): `montaje.py parche` | una cadena legible que el agente escribe y se compara entre versiones: `osc(8).modular(clip, 0.2).colorizar(6)` | un parser chico hacia las pasadas que ya existen (gramática nuestra: Hydra es AGPL) |
+| K21 | ~~Mezclador sin sincronía.~~ **Hecho el 2026-12-14** (experimento 51): `otra` con `entra: sin_sincronia`, en la imagen y no en la señal | dos señales compuestas sumadas sin un sincronismo común: una rueda, la otra se rasga, el color pulsa | mezcla al nivel de la señal en `senal.py`, no en RGB |
 | K22 | **Audio a la entrada de video** | la canción escrita como señal compuesta: barras horizontales, más finas cuanto más agudo | el motor ya trabaja muestra a muestra |
 | K23 | **Los monitores como imagen** | la forma de onda y el vectorscopio del propio clip, como capa o como fuente | `waveform`, `vectorscope` y `oscilloscope` de ffmpeg |
-| K24 | **Diferenciador** | los bordes del Sandin IP mandados al colorizador o a la llave (no es `camara.detalle`, que sólo afila) | Sobel sobre la luma |
-| K25 | **Tiempo por mapa** | el barrido generalizado: cada punto toma su instante según un mapa de luma, no según su fila | un búfer de N cuadros indexado por el mapa |
-| K26 | **Plegado de luma** | la curva tonal doblada en pliegues que dan contornos (pseudo Sabattier) | `abs(fract(y*k)*2-1)` o una tabla |
+| K24 | ~~Diferenciador.~~ **Hecho el 2026-12-14** (experimento 44): `contorno` | los bordes del Sandin IP mandados al colorizador o a la llave (no es `camara.detalle`, que sólo afila) | Sobel sobre la luma |
+| K25 | ~~Tiempo por mapa.~~ **Hecho el 2026-12-14** (experimento 45): `tiempo` | el barrido generalizado: cada punto toma su instante según un mapa de luma, no según su fila | un búfer de N cuadros indexado por el mapa |
+| K26 | ~~Plegado de luma.~~ **Hecho el 2026-12-14** (experimento 44): `pliegue` | la curva tonal doblada en pliegues que dan contornos (pseudo Sabattier) | `abs(fract(y*k)*2-1)` o una tabla |
 | K27 | **Cruz de pulsos** | la imagen corrida media línea y medio cuadro: se ven el borrado, el sincronismo y la salva | `analogo.py` ya tiene `BORRADO` y el pulso vertical |
-| K28 | **Reescaneo vectorial** | el contorno del video dibujado por el haz del osciloscopio (hoy el XY sólo dibuja audio) | contornos de la imagen como recorrido XY |
-| K29 | **Reacción y difusión** | patrones que crecen desde la luma | Gray-Scott sembrado con la imagen |
+| K28 | ~~Reescaneo vectorial.~~ **Hecho el 2026-12-14** (experimento 53): `vectores` | el contorno del video dibujado por el haz del osciloscopio (hoy el XY sólo dibuja audio) | contornos de la imagen como recorrido XY |
+| K29 | ~~Reacción y difusión.~~ **Hecho el 2026-12-14** (experimento 53): `reaccion` | patrones que crecen desde la luma | Gray-Scott sembrado con la imagen |
 
 Licencias de lo consultado: Hydra AGPL y el SDK de Videomancer GPL, sólo se estudian; EYESY_OS es BSD-3 (se puede
 reusar con su aviso); waaaave_pool sin licencia visible, sólo se estudia.

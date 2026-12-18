@@ -1,0 +1,31 @@
+{
+ "nombre": "Hoja de mimeógrafo",
+ "frase": "La imagen dibujada en línea y rayas violetas sobre papel barato. Cada dos segundos y medio cae otra copia sobre la pila, torcida de otra manera y más pálida que la anterior. Suena el tambor y la hoja que cae.",
+ "para": [
+  "mostrar el archivo",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "media",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "multigrafo",
+    "tinta": "violeta",
+    "hoja": 2.6,
+    "palida": 0.6,
+    "sonido": "maquina"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "50-grafica-popular"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}

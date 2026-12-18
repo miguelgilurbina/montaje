@@ -1,0 +1,33 @@
+{
+ "nombre": "Cartel de bombillas",
+ "frase": "La imagen en un tablero de bombillas: prenden rápido y se apagan despacio, del amarillo al rojo, así que lo que se mueve deja una cola tibia. Alrededor corre el marco de la marquesina; alguna bombilla está fundida.",
+ "para": [
+  "abrir",
+  "presentar la marca",
+  "subir la energía"
+ ],
+ "material": "cualquiera",
+ "energia": "alta",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "tablero",
+    "tecnica": "bombillas",
+    "filas": 50,
+    "cola": 0.16,
+    "marco": true
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "46-pantallas"
+ ],
+ "evitar": [
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide",
+  "planos con mucho detalle: son cincuenta filas de luces; una cara tiene que llenar el cuadro"
+ ]
+}

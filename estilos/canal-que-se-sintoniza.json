@@ -1,0 +1,51 @@
+{
+ "nombre": "El canal que se sintoniza",
+ "frase": "La canción es la antena: si suena fuerte la imagen llega entera y en color; si baja, se llena de nieve, pierde el color y se desengancha.",
+ "para": [
+  "mostrar el archivo",
+  "transición"
+ ],
+ "material": "cualquiera",
+ "energia": "sigue",
+ "dura": "un tramo",
+ "tecnica": {
+  "comando": "analogo",
+  "cadena": [
+   {
+    "aparato": "antena",
+    "nieve": 0.42,
+    "clavijas": {
+     "nieve": {
+      "volumen": -0.6
+     },
+     "desenganche": {
+      "volumen": -0.3
+     }
+    },
+    "desenganche": 0.12,
+    "fantasma": [
+     [
+      1.6,
+      0.35
+     ],
+     [
+      -0.7,
+      0.15
+     ]
+    ]
+   },
+   {
+    "aparato": "pantalla"
+   }
+  ]
+ },
+ "estado": "propuesta",
+ "miguel": [],
+ "visto_en": [
+  "43-las-clavijas"
+ ],
+ "evitar": [
+  "sin música de fondo o con el video mudo: lo mueve la canción",
+  "encima de una imagen de la galería de Curiana que tiene que verse al 100 % (regla del tono): va en ventanas (`--ventana`), donde el guion lo pide"
+ ]
+}
