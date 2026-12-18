@@ -663,6 +663,13 @@ def main() -> None:
     s.add_argument("--fijar", action="store_true", help="los cuadros de ahora pasan a ser la referencia")
     s.add_argument("--rehacer", action="store_true", help="se vuelven a dibujar aunque estén guardados (para medir otra vez, o ver si sale igual)")
 
+    s = sub.add_parser("guia", help="la guía de síntesis: las siete formas clásicas de hacer video con perillas, cada una con su muestra → medios/guia-sintesis/pagina/",
+                       description="la guía de síntesis: las siete formas clásicas de hacer video con perillas (la máquina, obras para buscar, "
+                                   "los aparatos de la mesa que las hacen y una muestra con una perilla girando) y el mapa de la galería "
+                                   "→ medios/guia-sintesis/pagina/index.html (ver py/montaje/guia.py; el texto, direccion/guia-sintesis.html)")
+    s.add_argument("--rehacer", nargs="*", metavar="MUESTRA", help="vuelve a dibujar esas muestras (sin nombres, todas): después de tocar un aparato")
+    s.add_argument("--hoja", action="store_true", help="además, una hoja de contacto de las muestras → medios/guia-sintesis/hoja.png")
+
     a = ap.parse_args()
     if a.comando == "limpiar-voz":
         de_voz = {"--transcripcion": a.transcripcion, "--hueco": a.hueco}
@@ -721,6 +728,11 @@ def main() -> None:
                 raise SystemExit(1)
         elif not a.armar:
             salir("¿qué estilos? Dilos por su id, o --todos (o --armar para el banco)")
+        return
+    if a.comando == "guia":
+        from . import guia
+
+        guia.cmd(a)
         return
     if a.comando == "aprender":
         from . import aprender

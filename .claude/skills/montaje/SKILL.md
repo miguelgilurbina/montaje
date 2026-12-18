@@ -177,6 +177,13 @@ Todo comando se corre desde la raíz del repo: `python montaje.py <comando> <pro
   le da a la consola las perillas y las cadenas de la galería: **una sola lista**, la del motor. Si
   se toca un aparato o sus rangos, revisar que su shader use los mismos nombres. Los renders y sus
   recetas quedan en `~/Videos/montaje/consola/`.
+- **La guía de síntesis** (2026-12-18, «me gustaría también aprender para poder tal vez direccionar
+  mejor cómo es la galería»; `python montaje.py guia`, texto en `direccion/guia-sintesis.html`): las
+  siete formas clásicas (generar, colorear, llave, barrido, realimentación, mezclar, memoria), cada una
+  con su máquina, obras para buscar, sus aparatos y una muestra con una perilla girando, y el mapa de
+  cuántos estilos caen en cada forma. Es el vocabulario común para pedir: al proponer un estilo de la
+  mesa, decir en qué forma cae y mirar en el mapa qué formas están vacías. Las cifras salen al armarla;
+  si se toca un aparato de las muestras, `guia --rehacer <muestra>`.
 - **Lo que se trajo de OpenMontage, hecho aquí** (2026-11-23, «y podríamos sacar nosotros algo de ahí pero
   hacerlo nosotros mismos?»; desde cero, sin mirar su código, que es AGPL): el etalonaje (aparato `color`,
   `etalonaje.py`, tablas `.cube` que van y vienen de otros editores, `montaje.py color`), las transiciones nuevas

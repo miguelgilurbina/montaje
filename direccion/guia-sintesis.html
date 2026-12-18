@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- La guía de síntesis: las siete formas clásicas de hacer video con perillas. Es la plantilla:
+     `python montaje.py guia` la llena con los datos de ahora (donde dice DATOS, en el script) y la deja,
+     con sus videos, en ~/Videos/montaje/guia-sintesis/pagina/. Ver py/montaje/guia.py.
+     data-m: las muestras (MUESTRAS en guia.py) · data-g: los estilos de la galería que se muestran. -->
+<title>Las siete formas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--sala:#0e0e0f;--panel:#171718;--alto:#202022;--filete:#323235;--texto:#ececec;--texto2:#b0b0b4;--vivo:#3fd67a;--render:#e7a93a;--aire:#ec3a2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--sala);color:var(--texto);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:'Big Shoulders','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,10vw,96px)}
+h2{font-size:clamp(30px,5.4vw,48px)}
+h3{font:600 13px/1.2 'Instrument Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--texto2);margin:0 0 6px}
+p,ul,ol{margin:0}
+a{color:var(--texto);text-underline-offset:3px}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em}
+.franja{display:flex;height:10px}.franja i{flex:1}
+.ancho{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .ancho{padding-block:36px 28px;display:grid;gap:18px}
+.bajada{font-size:clamp(17px,2.2vw,20px);max-width:60ch;color:var(--texto)}
+.lectura{max-width:64ch;color:var(--texto2);display:grid;gap:12px}
+.lectura strong{color:var(--texto)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sala);border-block:1px solid var(--filete)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sala)}
+nav .ancho{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav .ancho::-webkit-scrollbar{display:none}
+nav a{flex:none;font:600 14px/1 'Instrument Sans',system-ui,sans-serif;text-decoration:none;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--filete)}
+nav a b{font-family:'Big Shoulders','Arial Narrow',sans-serif;font-size:17px}
+.glosario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.glosario div{background:var(--panel);border-left:3px solid var(--c,#666);padding:12px 14px;display:grid;gap:4px}
+.glosario dt{font-weight:600}
+.glosario dd{margin:0;color:var(--texto2);font-size:15px}
+.parcheo{display:grid;gap:14px;padding-block:8px 36px}
+.parcheo h2{margin-bottom:4px}
+.forma{border-top:1px solid var(--filete);padding-block:40px 48px;display:grid;gap:22px}
+.cabeza{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end}
+.num{font-size:clamp(56px,11vw,112px);color:var(--c);line-height:.8}
+.cabeza p{grid-column:1/-1;font-size:clamp(17px,2.2vw,19px);max-width:60ch}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 36px;align-items:start}
+@media(max-width:860px){.cuerpo{grid-template-columns:1fr}}
+.texto{display:grid;gap:22px}
+.texto p,.texto li{color:var(--texto2)}
+.texto p strong,.texto li strong{color:var(--texto)}
+.obras{list-style:none;padding:0;display:grid;gap:6px}
+.obras li{padding-left:14px;position:relative}
+.obras li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--c)}
+.aps{display:flex;flex-wrap:wrap;gap:8px}
+.ap{display:inline-grid;gap:2px;background:var(--panel);border:1px solid var(--filete);padding:8px 10px;font-size:14px}
+.ap code{color:var(--texto);font-size:15px}
+.ap .est{font-size:12.5px;display:flex;gap:6px;align-items:center;color:var(--texto2)}
+.ap .est::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--render)}
+.ap.vivo .est::before{background:var(--vivo)}
+.pedir{background:var(--alto);padding:12px 14px;border-left:3px solid var(--c)}
+.pedir p{color:var(--texto)}
+.medios{display:grid;gap:18px}
+figure{margin:0;display:grid;gap:8px}
+.caja{position:relative;aspect-ratio:3/2;background:#000;overflow:hidden}
+video{width:100%;height:100%;display:block;object-fit:cover}
+.perilla{display:flex;gap:12px;align-items:center;background:var(--panel);padding:8px 12px;border:1px solid var(--filete)}
+.perilla svg{flex:none;width:52px;height:52px}
+.perilla .lee{display:grid;gap:1px;font-size:14px;color:var(--texto2)}
+.perilla .lee b{font:500 17px/1.2 'JetBrains Mono',ui-monospace,monospace;color:var(--texto)}
+figcaption{font-size:14.5px;color:var(--texto2)}
+figcaption strong{color:var(--texto)}
+.oir{position:absolute;left:10px;bottom:10px;font:600 14px/1 'Instrument Sans',system-ui,sans-serif;color:var(--texto);background:rgba(14,14,15,.85);border:1px solid var(--filete);min-height:40px;padding:0 12px;cursor:pointer}
+.oir[aria-pressed=true]{background:var(--aire);border-color:var(--aire);color:#fff}
+.estado{display:inline-block;font-size:12.5px;padding:1px 7px;border:1px solid var(--filete);margin-left:6px;color:var(--texto2)}
+.estado.aprobado{border-color:var(--vivo);color:var(--vivo)}
+.estado.medias{border-color:var(--render);color:var(--render)}
+:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+.mapa{border-top:1px solid var(--filete);padding-block:40px;display:grid;gap:18px}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td:last-child{width:34%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--filete);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--texto2);font-weight:600}
+td .barra{height:8px;background:var(--c);margin-top:6px}
+.cifras{display:flex;flex-wrap:wrap;gap:10px}
+.cifra{background:var(--panel);padding:12px 16px;display:grid}
+.cifra b{font:800 40px/1 'Big Shoulders','Arial Narrow',sans-serif}
+.cifra span{font-size:14px;color:var(--texto2)}
+.leyenda{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--texto2)}
+.leyenda span{display:inline-flex;gap:6px;align-items:center}
+.leyenda i{width:9px;height:9px;border-radius:50%;display:inline-block}
+footer{border-top:1px solid var(--filete);padding-block:36px 56px;display:grid;gap:12px;color:var(--texto2);font-size:14.5px}
+footer ol{padding-left:20px;display:grid;gap:4px}
+@media(prefers-reduced-motion:reduce){video{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="franja" aria-hidden="true"><i style="background:#c0c0c0"></i><i style="background:#c0c010"></i><i style="background:#10c0c0"></i><i style="background:#10c010"></i><i style="background:#c010c0"></i><i style="background:#c01010"></i><i style="background:#1010c0"></i></div>
+
+<header><div class="ancho">
+<h1>Las siete formas</h1>
+<p class="bajada">Cómo se hacía video con perillas antes de las computadoras, y qué aparato de montaje hace cada cosa. Para aprender mirando: cada forma trae una muestra con una sola perilla girando de punta a punta.</p>
+<div class="lectura">
+<p>Un sintetizador de video clásico no es una caja: es una <strong>mesa de cajas</strong>. Cada una hace una sola cosa (una onda, un color, un corte) y el carácter sale de <strong>qué cable va a dónde</strong>. A eso se le dice parchear.</p>
+<p>Por los cables viajan dos cosas. La <strong>imagen</strong>, que pasa de caja en caja y se transforma. Y lo que <strong>mueve las perillas</strong>: una onda lenta, el pulso de la música, el brillo de otra imagen. En la jerga es el voltaje de control. En montaje, la cadena de un estilo es el parche y las <strong>clavijas</strong> son el voltaje de control: el bajo, el golpe, el compás o un vaivén giran la perilla por ti.</p>
+</div>
+</div></header>
+
+<nav aria-label="Las siete formas"><div class="ancho">
+<a href="#generar"><b>01</b> Generar</a>
+<a href="#colorear"><b>02</b> Colorear</a>
+<a href="#llave"><b>03</b> Llave</a>
+<a href="#barrido"><b>04</b> Barrido</a>
+<a href="#realimentacion"><b>05</b> Realimentación</a>
+<a href="#mezclar"><b>06</b> Mezclar</a>
+<a href="#memoria"><b>07</b> Memoria</a>
+<a href="#mapa">El mapa</a>
+</div></nav>
+
+<main class="ancho">
+
+<section class="parcheo" aria-labelledby="t-palabras">
+<h2 id="t-palabras" style="margin-top:32px">Cinco palabras antes</h2>
+<dl class="glosario">
+<div style="--c:#c0c0c0"><dt>Barrido</dt><dd>La pantalla de tubo se dibuja línea por línea, de arriba abajo, unas 30 veces por segundo. Todo lo que pasa en la señal pasa en ese orden.</dd></div>
+<div style="--c:#c0c010"><dt>Sincronía</dt><dd>Los pulsos que dicen dónde empieza cada línea y cada cuadro. Dos señales sin la misma sincronía no se pueden mezclar: una rueda sobre la otra.</dd></div>
+<div style="--c:#10c0c0"><dt>Luminancia</dt><dd>El brillo de cada punto, sin el color. Casi todas las formas de abajo deciden algo mirando la luminancia.</dd></div>
+<div style="--c:#10c010"><dt>Voltaje de control</dt><dd>Una señal que no se ve: sólo mueve una perilla. En montaje, las clavijas.</dd></div>
+<div style="--c:#c010c0"><dt>Parcheo</dt><dd>Conectar salidas con entradas. En montaje, el orden de los aparatos de una cadena y lo que mueve cada perilla.</dd></div>
+</dl>
+</section>
+
+<section class="forma" id="generar" data-n="01" style="--c:#c0c0c0" aria-labelledby="t1">
+<div class="cabeza"><span class="num">01</span><h2 id="t1">Generar sin cámara</h2>
+<p>La imagen nace adentro. Ondas que suben y bajan al ritmo del barrido dibujan barras, círculos y moiré.</p></div>
+<div class="cuerpo"><div class="texto">
+<div><h3>La máquina</h3><p>Una onda que sube y baja varias veces <strong>en cada línea</strong> pinta barras verticales; una que cambia <strong>de línea en línea</strong>, barras horizontales. Si se multiplican, se doblan o se mezclan, salen tableros, rombos, círculos. Stephen Beck armó su Direct Video Synthesizer en 1970-71, en el National Center for Experiments in Television de San Francisco, sin ninguna cámara conectada. Hoy lo hacen los módulos de LZX y el Hypno de Sleepy Circuits.</p></div>
+<div><h3>Para buscar</h3><ul class="obras">
+<li><strong>Stephen Beck, <em>Illuminated Music</em></strong> (estreno en vivo en KQED, 19 de mayo de 1972; la serie siguió en 1973).</li>
+<li><strong>LZX Industries</strong>: los videos de demostración de sus módulos actuales muestran lo mismo con cables a la vista.</li>
+</ul></div>
+<div><h3>En montaje</h3><div class="aps"></div>
+<p style="margin-top:8px">El oscilador tiene <span data-opciones="oscilador.forma" data-que="formas"></span> y puede entrar solo o sumado, multiplicado o como llave sobre un video.</p></div>
+<div class="pedir"><h3>Para pedirlo</h3><p>«Círculos que se aprietan con el bajo, pasados por las tintas.»</p></div>
+</div><div class="medios" data-m="oscilador" data-g="barras-que-respiran"></div></div>
+</section>
+
+<section class="forma" id="colorear" data-n="02" style="--c:#c0c010" aria-labelledby="t2">
+<div class="cabeza"><span class="num">02</span><h2 id="t2">Colorear por brillo</h2>
+<p>El gris se corta en franjas y cada franja recibe un color. El color no viene de la cámara: lo decides tú.</p></div>
+<div class="cuerpo"><div class="texto">
+<div><h3>La máquina</h3><p>El <strong>colorizador</strong> compara la luminancia con varios umbrales y le da a cada tramo un color fijo, o la pasa por tres curvas, una por canal. Eric Siegel construyó el suyo en 1968. Dan Sandin metió rebanadores de luminancia y un codificador de color en su Image Processor (Chicago, 1971-74) y regaló los planos para que cualquiera lo copiara («copy it right»).</p></div>
+<div><h3>Para buscar</h3><ul class="obras">
+<li><strong>Eric Siegel, <em>Einstine</em></strong> (1968; el título se escribe así).</li>
+<li><strong>Dan Sandin, Tom DeFanti y Mimi Shevitz, <em>Spiral PTL</em></strong> (1981), hecho con el Image Processor.</li>
+</ul></div>
+<div><h3>En montaje</h3><div class="aps"></div>
+<p style="margin-top:8px">El colorizador usa las tintas de Curiana; el pliegue dobla la curva de tonos (el solarizado).</p></div>
+<div class="pedir"><h3>Para pedirlo</h3><p>«El brillo en seis tintas, y que las bandas suban con las voces.»</p></div>
+</div><div class="medios" data-m="colorizador" data-g="colorizador-de-tintas"></div></div>
+</section>
+
+<section class="forma" id="llave" data-n="03" style="--c:#10c0c0" aria-labelledby="t3">
+<div class="cabeza"><span class="num">03</span><h2 id="t3">La llave</h2>
+<p>Lo claro de una imagen se vuelve una ventana hacia otra. Mover el umbral es mover el borde de esa ventana.</p></div>
+<div class="cuerpo"><div class="texto">
+<div><h3>La máquina</h3><p>Un comparador mira el brillo de una señal punto por punto. Donde pasa el umbral, la salida <strong>conmuta</strong> a la otra señal. Esa es la llave de luminancia. La de croma hace lo mismo con un color, el azul o el verde del estudio de noticias. El Experimental Television Center (en el estado de Nueva York) tenía llaves de borde duro hechas por David Jones, y su manual de procesamiento de imagen (hacia 1986) explica cómo parchearlas.</p></div>
+<div><h3>Para buscar</h3><ul class="obras">
+<li><strong>Peter Campus, <em>Three Transitions</em></strong> (1973): se atraviesa y se borra a sí mismo con llave de croma.</li>
+<li><strong>Steina y Woody Vasulka, <em>Noisefields</em></strong> (1974), hecho con el multillave de George Brown y el colorizador doble de Siegel.</li>
+</ul></div>
+<div><h3>En montaje</h3><div class="aps"></div>
+<p style="margin-top:8px"><code>otra</code> con <code>entra: llave</code> mete un segundo video por lo claro o lo oscuro. <code>cruce</code> es la llave entre lo que entró y lo que sale de la cadena: por luz, color, movimiento o bordes.</p></div>
+<div class="pedir"><h3>Para pedirlo</h3><p>«Por lo claro del primer video, el segundo; que el bajo abra la ventana.»</p></div>
+</div><div class="medios" data-m="llave" data-g="otra-imagen-en-las-sombras"></div></div>
+</section>
+
+<section class="forma" id="barrido" data-n="04" style="--c:#10c010" aria-labelledby="t4">
+<div class="cabeza"><span class="num">04</span><h2 id="t4">Doblar el barrido</h2>
+<p>La imagen no se toca: se tuerce el camino del haz que la dibuja.</p></div>
+<div class="cuerpo"><div class="texto">
+<div><h3>La máquina</h3><p>En el tubo, unas bobinas magnéticas guían el haz de electrones. <strong>Un imán</strong> cerca del vidrio lo desvía y la imagen se tuerce. Nam June Paik y Shuya Abe sumaron ondas a esas bobinas (el wobbulator) y la imagen ondula. El <strong>Rutt/Etra</strong> (Bill Etra, Steve Rutt y Sid Washer, 1972-73, en el TV Lab de WNET) hace que el brillo de cada punto levante su línea: la imagen se vuelve un relieve de alambre.</p></div>
+<div><h3>Para buscar</h3><ul class="obras">
+<li><strong>Nam June Paik, <em>Magnet TV</em></strong> (1965, Whitney Museum).</li>
+<li><strong>Woody Vasulka, <em>C-Trend</em></strong> (1974), con el procesador Rutt/Etra.</li>
+</ul></div>
+<div><h3>En montaje</h3><div class="aps"></div>
+<p style="margin-top:8px"><code>iman</code> con <code>ondas</code> es el wobbulator. <code>desplazar</code> empuja la imagen con su propia luz, nubes o un vidrio acanalado.</p></div>
+<div class="pedir"><h3>Para pedirlo</h3><p>«El relieve de líneas, que se levante en cada golpe.»</p></div>
+</div><div class="medios" data-m="iman relieve" data-g="iman-en-el-televisor relieve-de-barrido"></div></div>
+</section>
+
+<section class="forma" id="realimentacion" data-n="05" style="--c:#c010c0" aria-labelledby="t5">
+<div class="cabeza"><span class="num">05</span><h2 id="t5">Realimentación</h2>
+<p>La cámara mira su propio monitor. Lo de hace un instante vuelve, un poco más chico y girado, una y otra vez.</p></div>
+<div class="cuerpo"><div class="texto">
+<div><h3>La máquina</h3><p>No hace falta ningún aparato especial: una cámara, un monitor y un trípode. Cada vuelta, la imagen pasa otra vez por la lente. Un poco de <strong>zoom</strong> da túneles; un poco de <strong>giro</strong>, espirales; un poco más de brillo, estallidos. Lo claro deja estelas. Es la forma más vieja y la más difícil de controlar: cambia con el polvo de la lente.</p></div>
+<div><h3>Para buscar</h3><ul class="obras">
+<li><strong>Los títulos de <em>Doctor Who</em></strong> (1963, Bernard Lodge): el «howlaround» de una cámara mirando su monitor.</li>
+<li><strong>Pruébalo en casa</strong>: una cámara conectada a un televisor, apuntando a ese mismo televisor. Gira un poco la cámara y acércala.</li>
+</ul></div>
+<div><h3>En montaje</h3><div class="aps"></div>
+<p style="margin-top:8px">Perillas: cuánto vuelve (<code>mezcla</code>), <code>zoom</code>, <code>giro</code>, <code>tono</code> y <code>contraste</code>.</p></div>
+<div class="pedir"><h3>Para pedirlo</h3><p>«La estela de la luna, que se enrosque con el vaivén lento.»</p></div>
+</div><div class="medios" data-m="realimentacion" data-g="tunel-de-video"></div></div>
+</section>
+
+<section class="forma" id="mezclar" data-n="06" style="--c:#c01010" aria-labelledby="t6">
+<div class="cabeza"><span class="num">06</span><h2 id="t6">Mezclar dos señales</h2>
+<p>Dos fuentes, una salida: fundido con la barra, cortinas con forma, o las dos a la vez.</p></div>
+<div class="cuerpo"><div class="texto">
+<div><h3>La máquina</h3><p>El <strong>mezclador</strong> (en inglés SEG, generador de efectos especiales) tiene una barra en T para fundir de A a B y botones de <strong>cortina</strong>: la frontera entre las dos imágenes avanza como una línea, un círculo o un rombo. Para mezclar, las dos señales tienen que compartir la sincronía; si no, la segunda rueda con una barra negra. Por eso el Panasonic WJ-MX50 de los videos de boda traía un sincronizador de cuadro en cada entrada.</p></div>
+<div><h3>Para buscar</h3><ul class="obras">
+<li><strong>Nam June Paik y John Godfrey, <em>Global Groove</em></strong> (1973, WNET): collage de fuentes mezcladas y coloreadas con el sintetizador Paik/Abe.</li>
+<li><strong>El manual del Panasonic WJ-MX50</strong>: barra, cortinas, llaves y efectos de memoria.</li>
+</ul></div>
+<div><h3>En montaje</h3><div class="aps"></div>
+<p style="margin-top:8px"><code>otra</code> trae el segundo video (suma, cortina, más claro, más oscuro, o sin sincronía a propósito). <code>cruce</code> es la barra en T.</p></div>
+<div class="pedir"><h3>Para pedirlo</h3><p>«A y B que se turnan en el golpe, con cortina en diagonal.»</p></div>
+</div><div class="medios" data-m="cortina" data-g="dos-senales-sin-reloj"></div></div>
+</section>
+
+<section class="forma" id="memoria" data-n="07" style="--c:#4848ff" aria-labelledby="t7">
+<div class="cabeza"><span class="num">07</span><h2 id="t7">Memoria de cuadros</h2>
+<p>Guardar un cuadro y soltarlo cuando se quiere: congelar, estrobo, la pantalla partida, el retraso.</p></div>
+<div class="cuerpo"><div class="texto">
+<div><h3>La máquina</h3><p>Antes de las memorias digitales, el tiempo se movía con cinta: una casetera grababa y otra, unos segundos después, reproducía. Con la <strong>memoria de cuadro</strong> (el Experimental Television Center tenía una hecha por David Jones) vinieron el estrobo, que retiene y suelta a saltos, el multi, que reparte la pantalla en cuadritos, y las estelas. El WJ-MX50 los tenía en botones: Still, Strobe, Multi, Trail.</p></div>
+<div><h3>Para buscar</h3><ul class="obras">
+<li><strong>Frank Gillette e Ira Schneider, <em>Wipe Cycle</em></strong> (1969): el público se veía en vivo y con retraso en una pared de televisores.</li>
+<li><strong>Los programas de baile y los videos de boda de los 90</strong>: el estrobo y el multi del MX50 al ritmo de la música.</li>
+</ul></div>
+<div><h3>En montaje</h3><div class="aps"></div>
+<p style="margin-top:8px"><code>consola</code> tiene estrobo, multi y la llave contra lo que guardó. <code>tiempo</code> hace mapas de tiempo: lo claro llega tarde, o cada anillo viene de otro momento.</p></div>
+<div class="pedir"><h3>Para pedirlo</h3><p>«El estrobo cada seis cuadros, sólo en el estribillo.»</p></div>
+</div><div class="medios" data-m="estrobo tiempo" data-g="multi-de-la-consola la-luz-llega-tarde"></div></div>
+</section>
+
+<section class="mapa" id="mapa" aria-labelledby="t-mapa">
+<h2 id="t-mapa">El mapa de la galería</h2>
+<div class="lectura"><p>Cuántos estilos de la galería caen en cada forma, contado de los archivos de los estilos. Un aparato con varios modos cuenta donde trabaja: <code>otra</code> como llave va en la llave, como cortina en mezclar; el estrobo y el multi de la consola, en la memoria. Un estilo puede caer en dos formas.</p></div>
+<div class="cifras" id="cifras"></div>
+<div class="leyenda"><span><i style="background:var(--vivo)"></i>se mueve en vivo en la consola</span><span><i style="background:var(--render)"></i>sólo se ve al renderizar</span></div>
+<div class="tabla"><table><thead><tr><th>Forma</th><th>Aparatos</th><th>Estilos</th></tr></thead><tbody id="filas"></tbody></table></div>
+<div class="lectura">
+<p id="dice"></p>
+<p id="falta"></p>
+</div>
+</section>
+
+</main>
+
+<footer><div class="ancho" style="display:grid;gap:12px">
+<p>Las muestras son de montaje: cada aparato solo, sobre los clips del probador ida y vuelta, con una perilla que gira <span id="giro"></span>. El dial de abajo sigue al video. Los estilos de la galería son las mismas muestras del probador, con La Añoranza de Natalia.</p>
+<p>Fechas y obras revisadas en estas fuentes:</p>
+<ol>
+<li><a href="https://stevebeck.tv/?p=217">Stephen Beck, Direct Video Synthesizer</a> y <a href="https://www.stevebeck.tv/project/illuminated-music/">Illuminated Music</a></li>
+<li><a href="https://www.eai.org/titles/einstine">EAI: Eric Siegel, Einstine</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Sandin_Image_Processor">Sandin Image Processor</a> y <a href="https://history.siggraph.org/?p=16898">SIGGRAPH: Spiral PTL</a></li>
+<li><a href="https://www.videohistoryproject.org/node/9150">Experimental Television Center: Image Processing Manual</a> y <a href="https://www.videohistoryproject.org/node/6895">las llaves de Jones</a></li>
+<li><a href="https://www.museoreinasofia.es/en/collections/artwork/three-transitions">Museo Reina Sofía: Three Transitions</a></li>
+<li><a href="https://www.eai.org/titles/noisefields">EAI: Noisefields</a> y <a href="https://en.wikipedia.org/wiki/The_Kitchen_(art_institution)">The Kitchen</a></li>
+<li><a href="https://whitney.org/collection/works/6139">Whitney: Magnet TV</a> y <a href="https://rhizome.org/editorial/2010/nov/22/paik-raster-manipulation-unit-or-wobbulator/">Rhizome: el wobbulator</a></li>
+<li><a href="https://www.videohistoryproject.org/node/7044">Video History Project: Rutt/Etra</a> y <a href="https://www.eai.org/titles/c-trend">EAI: C-Trend</a></li>
+<li><a href="https://artofthetitle.com/feature/doctor-who-50-years-of-main-title-design">Art of the Title: Doctor Who</a></li>
+<li><a href="https://videohistoryproject.org/node/6899">Video History Project: el sintetizador Paik/Abe</a> y <a href="https://www.eastman.org/global-groove">Eastman Museum: Global Groove</a></li>
+<li><a href="https://www.manualsdir.com/manuals/652668/panasonic-wj-mx50.html?page=3">Manual del Panasonic WJ-MX50</a></li>
+<li><a href="https://zkm.de/en/node/8325">ZKM: Wipe Cycle</a></li>
+<li><a href="https://lzxindustries.net/">LZX Industries</a> y <a href="https://emssynthesisers.co.uk/emsprods.html">EMS: el Spectre y su matriz</a></li>
+</ol>
+</div></footer>
+
+<script>
+{
+const D=/*DATOS*/;
+const vivo=a=>D.vivos.includes(a);
+const n=(k)=>D.cuenta[k]||0;
+const est=e=>e==='aprobado'?'<span class="estado aprobado">aprobado</span>':e==='a medias'?'<span class="estado medias">a medias</span>':e==='rechazado'?'<span class="estado">no</span>':'<span class="estado">sin marcar</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const FORMAS=D.formas.map(f=>[f.n,f.nombre,f.color,f.aparatos]);
+const NUM=['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'];
+const cifra=x=>NUM[x]||String(x);
+const y=l=>l.length<2?l[0]:l.slice(0,-1).join(', ')+' y '+l[l.length-1];
+const coma=x=>String(x).replace('.',',');
+document.querySelectorAll('.forma[data-n]').forEach(sec=>{
+  const el=sec.querySelector('.aps');
+  el.innerHTML=D.formas.find(f=>f.n===sec.dataset.n).aparatos.map(a=>`<span class="ap ${vivo(a)?'vivo':''}"><code>${a}</code><span class="est">${vivo(a)?'en vivo':'sólo al renderizar'} · ${n(a)} ${n(a)===1?'estilo':'estilos'}</span></span>`).join('');
+});
+
+const fmt=(m,v)=>m.entero?String(Math.round(v)):(Math.abs(m.hasta-m.desde)>=10?v.toFixed(1):v.toFixed(2)).replace('.',',');
+function dial(){
+  const ns='http://www.w3.org/2000/svg';
+  const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','-30 -30 60 60');s.setAttribute('aria-hidden','true');
+  let t='';for(let i=0;i<=10;i++){const a=(-135+27*i)*Math.PI/180;t+=`<line x1="${(Math.sin(a)*24).toFixed(2)}" y1="${(-Math.cos(a)*24).toFixed(2)}" x2="${(Math.sin(a)*28).toFixed(2)}" y2="${(-Math.cos(a)*28).toFixed(2)}" stroke="#77777c" stroke-width="1.4"/>`}
+  s.innerHTML=t+'<circle r="19" fill="#26262a" stroke="#4a4a50"/><path class="arco" fill="none" stroke-width="3" stroke-linecap="round"/><line class="aguja" x1="0" y1="-4" x2="0" y2="-17" stroke="#ececec" stroke-width="3" stroke-linecap="round"/>';
+  return s;
+}
+function arco(a0,a1){const r=24,p=a=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];const[x0,y0]=p(a0),[x1,y1]=p(a1);const g=Math.abs(a1-a0)>180?1:0,sw=a1>a0?1:0;return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${g} ${sw} ${x1.toFixed(2)} ${y1.toFixed(2)}`}
+
+const vivos=[];
+function muestra(id,color){
+  const m=D.muestras[id];
+  const f=document.createElement('figure');
+  f.innerHTML=`<div class="caja"><video muted loop playsinline preload="none" poster="p/m-${id}.jpg" src="v/m-${id}.mp4"></video></div>`;
+  const per=document.createElement('div');per.className='perilla';
+  const s=dial();per.append(s);
+  const lee=document.createElement('div');lee.className='lee';
+  lee.innerHTML=`<span><code>${m.aparato}</code> · la perilla <code>${m.perilla}</code></span><b>${fmt(m,m.desde)}</b><span>gira de ${fmt(m,m.desde)} a ${fmt(m,m.hasta)} (su recorrido: ${fmt(m,m.rango[0])} a ${fmt(m,m.rango[1])})</span>`;
+  per.append(lee);f.append(per);
+  const v=f.querySelector('video'),b=lee.querySelector('b'),ag=s.querySelector('.aguja'),ar=s.querySelector('.arco');ar.setAttribute('stroke',color);
+  const ang=x=>-135+270*Math.min(1,Math.max(0,(x-m.rango[0])/(m.rango[1]-m.rango[0])));
+  const a0=ang(m.desde);
+  const pinta=()=>{const t=v.currentTime||0;let x=t<=m.t0?m.desde:t>=m.t1?m.hasta:m.desde+(m.hasta-m.desde)*(t-m.t0)/(m.t1-m.t0);if(m.entero)x=Math.round(x);const a=ang(x);ag.setAttribute('transform',`rotate(${a.toFixed(1)})`);ar.setAttribute('d',Math.abs(a-a0)<.5?'':arco(Math.min(a0,a),Math.max(a0,a)));b.textContent=fmt(m,x)};
+  pinta();vivos.push({v,pinta});
+  return f;
+}
+function ejemplo(id){
+  const g=D.ejemplos[id];
+  const f=document.createElement('figure');
+  f.innerHTML=`<div class="caja"><video muted loop playsinline preload="none" poster="p/g-${id}.jpg" src="v/g-${id}.mp4"></video><button class="oir" aria-pressed="false">Oír</button></div><figcaption><strong>En la galería: ${esc(g.nombre)}</strong>${est(g.estado)}<br>${esc(g.frase)}</figcaption>`;
+  vivos.push({v:f.querySelector('video')});
+  return f;
+}
+document.querySelectorAll('[data-m]').forEach(el=>{
+  const color=getComputedStyle(el.closest('.forma')).getPropertyValue('--c').trim()||'#ececec';
+  el.dataset.m.split(' ').forEach(id=>el.append(muestra(id,color)));
+  el.dataset.g.split(' ').forEach(id=>el.append(ejemplo(id)));
+});
+
+// Videos: corren callados mientras se ven; «Oír» deja sonar uno solo.
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+vivos.forEach(x=>io.observe(x.v));
+const oir=[...document.querySelectorAll('.oir')];
+oir.forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video');const on=b.getAttribute('aria-pressed')!=='true';oir.forEach(o=>{o.setAttribute('aria-pressed','false');o.textContent='Oír';o.parentElement.querySelector('video').muted=true});if(on){v.muted=false;v.play().catch(()=>{});b.setAttribute('aria-pressed','true');b.textContent='Callar'}}));
+const giran=vivos.filter(x=>x.pinta);
+(function bucle(){giran.forEach(x=>{if(!x.v.paused)x.pinta()});requestAnimationFrame(bucle)})();
+
+document.querySelectorAll('[data-opciones]').forEach(el=>{const o=D.opciones[el.dataset.opciones];el.innerHTML=`${cifra(o.length)} ${el.dataset.que} (${o.map(x=>`<code>${x}</code>`).join(', ')})`});
+document.getElementById('giro').textContent=`entre los segundos ${coma(D.muestras[Object.keys(D.muestras)[0]].t0)} y ${coma(D.muestras[Object.keys(D.muestras)[0]].t1)}`;
+
+// El mapa.
+const pf=num=>D.por_forma[num].length;
+const max=Math.max(...FORMAS.map(f=>pf(f[0])));
+document.getElementById('filas').innerHTML=FORMAS.map(([num,nom,c,aps])=>`<tr style="--c:${c}"><td><strong>${num}</strong> ${nom}</td><td>${aps.map(a=>`<code style="color:${vivo(a)?'var(--vivo)':'var(--render)'}">${a}</code>`).join(' · ')}</td><td><span class="mono">${pf(num)}</span><div class="barra" style="width:${(100*pf(num)/max).toFixed(1)}%"></div></td></tr>`).join('');
+document.getElementById('cifras').innerHTML=[[D.total,'estilos en la galería'],[D.con_cadena,'pasan por la mesa analógica'],[D.con_sintesis,'usan alguna de las siete formas']].map(([x,t])=>`<div class="cifra"><b>${x}</b><span>${t}</span></div>`).join('');
+const cs=FORMAS.map(f=>pf(f[0])),hi=Math.max(...cs),lo=Math.min(...cs);
+const de=c=>y(FORMAS.filter(f=>pf(f[0])===c).map(f=>f[1].toLowerCase()));
+const NOMBRES={relieve:'el relieve',otra:'el segundo video (<code>otra</code>)',tiempo:'los mapas de tiempo',cruce:'el cruce',consola:'la consola de los 90'};
+const quietos=[...new Set(D.formas.flatMap(f=>f.aparatos))].filter(a=>!vivo(a));
+document.getElementById('falta').innerHTML=quietos.length?`<strong>Lo que le falta a la consola.</strong> ${quietos.length===1?'Una pieza':cifra(quietos.length).replace(/^./,c=>c.toUpperCase())+' piezas'} de estas formas ${quietos.length===1?'todavía no se ve':'todavía no se ven'} en vivo: ${y(quietos.map(a=>NOMBRES[a]||`<code>${a}</code>`))}. Darles vista previa es el paso siguiente; lo demás que espera la consola está en <code>direccion/CONSOLA.md</code>.`:`<strong>La consola.</strong> Todas las piezas de estas formas se mueven en vivo.`;
+document.getElementById('dice').innerHTML=`<strong>Lo que dice el mapa.</strong> La galería es, sobre todo, un museo de soportes: de ${D.con_cadena} estilos que pasan por la mesa, ${D.con_cadena-D.con_sintesis} no usan ninguna de las siete formas (son pantallas, cinta, película, imprenta). La forma más llena es ${de(hi)}, con ${hi}; la más vacía, ${de(lo)}, con ${lo}.`;
+}
+</script>
+</body>
+</html>

@@ -228,7 +228,9 @@ código ajeno.
 
 ## Lo que sigue
 
-- **Fuentes de movimiento**: un LFO o el pulso de la canción moviendo una perilla, además de la mano.
+- **Vista previa de lo que falta de las siete formas** (la guía de síntesis, `python montaje.py guia`, lo mide): el
+  relieve, el segundo video (`otra`) y los mapas de tiempo (`tiempo`) sólo se ven al renderizar. Las fuentes de
+  movimiento ya están: son las clavijas.
 - **Instantáneas**: guardar variaciones y fundir entre ellas.
 - **Acercar la vista previa al motor**: portar la cinta y la antena de ntsc-rs, usar el mismo ruido determinista
   (un hash entero igual en GLSL y en numpy) y comparar cuadros de los dos con un umbral (PSNR o SSIM).
