@@ -114,6 +114,9 @@ de alto) muestran el tubo sin líneas; se ve de verdad a 1080.
 | Realimentación | una cámara apuntada a su monitor: anidamiento y formas casi fractales ([Wikipedia](https://en.wikipedia.org/wiki/Video_feedback)) | `realimentacion` |
 | LZX (Vidiot, Chromagnon) | procesador de luma, colorizador, llaves ([Perfect Circuit](https://www.perfectcircuit.com/lzx-chromagnon.html)) | `colorizador` |
 
+La [guía de síntesis](guia-sintesis.html) (2026-12-18, `python montaje.py guia`) ordena esto en las siete formas
+clásicas, con más obras para buscar y sus fuentes, y cuenta cuántos estilos de la galería caen en cada una.
+
 ## Lo que no se usó, y por qué
 
 - **El código de los simuladores.** composite-video-simulator es GPL-2.0 y es la raíz del linaje (ntscQT y ntsc

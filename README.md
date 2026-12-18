@@ -88,6 +88,10 @@ canción ───musica────▶ musica.json   ├─planificar─▶ tim
   barras de cine, película gastada) y el sonido del proyector (`proyector`).
 - **Estilos:** el catálogo de recetas con su muestra y el veredicto, que se da en
   la galería del panel (`/estilos`).
+- **La guía de síntesis:** `guia` arma una página para aprender las siete formas clásicas de hacer video con
+  perillas (generar sin cámara, colorear por brillo, la llave, doblar el barrido, realimentación, mezclar y
+  memoria de cuadros): la máquina de cada una, obras para buscar, qué aparato de la mesa la hace y una muestra
+  con una perilla girando de punta a punta; al final, cuántos estilos de la galería caen en cada forma.
 - **Ejercicios:** `ejercicio` corre todas las versiones de un experimento (plan,
   render, hoja, medidas y muestra) o barre una perilla y pone los valores lado a
   lado (`--barrer fundido_golpes=0.5,1,2,4`), `revisar` mide un render (negro, cuadros

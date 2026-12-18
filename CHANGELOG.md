@@ -13,6 +13,13 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 
 ## Por publicar
 
+### La guía de síntesis
+
+- `guia`: una página para aprender las siete formas clásicas de hacer video con perillas, cada una con su máquina,
+  obras para buscar (revisadas en sus fuentes), los aparatos de la mesa que la hacen (en vivo en la consola o sólo al
+  renderizar) y una muestra con una sola perilla girando, con un dial que sigue al video. Al final, el mapa: cuántos
+  estilos de la galería caen en cada forma. El texto es `direccion/guia-sintesis.html`; las cifras se miden al armarla.
+
 ### Las clavijas y el parche
 
 - Cualquier perilla de número de la mesa se puede mover sola: con el bajo, el golpe, las voces, un vaivén, el azar o la
