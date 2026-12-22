@@ -12,6 +12,7 @@ decisión de estilo; Miguel la corrige cuando algo no es así.
 | [MOTIVOS.md](MOTIVOS.md) | los recursos que vuelven (collage, carrusel, sello, salvapantallas, cortinas…) y dónde viven en el código |
 | [REFERENCIAS.md](REFERENCIAS.md) | lo que miramos y qué tomamos de cada cosa |
 | [ANALOGO.md](ANALOGO.md) | el video analógico: cómo era la señal y qué le hacía cada aparato, con sus fuentes (la mesa analógica) |
+| [guia-sintesis.html](guia-sintesis.html) | la guía de síntesis: las siete formas clásicas de hacer video con perillas (generar, colorear, llave, barrido, realimentación, mezclar, memoria), cada una con su máquina, obras para buscar, los aparatos que la hacen y una muestra con una perilla girando. Es una plantilla: `python montaje.py guia` la arma con sus muestras y el mapa de la galería |
 | [SONIDO.md](SONIDO.md) | la música, los efectos y la masterización |
 | [REGISTRO.md](REGISTRO.md) | lo que dijo Miguel, con sus palabras y en orden |
 

@@ -221,3 +221,11 @@ archivo, qué comando correr) no van aquí.
 ## 2026-11-23 · Veredictos desde la galería
 
 - La canción en el osciloscopio (`la-cancion-en-el-osciloscopio`), aprobado: «Me encantaría expandir esta función.»
+
+## 2026-12-18 · La guía de síntesis
+
+- Después de ver los estilos de la noche: «cómo podemos tener como una plataforma para poder manipular el video con
+  knobs […] Y qué formas hay de hacer video synthesization tradicionales, de forma análoga. Me gustaría también
+  aprender para poder tal vez direccionar mejor cómo es la galería.» Se armó una guía de las siete formas clásicas,
+  cada una con una muestra de la mesa y un estilo de la galería. Al verla: «guardemos entonces esta guía porque está
+  súper buena dentro del repo, sí o sí» (`direccion/guia-sintesis.html`, `python montaje.py guia`).
