@@ -453,6 +453,7 @@ def main() -> None:
     s.add_argument("--serie", required=True, help="el nombre de la serie en Cantera")
     s.add_argument("--carpeta", help="la carpeta de la biblioteca (por defecto, cantera-<serie>)")
     s.add_argument("--tipo", help="sólo video, imagen, audio o documento")
+    s.add_argument("--soltar", action="store_true", help="al terminar: borra de este computador lo de esa serie que sigue guardado en Cantera")
 
     s = nuevo("aplicar-guion", "lleva a los tramos de proyecto.json lo que Miguel cambió en la Mesa (orden de clips, estilo, lo que pasa)")
     s.add_argument("cambios", help="JSON con {\"T3\": {\"orden\": [...], \"estilo\": \"...\", \"pasa\": \"...\"}}")
@@ -821,7 +822,10 @@ def main() -> None:
     elif a.comando == "traer":
         from . import traer
 
-        traer.traer(p, a.serie, a.carpeta, a.tipo)
+        if a.soltar:
+            traer.soltar(p, a.serie, a.carpeta)
+        else:
+            traer.traer(p, a.serie, a.carpeta, a.tipo)
     elif a.comando == "aplicar-guion":
         from . import guion
 

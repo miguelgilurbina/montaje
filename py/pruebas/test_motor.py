@@ -796,6 +796,24 @@ def test_traer_nombra_la_carpeta_por_la_serie():
     assert traer.carpeta_de("  ") == "cantera-serie"
 
 
+def test_soltar_solo_toca_la_carpeta_de_la_serie(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from montaje import traer
+
+    (tmp_path / "cantera" / "scripts").mkdir(parents=True)
+    (tmp_path / "cantera" / "scripts" / "soltar.ts").write_text("", encoding="utf-8")
+    monkeypatch.setenv("CANTERA_DIR", str(tmp_path / "cantera"))
+    pedidos = []
+    monkeypatch.setattr(traer.subprocess, "run", lambda orden, cwd: pedidos.append(orden) or SimpleNamespace(returncode=0))
+    p = SimpleNamespace(nombre="x", medios=tmp_path / "medios")
+    traer.soltar(p, "Médanos")
+    assert pedidos == []          # sin carpeta no hay nada que soltar
+    (p.medios / "cantera-medanos").mkdir(parents=True)
+    traer.soltar(p, "Médanos")
+    assert pedidos[0][-2:] == ["--de", str(p.medios / "cantera-medanos")]
+
+
 def test_medios_fuera_del_repo():
     # La regla de la casa: lo pesado vive fuera de OneDrive.
     assert "OneDrive" not in str(MEDIOS)

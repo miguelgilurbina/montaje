@@ -348,6 +348,11 @@ clips, fotos, audio, documentos; `npm run dev` en esa carpeta la abre en `http:/
 a `<biblioteca>/cantera-<serie>/` («03-…», y las tomas `T3-02 …` tal cual); después se suma esa carpeta a
 `clips` y se corre `clips <p>`. Sus datos viven en `~/Videos/cantera` (o `CANTERA_DATOS`).
 
+Cantera puede guardar **en la nube** (Cloudflare R2, elegida por Miguel el 2026-12-22 para no llenar su
+computador): `traer` baja sólo la serie del video y, cuando el video está aprobado, `traer <p> --serie <nombre>
+--soltar` la borra de aquí (sólo lo que Cantera confirma que tiene). Las claves las pone Miguel con `npm run
+conectar` en Cantera; Claude no las pide ni las escribe.
+
 ### Elegir el material y transcribir
 
 - **`seleccion <p>`**: de cada clip de las carpetas del proyecto, una muestra muda, un cuadro fijo,
