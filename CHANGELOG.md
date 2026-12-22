@@ -123,6 +123,11 @@ Lo que trae cada versión de montaje, de la más nueva a la más vieja. *English
 - Suenan el motor del escáner y la canción que se queda pegada cuando el computador se cuelga.
 - Ocho estilos en la galería (experimento 47). En la consola de diales salen sólo en el render.
 
+### El material en la nube
+
+- `traer <p> --serie <nombre> --soltar`: al terminar un video, borra de este computador el material que bajó de Cantera
+  y sigue guardado allá. Con Cantera guardando en la nube, un video ocupa espacio sólo mientras se trabaja.
+
 ## 0.1.0-alfa · 2026-12-14
 
 La primera versión que se anuncia. Se probó en Windows 11 con Node 22, Python 3.13 y ffmpeg 8; macOS y Linux, sin
