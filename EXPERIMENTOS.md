@@ -60,5 +60,6 @@ si la idea cambia, es otro número.
 | 51 | [Dos fuentes](proyectos/51-dos-fuentes/FICHA.md) | 2026-12-14 | el banco del probador (La Añoranza) y dos videos de prueba | un segundo video en la mesa: por las sombras del primero, en cortinas, por turnos en el golpe, sumado sin reloj; siete estilos | por juzgar |
 | 52 | [La partitura de la mesa](proyectos/52-la-partitura/FICHA.md) | 2026-12-14 | sobre cualquier video ya hecho | qué cadena va en cada momento, escrito en líneas: en segundos, en compases, donde la canción va fuerte; todo de una pasada | por juzgar |
 | 53 | [Más aparatos raros](proyectos/53-mas-aparatos-raros/FICHA.md) | 2026-12-14 | el banco del probador (La Añoranza) y clips de práctica con caras | la televisión de disco, la cámara de juguete de cassette, el haz que dibuja los contornos y la piel y el coral que crecen desde la luz; ocho estilos | por juzgar |
+| 54 | [La serie de Paraguaná](proyectos/54-serie-paraguana/FICHA.md) | 2026-12-24 | por elegir | una serie de videos cortos con el material de Midjourney de Miguel: el mar, la casa y el campo, el petróleo y la costa de antes; 25 tomas elegidas de 73 | «Necesitamos más contenido»: juntando material |
 
 La dirección que vale para todos los experimentos (tono, paleta, motivos, referencias, sonido y las palabras de Miguel) está en [`direccion/`](direccion/README.md).

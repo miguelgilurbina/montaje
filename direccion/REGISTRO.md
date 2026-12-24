@@ -229,3 +229,10 @@ archivo, qué comando correr) no van aquí.
   aprender para poder tal vez direccionar mejor cómo es la galería.» Se armó una guía de las siete formas clásicas,
   cada una con una muestra de la mesa y un estilo de la galería. Al verla: «guardemos entonces esta guía porque está
   súper buena dentro del repo, sí o sí» (`direccion/guia-sintesis.html`, `python montaje.py guia`).
+
+## 2026-12-24 · La serie de Paraguaná (54)
+
+- Para una serie larga con su material de Midjourney eligió en tarjeta el tema «Paraguaná: mar, campo y petróleo».
+- Primera selección, en una página con 73 tomas repartidas en cuatro episodios posibles: 25 van y 2 no; el resto quedó
+  sin marcar. Al final escribió: «Necesitamos más contenido. No es suficiente con lo que hay.»
+- Del pesquero a contraluz (`natalia-01`): «Pero no de comienzo, ya que ya lo usamos anteriormente.»
